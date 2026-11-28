@@ -81,7 +81,7 @@
   .hero{display:grid; grid-template-columns:1.25fr .75fr; gap:52px; align-items:start}
   @media(max-width:820px){ .hero{grid-template-columns:1fr; gap:32px} }
   /* sous 820px de largeur utile, l'arbre garde une taille lisible et défile horizontalement */
-  @media(max-width:876px){ .tree-scroll .tree{min-width:820px} }
+  @media(max-width:876px){ .tree-scroll .tree{min-width:960px} }
 
   .facts{list-style:none; margin:0; padding:0}
   .facts li{padding:14px 0; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px; align-items:baseline}
@@ -105,7 +105,7 @@
   /* timeline */
   .chrono{position:relative; margin-top:16px; padding:40px 0 0}
   .chrono:before{content:""; position:absolute; left:0; right:0; top:58px; height:1px; background:var(--line)}
-  .ticks{display:grid; grid-template-columns:repeat(8,1fr); gap:8px}
+  .ticks{display:grid; grid-template-columns:repeat(9,1fr); gap:8px}
   .tick{position:relative; padding-top:44px}
   .tick:before{content:""; position:absolute; top:0; left:0; width:9px; height:9px; border-radius:50%; background:var(--accent); transform:translateY(-4px)}
   .tick .yr{font-family:var(--sans); font-size:13px; letter-spacing:.06em; font-weight:600}
@@ -283,73 +283,115 @@
 
 <section class="wrap">
   <h2>L'arbre</h2>
-  <p class="sub">Quatre générations établies. Les parents de Jean Dussarps, né vers 1858, ne sont pas identifiés.</p>
+  <p class="sub">Cinq générations documentées. Deux branches non identifiées.</p>
 
   <div class="tree-scroll" tabindex="0">
-  <svg class="tree" viewBox="0 0 960 560" role="img" aria-label="Arbre généalogique, cinq niveaux. Les parents de Jean Dussarps, laboureur né vers 1858, ne sont pas identifiés. Jean Dussarps, laboureur, et Marie Sousleys, cultivatrice, sont les parents de Jean Dussarps, cultivateur né à Tilh le 1er décembre 1900, qui épouse Jeanne Gaits, ménagère née à Tilh le 27 septembre 1905 ; ils sont les parents de Georges Dussarps, 1926-2014, conseiller municipal de Saint-Girons, marié à Saint-Girons le 1er mai 1950. La génération suivante n'est pas publiée.">
-    <!-- niveau 1 : parents de Jean, non identifiés -->
-    <rect class="box-unk" x="380" y="8" width="200" height="54" rx="2"/>
-    <text class="name" x="480" y="34" text-anchor="middle" fill="#6d655a">?</text>
-    <text class="meta" x="480" y="51" text-anchor="middle">parents de Jean — non identifiés</text>
+  <svg class="tree" viewBox="0 0 1080 692" role="img" aria-label="Arbre généalogique, six niveaux, deux branches non identifiées. Niveau 1 : deux nœuds non identifiés, les parents de Jean Dussarps et les parents de Jean Sousleys. Niveau 2 : Jean Dussarps, laboureur domicilié à Tilh, vivant en 1892, et Jeanne Bistor, laboureuse domiciliée à Tilh, vivante en 1892, parents de Jean Dussarps ; Jean Sousleys, laboureur domicilié à Tilh, vivant en 1892, et Anne Duboy, décédée à Saint-Girons le 27 juin 1870, parents de Marie Sousleys. Niveau 3 : Jean Dussarps, laboureur né vers 1858, et Marie Sousleys, cultivatrice née vers 1864, mariés à Tilh le 5 août 1892. Niveau 4 : Jean Dussarps, cultivateur né à Tilh le 1er décembre 1900, et Jeanne Gaits, ménagère née à Tilh le 27 septembre 1905, parents de Georges Dussarps. Niveau 5 : Georges Dussarps, 1926-2014, conseiller municipal de Saint-Girons, marié à Saint-Girons le 1er mai 1950. Niveau 6 : la génération suivante n'est pas publiée.">
+    <!-- niveau 1 : deux branches non identifiées -->
+    <rect class="box-unk" x="40" y="6" width="190" height="62" rx="2"/>
+    <text class="name" x="135" y="30" text-anchor="middle" fill="#6d655a">?</text>
+    <text class="meta" x="135" y="45" text-anchor="middle">non identifiés</text>
+    <text class="meta" x="135" y="58" text-anchor="middle">parents de Jean Dussarps</text>
 
-    <path class="link-d" d="M480 62 V84 H285 V106"/>
+    <rect class="box-unk" x="604" y="6" width="190" height="62" rx="2"/>
+    <text class="name" x="699" y="30" text-anchor="middle" fill="#6d655a">?</text>
+    <text class="meta" x="699" y="45" text-anchor="middle">non identifiés</text>
+    <text class="meta" x="699" y="58" text-anchor="middle">parents de Jean Sousleys</text>
 
-    <!-- niveau 2 : Jean, laboureur, et Marie Sousleys -->
-    <rect class="box" x="150" y="106" width="270" height="80" rx="2"/>
-    <text class="name" x="285" y="137" text-anchor="middle">Jean Dussarps</text>
-    <text class="meta" x="285" y="156" text-anchor="middle">laboureur · 35 ans en 1893</text>
-    <text class="meta" x="285" y="171" text-anchor="middle">né vers 1858</text>
+    <path class="link-d" d="M135 68 V96"/>
+    <path class="link-d" d="M699 68 V96"/>
 
-    <rect class="box" x="540" y="106" width="270" height="80" rx="2"/>
-    <text class="name" x="675" y="137" text-anchor="middle">Marie Sousleys</text>
-    <text class="meta" x="675" y="156" text-anchor="middle">cultivatrice · 29 ans en 1893</text>
-    <text class="meta" x="675" y="171" text-anchor="middle">née vers 1864</text>
+    <!-- niveau 2 : les deux couples de grands-parents -->
+    <rect class="box" x="40" y="96" width="190" height="96" rx="2"/>
+    <text class="name" x="135" y="123" text-anchor="middle">Jean Dussarps</text>
+    <text class="meta" x="135" y="142" text-anchor="middle">laboureur</text>
+    <text class="meta" x="135" y="157" text-anchor="middle">domicilié à Tilh</text>
+    <text class="meta" x="135" y="172" text-anchor="middle">vivant en 1892</text>
 
-    <path class="link" d="M420 146 H540"/>
-    <text class="tag" x="480" y="138" text-anchor="middle">×</text>
+    <rect class="box" x="286" y="96" width="190" height="96" rx="2"/>
+    <text class="name" x="381" y="123" text-anchor="middle">Jeanne Bistor</text>
+    <text class="meta" x="381" y="142" text-anchor="middle">laboureuse</text>
+    <text class="meta" x="381" y="157" text-anchor="middle">domiciliée à Tilh</text>
+    <text class="meta" x="381" y="172" text-anchor="middle">vivante en 1892</text>
 
-    <path class="link" d="M480 146 V210 H285 V236"/>
+    <rect class="box" x="604" y="96" width="190" height="96" rx="2"/>
+    <text class="name" x="699" y="123" text-anchor="middle">Jean Sousleys</text>
+    <text class="meta" x="699" y="142" text-anchor="middle">laboureur</text>
+    <text class="meta" x="699" y="157" text-anchor="middle">domicilié à Tilh</text>
+    <text class="meta" x="699" y="172" text-anchor="middle">vivant en 1892</text>
 
-    <!-- niveau 3 : Jean, cultivateur, et Jeanne Gaits -->
-    <rect class="box" x="150" y="236" width="270" height="80" rx="2"/>
-    <text class="name" x="285" y="267" text-anchor="middle">Jean Dussarps</text>
-    <text class="meta" x="285" y="286" text-anchor="middle">cultivateur</text>
-    <text class="meta" x="285" y="301" text-anchor="middle">né à Tilh le 1ᵉʳ décembre 1900</text>
+    <rect class="box" x="850" y="96" width="190" height="96" rx="2"/>
+    <text class="name" x="945" y="123" text-anchor="middle">Anne Duboy</text>
+    <text class="meta" x="945" y="142" text-anchor="middle">† Saint-Girons</text>
+    <text class="meta" x="945" y="157" text-anchor="middle">27 juin 1870</text>
 
-    <rect class="box" x="540" y="236" width="270" height="80" rx="2"/>
-    <text class="name" x="675" y="267" text-anchor="middle">Jeanne Gaits</text>
-    <text class="meta" x="675" y="286" text-anchor="middle">ménagère</text>
-    <text class="meta" x="675" y="301" text-anchor="middle">née à Tilh le 27 septembre 1905</text>
+    <path class="link" d="M230 144 H286"/>
+    <text class="tag" x="258" y="136" text-anchor="middle">×</text>
+    <path class="link" d="M794 144 H850"/>
+    <text class="tag" x="822" y="136" text-anchor="middle">×</text>
 
-    <path class="link" d="M420 276 H540"/>
-    <text class="tag" x="480" y="268" text-anchor="middle">×</text>
+    <!-- filiation : chaque couple descend vers son enfant, et vers lui seul -->
+    <path class="link" d="M258 144 V212 H380 V232"/>
+    <path class="link" d="M822 144 V212 H700 V232"/>
 
-    <path class="link" d="M480 276 V366"/>
+    <!-- niveau 3 : Jean (1858) et Marie (1864) -->
+    <rect class="box" x="270" y="232" width="220" height="96" rx="2"/>
+    <text class="name" x="380" y="259" text-anchor="middle">Jean Dussarps</text>
+    <text class="meta" x="380" y="278" text-anchor="middle">laboureur · 35 ans en 1893</text>
+    <text class="meta" x="380" y="293" text-anchor="middle">né vers 1858</text>
+    <text class="meta" x="380" y="308" text-anchor="middle">marié à Tilh le 5 août 1892</text>
 
-    <!-- niveau 4 : Georges -->
-    <rect class="box" x="330" y="366" width="300" height="82" rx="2"/>
-    <text class="name" x="480" y="398" text-anchor="middle">Georges Dussarps</text>
-    <text class="meta" x="480" y="417" text-anchor="middle">1926 — 2014 · conseiller municipal de Saint-Girons</text>
-    <text class="meta" x="480" y="432" text-anchor="middle">marié à Saint-Girons le 1ᵉʳ mai 1950</text>
+    <rect class="box" x="590" y="232" width="220" height="96" rx="2"/>
+    <text class="name" x="700" y="259" text-anchor="middle">Marie Sousleys</text>
+    <text class="meta" x="700" y="278" text-anchor="middle">cultivatrice · 29 ans en 1893</text>
+    <text class="meta" x="700" y="293" text-anchor="middle">née vers 1864</text>
 
-    <!-- niveau 5 : non publié -->
-    <path class="link-d" d="M480 448 V486"/>
-    <rect class="box-unk" x="355" y="486" width="250" height="52" rx="2"/>
-    <text class="meta" x="480" y="509" text-anchor="middle">génération suivante</text>
-    <text class="meta" x="480" y="524" text-anchor="middle">non publiée</text>
+    <path class="link" d="M490 280 H590"/>
+    <text class="tag" x="540" y="272" text-anchor="middle">×</text>
+
+    <path class="link" d="M540 280 V348 H380 V368"/>
+
+    <!-- niveau 4 : Jean (1900) et Jeanne Gaits -->
+    <rect class="box" x="270" y="368" width="220" height="96" rx="2"/>
+    <text class="name" x="380" y="395" text-anchor="middle">Jean Dussarps</text>
+    <text class="meta" x="380" y="414" text-anchor="middle">cultivateur</text>
+    <text class="meta" x="380" y="429" text-anchor="middle">né à Tilh le 1ᵉʳ décembre 1900</text>
+
+    <rect class="box" x="590" y="368" width="220" height="96" rx="2"/>
+    <text class="name" x="700" y="395" text-anchor="middle">Jeanne Gaits</text>
+    <text class="meta" x="700" y="414" text-anchor="middle">ménagère</text>
+    <text class="meta" x="700" y="429" text-anchor="middle">née à Tilh le 27 septembre 1905</text>
+
+    <path class="link" d="M490 416 H590"/>
+    <text class="tag" x="540" y="408" text-anchor="middle">×</text>
+
+    <path class="link" d="M540 416 V504"/>
+
+    <!-- niveau 5 : Georges -->
+    <rect class="box" x="390" y="504" width="300" height="82" rx="2"/>
+    <text class="name" x="540" y="536" text-anchor="middle">Georges Dussarps</text>
+    <text class="meta" x="540" y="555" text-anchor="middle">1926 — 2014 · conseiller municipal de Saint-Girons</text>
+    <text class="meta" x="540" y="570" text-anchor="middle">marié à Saint-Girons le 1ᵉʳ mai 1950</text>
+
+    <!-- niveau 6 : non publié -->
+    <path class="link-d" d="M540 586 V620"/>
+    <rect class="box-unk" x="415" y="620" width="250" height="52" rx="2"/>
+    <text class="meta" x="540" y="643" text-anchor="middle">génération suivante</text>
+    <text class="meta" x="540" y="658" text-anchor="middle">non publiée</text>
   </svg>
   </div>
 </section>
 
 <section class="wrap">
   <h2>La chronologie</h2>
-  <p class="sub">Quatre siècles, huit jalons.</p>
+  <p class="sub">Quatre siècles, neuf jalons.</p>
   <div class="chrono">
     <div class="ticks">
       <div class="tick"><div class="yr">1633</div><div class="pl">Castelnau-Chalosse<br>première attestation du nom</div></div>
       <div class="tick"><div class="yr">1681</div><div class="pl">Tilh<br>« Desarps Bernard »</div></div>
       <div class="tick"><div class="yr">1729</div><div class="pl">Saint-Girons-en-Béarn<br>acte de sépulture, registre paroissial</div></div>
       <div class="tick"><div class="yr">1819</div><div class="pl">Ossages<br>52 Dessarps, métayers</div></div>
+      <div class="tick"><div class="yr">1870</div><div class="pl">Saint-Girons<br>mort d'Anne Duboy</div></div>
       <div class="tick"><div class="yr">1893</div><div class="pl">Tilh<br>naissance d'Irma</div></div>
       <div class="tick"><div class="yr">1905</div><div class="pl">Tilh<br>naissance de Jeanne Gaits</div></div>
       <div class="tick"><div class="yr">1926</div><div class="pl">Tilh<br>naissance de Georges</div></div>
@@ -451,13 +493,14 @@
   <p class="sub">Trois questions ouvertes, et les cotes qui les trancheraient.</p>
   <div class="cards">
     <div class="miss">
-      <h3>Le mariage de Jean et Marie</h3>
-      <p><code>4 E 316/19</code>, mariages de Tilh 1890-1909. L'acte nomme les parents des deux époux :
-      quatre générations d'un coup. Si le mariage précède 1890 : <code>4 E 316/15</code>.</p>
+      <h3>Les dates de Jean Dussarps et Jeanne Bistor</h3>
+      <p><code>4 E 316/10</code>, mariages de Tilh 1850-1869, ou <code>4 E 316/9</code>, 1832-1849 :
+      l'acte donnerait les âges, donc les années de naissance.</p>
     </div>
     <div class="miss">
-      <h3>Les naissances de Jean et Marie</h3>
-      <p><code>4 E 316/6</code>, naissances de Tilh 1850-1869 : Jean vers 1858, Marie vers 1864.</p>
+      <h3>Les parents de Jeanne Gaits</h3>
+      <p>L'acte de mariage de Georges, à Saint-Girons le 1<sup>er</sup> mai 1950, communicable depuis
+      2025 : mairie de Saint-Girons-en-Béarn.</p>
     </div>
     <div class="miss">
       <h3>Le lien avec le Béarn</h3>

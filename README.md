@@ -21,9 +21,10 @@ PUBLISH.md          état de la publication et procédure de mise à jour
 ## Sections
 
 1. **Le point de départ** — l'acte de naissance de Georges Dussarps, 26 juin 1926, Tilh (4 E 316/24).
-2. **L'arbre** — cinq niveaux, du couple Jean Dussarps / Marie Sousleys au sommet vide (parents de
-   Jean, non établis), jusqu'à la génération non publiée.
-3. **La chronologie** — huit jalons, 1633-2014.
+2. **L'arbre** — six niveaux et deux branches : les parents de Jean Dussarps (Jean Dussarps et
+   Jeanne Bistor) et ceux de Marie Sousleys (Jean Sousleys et Anne Duboy), tous deux non identifiés
+   au-dessus, jusqu'à la génération non publiée.
+3. **La chronologie** — neuf jalons, 1633-2014.
 4. **Les lieux** — 206 individus recensés, répartition par commune (22 communes, plus Tilh à zéro).
 5. **Les orthographes** — Dessarps 129, Dussarps 72, Desarps 5, avec la règle de comptage sous le
    graphique (femmes mariées comptées sous leur nom de naissance).
