@@ -10,8 +10,9 @@
 #   tools/import-register.sh 4E316-19 FRAD040_4E_316_19 ~/Downloads
 #
 # Le dossier source vaut ~/Downloads par défaut. Les fichiers attendus sont
-# <préfixe-source>_0001.JPG, _0002.JPG, … (numérotation des AD40). Ils sont lus
-# sur place : aucun original n'est copié, modifié ni versionné.
+# <préfixe-source>_0001.jpg (ou .JPG), _0002… : la casse de l'extension est
+# indifférente. Ils sont lus sur place : aucun original n'est copié, modifié ni
+# versionné.
 #
 # Produit :
 #   archives/<cote>/f001.jpg … fNNN.jpg    pleine page, 1600 px max, qualité 47
@@ -31,7 +32,7 @@
 set -euo pipefail
 
 usage() {
-  sed -n '3,25p' "$0" | sed -e 's/^# \{0,1\}//' -e '/^$/d'
+  sed -n '3,29p' "$0" | sed -e 's/^# \{0,1\}//' -e '/^$/d'
   exit "${1:-1}"
 }
 
@@ -52,22 +53,24 @@ OUT="$ROOT/archives/$COTE"
 command -v sips >/dev/null 2>&1 || { echo "sips introuvable : macOS requis" >&2; exit 1; }
 [ -d "$SRC" ] || { echo "dossier source introuvable : $SRC" >&2; exit 1; }
 
-# — inventaire des sources —
-shopt -s nullglob
-ALL=( "$SRC/${PREFIX}"_*.JPG )
-shopt -u nullglob
-[ ${#ALL[@]} -gt 0 ] || { echo "aucun fichier ${PREFIX}_*.JPG dans $SRC" >&2; exit 1; }
+# — inventaire des sources — (.JPG des exports AD40, .jpg ailleurs)
+shopt -s nullglob nocaseglob
+ALL=( "$SRC/${PREFIX}"_*.jpg )
+shopt -u nullglob nocaseglob
+[ ${#ALL[@]} -gt 0 ] || { echo "aucun fichier ${PREFIX}_*.jpg (ou .JPG) dans $SRC" >&2; exit 1; }
 
 FILES=()
 IGNORED=()
+shopt -s nocasematch
 for f in "${ALL[@]}"; do
   b="$(basename "$f")"
-  if [[ "$b" =~ ^${PREFIX}_[0-9]+\.JPG$ ]]; then
+  if [[ "$b" =~ ^${PREFIX}_[0-9]+\.jpg$ ]]; then
     FILES+=( "$f" )
   else
     IGNORED+=( "$b" )
   fi
 done
+shopt -u nocasematch
 
 N=${#FILES[@]}
 [ "$N" -gt 0 ] || { echo "aucune vue numérotée pour $PREFIX" >&2; exit 1; }

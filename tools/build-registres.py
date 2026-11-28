@@ -45,6 +45,14 @@ REGISTERS = [
         "periode": "1922-1927",
         "depot": "Archives départementales des Landes",
     },
+    {
+        "id": "6M176-1921",
+        "cote": "6 M 176",
+        "titre": "Recensement de population de Tilh, 1921",
+        "nature": "recensement",
+        "periode": "1921",
+        "depot": "Archives départementales des Landes",
+    },
 ]
 
 

@@ -48,7 +48,7 @@ construction est plus lente que les suivantes.
   attendent plutôt du 16/9 (1200 × 630) ; l'image est donc recadrée par les réseaux sociaux, jamais
   déformée.
 - **Contenu** : la règle du `README.md` s'applique — aucune personne vivante nommée.
-- **Images** : 5,8 Mo pour les quatorze images de la page, sous la limite de 1 Go par site et de
-  100 Mo par fichier.
+- **Images** : 5,8 Mo dans `assets/`, 172 Mo dans `archives/` — sous la limite de 1 Go par site
+  et de 100 Mo par fichier.
 - **Dépôt privé** : Pages sur dépôt privé demande un plan payant. Sur un compte gratuit, l'API
   renvoie `422`. Le dépôt actuel est public, la question ne se pose pas.
