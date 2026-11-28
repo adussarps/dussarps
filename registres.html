@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les registres — Dussarps</title>
+<meta name="description" content="Registres d'état civil de Tilh, reproduits page à page : naissances 1890-1909, état civil 1922-1927. Archives départementales des Landes.">
+<meta name="theme-color" content="#f5f2ea">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://adussarps.github.io/dussarps/registres.html">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjZjVmMmVhIi8+PHJlY3QgeD0iMy41IiB5PSIzLjUiIHdpZHRoPSIyNSIgaGVpZ2h0PSIyNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGMzYTJiIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjE2IiB5PSIyMi41IiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxNyIgZmlsbD0iIzhjM2EyYiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RDwvdGV4dD48L3N2Zz4=">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dussarps — généalogie, Landes et Béarn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Les registres — Dussarps">
+<meta property="og:description" content="Registres d'état civil de Tilh, reproduits page à page. Archives départementales des Landes.">
+<meta property="og:url" content="https://adussarps.github.io/dussarps/registres.html">
+<style>
+  :root{
+    --paper:#f5f2ea; --ink:#1b1916; --muted:#6d655a;
+    --line:#d9d3c5; --accent:#8c3a2b; --gold:#b08d57;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+  .skip{
+    position:absolute; left:-9999px; top:0; z-index:60;
+    background:var(--paper); color:var(--ink); border:1px solid var(--accent);
+    padding:10px 16px; font-family:var(--sans); font-size:13px;
+  }
+  .skip:focus{left:12px; top:12px}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--serif); font-size:17px; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px}
+  section{padding:88px 0; border-top:1px solid var(--line)}
+  section:first-of-type{border-top:none}
+
+  .kicker{
+    font-family:var(--sans); font-size:11px; letter-spacing:.22em;
+    text-transform:uppercase; color:var(--muted);
+  }
+  h1{
+    font-size:clamp(48px,9vw,96px); line-height:.94; font-weight:400;
+    letter-spacing:-.03em; margin:.18em 0 .1em;
+  }
+  h2{
+    font-size:clamp(24px,3.2vw,32px); font-weight:400; letter-spacing:-.01em;
+    margin:0 0 8px;
+  }
+  .sub{color:var(--muted); font-size:15px; margin:0 0 36px; font-style:italic}
+  .lede{max-width:52ch; color:#3a352d; font-size:19px}
+  header.wrap{padding-top:96px; padding-bottom:64px}
+  .back{margin:26px 0 0; font-family:var(--sans); font-size:13px}
+  .back a{color:var(--accent); text-decoration:none; border-bottom:1px solid currentColor}
+  .back a:hover{color:var(--ink)}
+
+  /* planches de vignettes */
+  .thumbs{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(132px,1fr));
+    gap:10px; margin:0;
+  }
+  .thumb{
+    display:block; position:relative; width:100%; padding:0; margin:0;
+    border:1px solid var(--line); background:#fff; cursor:zoom-in;
+    font:inherit; color:inherit; -webkit-appearance:none; appearance:none;
+    line-height:0;
+  }
+  .thumb img{width:100%; height:auto; display:block}
+  .thumb .num{
+    position:absolute; right:3px; bottom:3px; padding:1px 4px;
+    font-family:var(--sans); font-size:10px; line-height:1.5; color:var(--muted);
+    background:rgba(245,242,234,.88); border:1px solid var(--line);
+  }
+  .thumb:hover{border-color:var(--muted)}
+  .thumb:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+  .source{
+    margin:26px 0 0; font-family:var(--sans); font-size:11.5px;
+    color:var(--muted); line-height:1.5;
+  }
+  @media(max-width:520px){ .thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:8px} }
+
+  footer{border-top:1px solid var(--line); padding:48px 0 80px; font-family:var(--sans); font-size:12px; color:var(--muted)}
+  footer dl{display:grid; grid-template-columns:auto 1fr; gap:6px 18px; margin:0 0 28px}
+  footer dt{font-variant-numeric:tabular-nums}
+  footer dd{margin:0}
+
+  /* visionneuse plein écran */
+  body.vw-open{overflow:hidden}
+  #viewer{
+    position:fixed; inset:0; z-index:60; display:none; flex-direction:column;
+    background:#141210; color:#f5f2ea;
+  }
+  #viewer.on{display:flex}
+  .vw-bar{
+    display:flex; align-items:center; flex-wrap:wrap; gap:10px 18px;
+    padding:10px 16px; font-family:var(--sans); font-size:12.5px;
+    border-bottom:1px solid rgba(245,242,234,.18);
+  }
+  .vw-title{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:rgba(245,242,234,.7)}
+  .vw-count{margin-left:auto; font-variant-numeric:tabular-nums; letter-spacing:.06em}
+  .vw-goto{display:flex; align-items:center; gap:6px; margin:0}
+  .vw-goto label{color:rgba(245,242,234,.7)}
+  .vw-goto input{
+    width:76px; padding:4px 6px; font-family:var(--sans); font-size:12.5px;
+    background:rgba(245,242,234,.1); color:#f5f2ea;
+    border:1px solid rgba(245,242,234,.35); border-radius:2px;
+  }
+  .vw-goto button, .vw-close{
+    font-family:var(--sans); font-size:12.5px; padding:5px 10px; cursor:pointer;
+    background:rgba(245,242,234,.12); color:#f5f2ea;
+    border:1px solid rgba(245,242,234,.35); border-radius:2px;
+    -webkit-appearance:none; appearance:none;
+  }
+  .vw-close{width:36px; height:36px; padding:0; display:flex; align-items:center; justify-content:center; font-size:15px; line-height:1}
+  .vw-goto button:hover, .vw-close:hover{background:rgba(245,242,234,.22)}
+  .vw-goto input:focus-visible, .vw-goto button:focus-visible, .vw-close:focus-visible{outline:2px solid #f5f2ea; outline-offset:2px}
+  .vw-stage{position:relative; flex:1; min-height:0; display:flex; align-items:center; justify-content:center; overflow:hidden}
+  .vw-stage img{max-width:100%; max-height:100%; object-fit:contain; display:block}
+  .vw-nav{
+    position:absolute; top:0; bottom:0; width:64px; padding:0; border:0; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; color:#f5f2ea;
+    background:linear-gradient(to right, rgba(20,18,15,.7), rgba(20,18,15,0));
+    -webkit-appearance:none; appearance:none;
+  }
+  .vw-nav.prev{left:0}
+  .vw-nav.next{right:0; background:linear-gradient(to left, rgba(20,18,15,.7), rgba(20,18,15,0))}
+  .vw-nav:hover{color:#fff; background:rgba(20,18,15,.55)}
+  .vw-nav:focus-visible{outline:2px solid #f5f2ea; outline-offset:-3px}
+  .vw-nav svg{display:block; filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))}
+  @media(max-width:560px){
+    .vw-nav{width:44px}
+    .vw-nav svg{width:24px; height:24px}
+    .vw-bar{padding:8px 12px; gap:8px 12px}
+    .vw-goto label{display:none}
+  }
+
+  /* impression */
+  @media print{
+    @page{margin:0}
+    body{background:#fff; color:#000; font-size:11pt; line-height:1.5; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    html{scroll-behavior:auto}
+    .wrap{max-width:none; padding:0 16mm}
+    header.wrap{padding:0 16mm 14pt}
+    h1{font-size:30pt; margin:.1em 0 .06em}
+    h2{font-size:15pt}
+    .sub{margin-bottom:12pt}
+    section{padding:14pt 16mm; border-top:1px solid #d9d3c5}
+    section:first-of-type{border-top:none}
+    footer{border-top:1px solid #d9d3c5; padding:14pt 16mm 0}
+    .thumbs{grid-template-columns:repeat(6,1fr); gap:4pt}
+    .thumb{border:1px solid #d9d3c5; break-inside:avoid}
+    .thumb .num{font-size:7pt}
+    .source{margin-top:10pt}
+    #viewer, .skip{display:none !important}
+    a{color:#000; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="wrap">
+  <div class="kicker">Enquête généalogique · Landes &amp; Béarn</div>
+  <h1>Les registres</h1>
+  <p class="lede">Registres d'état civil de Tilh, reproduits page à page. Les extraits cités dans
+  l'enquête y sont replacés dans leur registre.</p>
+  <p class="back"><a href="index.html">Retour à l'enquête</a></p>
+</header>
+
+<main id="contenu">
+<!-- REGISTRES:DEBUT — région écrite par tools/build-registres.py -->
+<section class="wrap" id="4E316-17" data-base="archives/4E316-17"
+         data-count="179" data-cote="4 E 316/17">
+  <h2>Naissances de Tilh, 1890-1909</h2>
+  <p class="sub">Cote 4 E 316/17 · naissances, 1890-1909 · 179 vues</p>
+  <div class="thumbs">
+    <button type="button" class="thumb" data-i="0"><img src="archives/4E316-17/thumb/t001.jpg" width="320" height="227" loading="lazy" decoding="async" alt="Vue 1 du registre 4 E 316/17"><span class="num">1</span></button>
+    <button type="button" class="thumb" data-i="1"><img src="archives/4E316-17/thumb/t002.jpg" width="320" height="243" loading="lazy" decoding="async" alt="Vue 2 du registre 4 E 316/17"><span class="num">2</span></button>
+    <button type="button" class="thumb" data-i="2"><img src="archives/4E316-17/thumb/t003.jpg" width="320" height="240" loading="lazy" decoding="async" alt="Vue 3 du registre 4 E 316/17"><span class="num">3</span></button>
+    <button type="button" class="thumb" data-i="3"><img src="archives/4E316-17/thumb/t004.jpg" width="320" height="242" loading="lazy" decoding="async" alt="Vue 4 du registre 4 E 316/17"><span class="num">4</span></button>
+    <button type="button" class="thumb" data-i="4"><img src="archives/4E316-17/thumb/t005.jpg" width="320" height="242" loading="lazy" decoding="async" alt="Vue 5 du registre 4 E 316/17"><span class="num">5</span></button>
+    <button type="button" class="thumb" data-i="5"><img src="archives/4E316-17/thumb/t006.jpg" width="320" height="241" loading="lazy" decoding="async" alt="Vue 6 du registre 4 E 316/17"><span class="num">6</span></button>
+    <button type="button" class="thumb" data-i="6"><img src="archives/4E316-17/thumb/t007.jpg" width="320" height="239" loading="lazy" decoding="async" alt="Vue 7 du registre 4 E 316/17"><span class="num">7</span></button>
+    <button type="button" class="thumb" data-i="7"><img src="archives/4E316-17/thumb/t008.jpg" width="320" height="240" loading="lazy" decoding="async" alt="Vue 8 du registre 4 E 316/17"><span class="num">8</span></button>
+    <button type="button" class="thumb" data-i="8"><img src="archives/4E316-17/thumb/t009.jpg" width="320" height="235" loading="lazy" decoding="async" alt="Vue 9 du registre 4 E 316/17"><span class="num">9</span></button>
+    <button type="button" class="thumb" data-i="9"><img src="archives/4E316-17/thumb/t010.jpg" width="320" height="237" loading="lazy" decoding="async" alt="Vue 10 du registre 4 E 316/17"><span class="num">10</span></button>
+    <button type="button" class="thumb" data-i="10"><img src="archives/4E316-17/thumb/t011.jpg" width="320" height="236" loading="lazy" decoding="async" alt="Vue 11 du registre 4 E 316/17"><span class="num">11</span></button>
+    <button type="button" class="thumb" data-i="11"><img src="archives/4E316-17/thumb/t012.jpg" width="320" height="236" loading="lazy" decoding="async" alt="Vue 12 du registre 4 E 316/17"><span class="num">12</span></button>
+    <button type="button" class="thumb" data-i="12"><img src="archives/4E316-17/thumb/t013.jpg" width="320" height="235" loading="lazy" decoding="async" alt="Vue 13 du registre 4 E 316/17"><span class="num">13</span></button>
+    <button type="button" class="thumb" data-i="13"><img src="archives/4E316-17/thumb/t014.jpg" width="320" height="237" loading="lazy" decoding="async" alt="Vue 14 du registre 4 E 316/17"><span class="num">14</span></button>
+    <button type="button" class="thumb" data-i="14"><img src="archives/4E316-17/thumb/t015.jpg" width="320" height="237" loading="lazy" decoding="async" alt="Vue 15 du registre 4 E 316/17"><span class="num">15</span></button>
+    <button type="button" class="thumb" data-i="15"><img src="archives/4E316-17/thumb/t016.jpg" width="320" height="236" loading="lazy" decoding="async" alt="Vue 16 du registre 4 E 316/17"><span class="num">16</span></button>
+    <button type="button" class="thumb" data-i="16"><img src="archives/4E316-17/thumb/t017.jpg" width="320" height="235" loading="lazy" decoding="async" alt="Vue 17 du registre 4 E 316/17"><span class="num">17</span></button>
+    <button type="button" class="thumb" data-i="17"><img src="archives/4E316-17/thumb/t018.jpg" width="320" height="234" loading="lazy" decoding="async" alt="Vue 18 du registre 4 E 316/17"><span class="num">18</span></button>
+    <button type="button" class="thumb" data-i="18"><img src="archives/4E316-17/thumb/t019.jpg" width="320" height="235" loading="lazy" decoding="async" alt="Vue 19 du registre 4 E 316/17"><span class="num">19</span></button>
+    <button type="button" class="thumb" data-i="19"><img src="archives/4E316-17/thumb/t020.jpg" width="320" height="235" loading="lazy" decoding="async" alt="Vue 20 du registre 4 E 316/17"><span class="num">20</span></button>
+    <button type="button" class="thumb" data-i="20"><img src="archives/4E316-17/thumb/t021.jpg" width="320" height="234" loading="lazy" decoding="async" alt="Vue 21 du registre 4 E 316/17"><span class="num">21</span></button>
+    <button type="button" class="thumb" data-i="21"><img src="archives/4E316-17/thumb/t022.jpg" width="320" height="235" loading="lazy" decoding="async" alt="Vue 22 du registre 4 E 316/17"><span class="num">22</span></button>
+    <button type="button" class="thumb" data-i="22"><img src="archives/4E316-17/thumb/t023.jpg" width="320" height="234" loading="lazy" decoding="async" alt="Vue 23 du registre 4 E 316/17"><span class="num">23</span></button>
+    <button type="button" class="thumb" data-i="23"><img src="archives/4E316-17/thumb/t024.jpg" width="320" height="233" loading="lazy" decoding="async" alt="Vue 24 du registre 4 E 316/17"><span class="num">24</span></button>
+    <button type="button" class="thumb" data-i="24"><img src="archives/4E316-17/thumb/t025.jpg" width="320" height="232" loading="lazy" decoding="async" alt="Vue 25 du registre 4 E 316/17"><span class="num">25</span></button>
+    <button type="button" class="thumb" data-i="25"><img src="archives/4E316-17/thumb/t026.jpg" width="320" height="233" loading="lazy" decoding="async" alt="Vue 26 du registre 4 E 316/17"><span class="num">26</span></button>
+    <button type="button" class="thumb" data-i="26"><img src="archives/4E316-17/thumb/t027.jpg" width="320" height="231" loading="lazy" decoding="async" alt="Vue 27 du registre 4 E 316/17"><span class="num">27</span></button>
+    <button type="button" class="thumb" data-i="27"><img src="archives/4E316-17/thumb/t028.jpg" width="320" height="232" loading="lazy" decoding="async" alt="Vue 28 du registre 4 E 316/17"><span class="num">28</span></button>
+    <button type="button" class="thumb" data-i="28"><img src="archives/4E316-17/thumb/t029.jpg" width="320" height="232" loading="lazy" decoding="async" alt="Vue 29 du registre 4 E 316/17"><span class="num">29</span></button>
+    <button type="button" class="thumb" data-i="29"><img src="archives/4E316-17/thumb/t030.jpg" width="320" height="231" loading="lazy" decoding="async" alt="Vue 30 du registre 4 E 316/17"><span class="num">30</span></button>
+    <button type="button" class="thumb" data-i="30"><img src="archives/4E316-17/thumb/t031.jpg" width="320" height="231" loading="lazy" decoding="async" alt="Vue 31 du registre 4 E 316/17"><span class="num">31</span></button>
+    <button type="button" class="thumb" data-i="31"><img src="archives/4E316-17/thumb/t032.jpg" width="320" height="232" loading="lazy" decoding="async" alt="Vue 32 du registre 4 E 316/17"><span class="num">32</span></button>
+    <button type="button" class="thumb" data-i="32"><img src="archives/4E316-17/thumb/t033.jpg" width="320" height="232" loading="lazy" decoding="async" alt="Vue 33 du registre 4 E 316/17"><span class="num">33</span></button>
+    <button type="button" class="thumb" data-i="33"><img src="archives/4E316-17/thumb/t034.jpg" width="320" height="231" loading="lazy" decoding="async" alt="Vue 34 du registre 4 E 316/17"><span class="num">34</span></button>
+    <button type="button" class="thumb" data-i="34"><img src="archives/4E316-17/thumb/t035.jpg" width="320" height="230" loading="lazy" decoding="async" alt="Vue 35 du registre 4 E 316/17"><span class="num">35</span></button>
+    <button type="button" class="thumb" data-i="35"><img src="archives/4E316-17/thumb/t036.jpg" width="320" height="230" loading="lazy" decoding="async" alt="Vue 36 du registre 4 E 316/17"><span class="num">36</span></button>
+    <button type="button" class="thumb" data-i="36"><img src="archives/4E316-17/thumb/t037.jpg" width="320" height="230" loading="lazy" decoding="async" alt="Vue 37 du registre 4 E 316/17"><span class="num">37</span></button>
+    <button type="button" class="thumb" data-i="37"><img src="archives/4E316-17/thumb/t038.jpg" width="320" height="230" loading="lazy" decoding="async" alt="Vue 38 du registre 4 E 316/17"><span class="num">38</span></button>
+    <button type="button" class="thumb" data-i="38"><img src="archives/4E316-17/thumb/t039.jpg" width="320" height="229" loading="lazy" decoding="async" alt="Vue 39 du registre 4 E 316/17"><span class="num">39</span></button>
+    <button type="button" class="thumb" data-i="39"><img src="archives/4E316-17/thumb/t040.jpg" width="320" height="230" loading="lazy" decoding="async" alt="Vue 40 du registre 4 E 316/17"><span class="num">40</span></button>
+    <button type="button" class="thumb" data-i="40"><img src="archives/4E316-17/thumb/t041.jpg" width="320" height="230" loading="lazy" decoding="async" alt="Vue 41 du registre 4 E 316/17"><span class="num">41</span></button>
+    <button type="button" class="thumb" data-i="41"><img src="archives/4E316-17/thumb/t042.jpg" width="320" height="230" loading="lazy" decoding="async" alt="Vue 42 du registre 4 E 316/17"><span class="num">42</span></button>
+    <button type="button" class="thumb" data-i="42"><img src="archives/4E316-17/thumb/t043.jpg" width="320" height="229" loading="lazy" decoding="async" alt="Vue 43 du registre 4 E 316/17"><span class="num">43</span></button>
+    <button type="button" class="thumb" data-i="43"><img src="archives/4E316-17/thumb/t044.jpg" width="320" height="228" loading="lazy" decoding="async" alt="Vue 44 du registre 4 E 316/17"><span class="num">44</span></button>
+    <button type="button" class="thumb" data-i="44"><img src="archives/4E316-17/thumb/t045.jpg" width="320" height="228" loading="lazy" decoding="async" alt="Vue 45 du registre 4 E 316/17"><span class="num">45</span></button>
+    <button type="button" class="thumb" data-i="45"><img src="archives/4E316-17/thumb/t046.jpg" width="320" height="228" loading="lazy" decoding="async" alt="Vue 46 du registre 4 E 316/17"><span class="num">46</span></button>
+    <button type="button" class="thumb" data-i="46"><img src="archives/4E316-17/thumb/t047.jpg" width="320" height="228" loading="lazy" decoding="async" alt="Vue 47 du registre 4 E 316/17"><span class="num">47</span></button>
+    <button type="button" class="thumb" data-i="47"><img src="archives/4E316-17/thumb/t048.jpg" width="320" height="228" loading="lazy" decoding="async" alt="Vue 48 du registre 4 E 316/17"><span class="num">48</span></button>
+    <button type="button" class="thumb" data-i="48"><img src="archives/4E316-17/thumb/t049.jpg" width="320" height="228" loading="lazy" decoding="async" alt="Vue 49 du registre 4 E 316/17"><span class="num">49</span></button>
+    <button type="button" class="thumb" data-i="49"><img src="archives/4E316-17/thumb/t050.jpg" width="320" height="228" loading="lazy" decoding="async" alt="Vue 50 du registre 4 E 316/17"><span class="num">50</span></button>
+    <button type="button" class="thumb" data-i="50"><img src="archives/4E316-17/thumb/t051.jpg" width="320" height="228" loading="lazy" decoding="async" alt="Vue 51 du registre 4 E 316/17"><span class="num">51</span></button>
+    <button type="button" class="thumb" data-i="51"><img src="archives/4E316-17/thumb/t052.jpg" width="320" height="227" loading="lazy" decoding="async" alt="Vue 52 du registre 4 E 316/17"><span class="num">52</span></button>
+    <button type="button" class="thumb" data-i="52"><img src="archives/4E316-17/thumb/t053.jpg" width="320" height="227" loading="lazy" decoding="async" alt="Vue 53 du registre 4 E 316/17"><span class="num">53</span></button>
+    <button type="button" class="thumb" data-i="53"><img src="archives/4E316-17/thumb/t054.jpg" width="320" height="227" loading="lazy" decoding="async" alt="Vue 54 du registre 4 E 316/17"><span class="num">54</span></button>
+    <button type="button" class="thumb" data-i="54"><img src="archives/4E316-17/thumb/t055.jpg" width="320" height="227" loading="lazy" decoding="async" alt="Vue 55 du registre 4 E 316/17"><span class="num">55</span></button>
+    <button type="button" class="thumb" data-i="55"><img src="archives/4E316-17/thumb/t056.jpg" width="320" height="227" loading="lazy" decoding="async" alt="Vue 56 du registre 4 E 316/17"><span class="num">56</span></button>
+    <button type="button" class="thumb" data-i="56"><img src="archives/4E316-17/thumb/t057.jpg" width="320" height="227" loading="lazy" decoding="async" alt="Vue 57 du registre 4 E 316/17"><span class="num">57</span></button>
+    <button type="button" class="thumb" data-i="57"><img src="archives/4E316-17/thumb/t058.jpg" width="320" height="226" loading="lazy" decoding="async" alt="Vue 58 du registre 4 E 316/17"><span class="num">58</span></button>
+    <button type="button" class="thumb" data-i="58"><img src="archives/4E316-17/thumb/t059.jpg" width="320" height="225" loading="lazy" decoding="async" alt="Vue 59 du registre 4 E 316/17"><span class="num">59</span></button>
+    <button type="button" class="thumb" data-i="59"><img src="archives/4E316-17/thumb/t060.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 60 du registre 4 E 316/17"><span class="num">60</span></button>
+    <button type="button" class="thumb" data-i="60"><img src="archives/4E316-17/thumb/t061.jpg" width="320" height="223" loading="lazy" decoding="async" alt="Vue 61 du registre 4 E 316/17"><span class="num">61</span></button>
+    <button type="button" class="thumb" data-i="61"><img src="archives/4E316-17/thumb/t062.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 62 du registre 4 E 316/17"><span class="num">62</span></button>
+    <button type="button" class="thumb" data-i="62"><img src="archives/4E316-17/thumb/t063.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 63 du registre 4 E 316/17"><span class="num">63</span></button>
+    <button type="button" class="thumb" data-i="63"><img src="archives/4E316-17/thumb/t064.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 64 du registre 4 E 316/17"><span class="num">64</span></button>
+    <button type="button" class="thumb" data-i="64"><img src="archives/4E316-17/thumb/t065.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 65 du registre 4 E 316/17"><span class="num">65</span></button>
+    <button type="button" class="thumb" data-i="65"><img src="archives/4E316-17/thumb/t066.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 66 du registre 4 E 316/17"><span class="num">66</span></button>
+    <button type="button" class="thumb" data-i="66"><img src="archives/4E316-17/thumb/t067.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 67 du registre 4 E 316/17"><span class="num">67</span></button>
+    <button type="button" class="thumb" data-i="67"><img src="archives/4E316-17/thumb/t068.jpg" width="320" height="226" loading="lazy" decoding="async" alt="Vue 68 du registre 4 E 316/17"><span class="num">68</span></button>
+    <button type="button" class="thumb" data-i="68"><img src="archives/4E316-17/thumb/t069.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 69 du registre 4 E 316/17"><span class="num">69</span></button>
+    <button type="button" class="thumb" data-i="69"><img src="archives/4E316-17/thumb/t070.jpg" width="320" height="226" loading="lazy" decoding="async" alt="Vue 70 du registre 4 E 316/17"><span class="num">70</span></button>
+    <button type="button" class="thumb" data-i="70"><img src="archives/4E316-17/thumb/t071.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 71 du registre 4 E 316/17"><span class="num">71</span></button>
+    <button type="button" class="thumb" data-i="71"><img src="archives/4E316-17/thumb/t072.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 72 du registre 4 E 316/17"><span class="num">72</span></button>
+    <button type="button" class="thumb" data-i="72"><img src="archives/4E316-17/thumb/t073.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 73 du registre 4 E 316/17"><span class="num">73</span></button>
+    <button type="button" class="thumb" data-i="73"><img src="archives/4E316-17/thumb/t074.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 74 du registre 4 E 316/17"><span class="num">74</span></button>
+    <button type="button" class="thumb" data-i="74"><img src="archives/4E316-17/thumb/t075.jpg" width="320" height="223" loading="lazy" decoding="async" alt="Vue 75 du registre 4 E 316/17"><span class="num">75</span></button>
+    <button type="button" class="thumb" data-i="75"><img src="archives/4E316-17/thumb/t076.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 76 du registre 4 E 316/17"><span class="num">76</span></button>
+    <button type="button" class="thumb" data-i="76"><img src="archives/4E316-17/thumb/t077.jpg" width="320" height="223" loading="lazy" decoding="async" alt="Vue 77 du registre 4 E 316/17"><span class="num">77</span></button>
+    <button type="button" class="thumb" data-i="77"><img src="archives/4E316-17/thumb/t078.jpg" width="320" height="223" loading="lazy" decoding="async" alt="Vue 78 du registre 4 E 316/17"><span class="num">78</span></button>
+    <button type="button" class="thumb" data-i="78"><img src="archives/4E316-17/thumb/t079.jpg" width="320" height="223" loading="lazy" decoding="async" alt="Vue 79 du registre 4 E 316/17"><span class="num">79</span></button>
+    <button type="button" class="thumb" data-i="79"><img src="archives/4E316-17/thumb/t080.jpg" width="320" height="223" loading="lazy" decoding="async" alt="Vue 80 du registre 4 E 316/17"><span class="num">80</span></button>
+    <button type="button" class="thumb" data-i="80"><img src="archives/4E316-17/thumb/t081.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 81 du registre 4 E 316/17"><span class="num">81</span></button>
+    <button type="button" class="thumb" data-i="81"><img src="archives/4E316-17/thumb/t082.jpg" width="320" height="223" loading="lazy" decoding="async" alt="Vue 82 du registre 4 E 316/17"><span class="num">82</span></button>
+    <button type="button" class="thumb" data-i="82"><img src="archives/4E316-17/thumb/t083.jpg" width="320" height="223" loading="lazy" decoding="async" alt="Vue 83 du registre 4 E 316/17"><span class="num">83</span></button>
+    <button type="button" class="thumb" data-i="83"><img src="archives/4E316-17/thumb/t084.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 84 du registre 4 E 316/17"><span class="num">84</span></button>
+    <button type="button" class="thumb" data-i="84"><img src="archives/4E316-17/thumb/t085.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 85 du registre 4 E 316/17"><span class="num">85</span></button>
+    <button type="button" class="thumb" data-i="85"><img src="archives/4E316-17/thumb/t086.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 86 du registre 4 E 316/17"><span class="num">86</span></button>
+    <button type="button" class="thumb" data-i="86"><img src="archives/4E316-17/thumb/t087.jpg" width="320" height="223" loading="lazy" decoding="async" alt="Vue 87 du registre 4 E 316/17"><span class="num">87</span></button>
+    <button type="button" class="thumb" data-i="87"><img src="archives/4E316-17/thumb/t088.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 88 du registre 4 E 316/17"><span class="num">88</span></button>
+    <button type="button" class="thumb" data-i="88"><img src="archives/4E316-17/thumb/t089.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 89 du registre 4 E 316/17"><span class="num">89</span></button>
+    <button type="button" class="thumb" data-i="89"><img src="archives/4E316-17/thumb/t090.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 90 du registre 4 E 316/17"><span class="num">90</span></button>
+    <button type="button" class="thumb" data-i="90"><img src="archives/4E316-17/thumb/t091.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 91 du registre 4 E 316/17"><span class="num">91</span></button>
+    <button type="button" class="thumb" data-i="91"><img src="archives/4E316-17/thumb/t092.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 92 du registre 4 E 316/17"><span class="num">92</span></button>
+    <button type="button" class="thumb" data-i="92"><img src="archives/4E316-17/thumb/t093.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 93 du registre 4 E 316/17"><span class="num">93</span></button>
+    <button type="button" class="thumb" data-i="93"><img src="archives/4E316-17/thumb/t094.jpg" width="320" height="225" loading="lazy" decoding="async" alt="Vue 94 du registre 4 E 316/17"><span class="num">94</span></button>
+    <button type="button" class="thumb" data-i="94"><img src="archives/4E316-17/thumb/t095.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 95 du registre 4 E 316/17"><span class="num">95</span></button>
+    <button type="button" class="thumb" data-i="95"><img src="archives/4E316-17/thumb/t096.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 96 du registre 4 E 316/17"><span class="num">96</span></button>
+    <button type="button" class="thumb" data-i="96"><img src="archives/4E316-17/thumb/t097.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 97 du registre 4 E 316/17"><span class="num">97</span></button>
+    <button type="button" class="thumb" data-i="97"><img src="archives/4E316-17/thumb/t098.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 98 du registre 4 E 316/17"><span class="num">98</span></button>
+    <button type="button" class="thumb" data-i="98"><img src="archives/4E316-17/thumb/t099.jpg" width="320" height="223" loading="lazy" decoding="async" alt="Vue 99 du registre 4 E 316/17"><span class="num">99</span></button>
+    <button type="button" class="thumb" data-i="99"><img src="archives/4E316-17/thumb/t100.jpg" width="320" height="225" loading="lazy" decoding="async" alt="Vue 100 du registre 4 E 316/17"><span class="num">100</span></button>
+    <button type="button" class="thumb" data-i="100"><img src="archives/4E316-17/thumb/t101.jpg" width="320" height="225" loading="lazy" decoding="async" alt="Vue 101 du registre 4 E 316/17"><span class="num">101</span></button>
+    <button type="button" class="thumb" data-i="101"><img src="archives/4E316-17/thumb/t102.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 102 du registre 4 E 316/17"><span class="num">102</span></button>
+    <button type="button" class="thumb" data-i="102"><img src="archives/4E316-17/thumb/t103.jpg" width="320" height="225" loading="lazy" decoding="async" alt="Vue 103 du registre 4 E 316/17"><span class="num">103</span></button>
+    <button type="button" class="thumb" data-i="103"><img src="archives/4E316-17/thumb/t104.jpg" width="320" height="260" loading="lazy" decoding="async" alt="Vue 104 du registre 4 E 316/17"><span class="num">104</span></button>
+    <button type="button" class="thumb" data-i="104"><img src="archives/4E316-17/thumb/t105.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 105 du registre 4 E 316/17"><span class="num">105</span></button>
+    <button type="button" class="thumb" data-i="105"><img src="archives/4E316-17/thumb/t106.jpg" width="320" height="225" loading="lazy" decoding="async" alt="Vue 106 du registre 4 E 316/17"><span class="num">106</span></button>
+    <button type="button" class="thumb" data-i="106"><img src="archives/4E316-17/thumb/t107.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 107 du registre 4 E 316/17"><span class="num">107</span></button>
+    <button type="button" class="thumb" data-i="107"><img src="archives/4E316-17/thumb/t108.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 108 du registre 4 E 316/17"><span class="num">108</span></button>
+    <button type="button" class="thumb" data-i="108"><img src="archives/4E316-17/thumb/t109.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 109 du registre 4 E 316/17"><span class="num">109</span></button>
+    <button type="button" class="thumb" data-i="109"><img src="archives/4E316-17/thumb/t110.jpg" width="320" height="223" loading="lazy" decoding="async" alt="Vue 110 du registre 4 E 316/17"><span class="num">110</span></button>
+    <button type="button" class="thumb" data-i="110"><img src="archives/4E316-17/thumb/t111.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 111 du registre 4 E 316/17"><span class="num">111</span></button>
+    <button type="button" class="thumb" data-i="111"><img src="archives/4E316-17/thumb/t112.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 112 du registre 4 E 316/17"><span class="num">112</span></button>
+    <button type="button" class="thumb" data-i="112"><img src="archives/4E316-17/thumb/t113.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 113 du registre 4 E 316/17"><span class="num">113</span></button>
+    <button type="button" class="thumb" data-i="113"><img src="archives/4E316-17/thumb/t114.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 114 du registre 4 E 316/17"><span class="num">114</span></button>
+    <button type="button" class="thumb" data-i="114"><img src="archives/4E316-17/thumb/t115.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 115 du registre 4 E 316/17"><span class="num">115</span></button>
+    <button type="button" class="thumb" data-i="115"><img src="archives/4E316-17/thumb/t116.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 116 du registre 4 E 316/17"><span class="num">116</span></button>
+    <button type="button" class="thumb" data-i="116"><img src="archives/4E316-17/thumb/t117.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 117 du registre 4 E 316/17"><span class="num">117</span></button>
+    <button type="button" class="thumb" data-i="117"><img src="archives/4E316-17/thumb/t118.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 118 du registre 4 E 316/17"><span class="num">118</span></button>
+    <button type="button" class="thumb" data-i="118"><img src="archives/4E316-17/thumb/t119.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 119 du registre 4 E 316/17"><span class="num">119</span></button>
+    <button type="button" class="thumb" data-i="119"><img src="archives/4E316-17/thumb/t120.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 120 du registre 4 E 316/17"><span class="num">120</span></button>
+    <button type="button" class="thumb" data-i="120"><img src="archives/4E316-17/thumb/t121.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 121 du registre 4 E 316/17"><span class="num">121</span></button>
+    <button type="button" class="thumb" data-i="121"><img src="archives/4E316-17/thumb/t122.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 122 du registre 4 E 316/17"><span class="num">122</span></button>
+    <button type="button" class="thumb" data-i="122"><img src="archives/4E316-17/thumb/t123.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 123 du registre 4 E 316/17"><span class="num">123</span></button>
+    <button type="button" class="thumb" data-i="123"><img src="archives/4E316-17/thumb/t124.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 124 du registre 4 E 316/17"><span class="num">124</span></button>
+    <button type="button" class="thumb" data-i="124"><img src="archives/4E316-17/thumb/t125.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 125 du registre 4 E 316/17"><span class="num">125</span></button>
+    <button type="button" class="thumb" data-i="125"><img src="archives/4E316-17/thumb/t126.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 126 du registre 4 E 316/17"><span class="num">126</span></button>
+    <button type="button" class="thumb" data-i="126"><img src="archives/4E316-17/thumb/t127.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 127 du registre 4 E 316/17"><span class="num">127</span></button>
+    <button type="button" class="thumb" data-i="127"><img src="archives/4E316-17/thumb/t128.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 128 du registre 4 E 316/17"><span class="num">128</span></button>
+    <button type="button" class="thumb" data-i="128"><img src="archives/4E316-17/thumb/t129.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 129 du registre 4 E 316/17"><span class="num">129</span></button>
+    <button type="button" class="thumb" data-i="129"><img src="archives/4E316-17/thumb/t130.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 130 du registre 4 E 316/17"><span class="num">130</span></button>
+    <button type="button" class="thumb" data-i="130"><img src="archives/4E316-17/thumb/t131.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 131 du registre 4 E 316/17"><span class="num">131</span></button>
+    <button type="button" class="thumb" data-i="131"><img src="archives/4E316-17/thumb/t132.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 132 du registre 4 E 316/17"><span class="num">132</span></button>
+    <button type="button" class="thumb" data-i="132"><img src="archives/4E316-17/thumb/t133.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 133 du registre 4 E 316/17"><span class="num">133</span></button>
+    <button type="button" class="thumb" data-i="133"><img src="archives/4E316-17/thumb/t134.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 134 du registre 4 E 316/17"><span class="num">134</span></button>
+    <button type="button" class="thumb" data-i="134"><img src="archives/4E316-17/thumb/t135.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 135 du registre 4 E 316/17"><span class="num">135</span></button>
+    <button type="button" class="thumb" data-i="135"><img src="archives/4E316-17/thumb/t136.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 136 du registre 4 E 316/17"><span class="num">136</span></button>
+    <button type="button" class="thumb" data-i="136"><img src="archives/4E316-17/thumb/t137.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 137 du registre 4 E 316/17"><span class="num">137</span></button>
+    <button type="button" class="thumb" data-i="137"><img src="archives/4E316-17/thumb/t138.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 138 du registre 4 E 316/17"><span class="num">138</span></button>
+    <button type="button" class="thumb" data-i="138"><img src="archives/4E316-17/thumb/t139.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 139 du registre 4 E 316/17"><span class="num">139</span></button>
+    <button type="button" class="thumb" data-i="139"><img src="archives/4E316-17/thumb/t140.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 140 du registre 4 E 316/17"><span class="num">140</span></button>
+    <button type="button" class="thumb" data-i="140"><img src="archives/4E316-17/thumb/t141.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 141 du registre 4 E 316/17"><span class="num">141</span></button>
+    <button type="button" class="thumb" data-i="141"><img src="archives/4E316-17/thumb/t142.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 142 du registre 4 E 316/17"><span class="num">142</span></button>
+    <button type="button" class="thumb" data-i="142"><img src="archives/4E316-17/thumb/t143.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 143 du registre 4 E 316/17"><span class="num">143</span></button>
+    <button type="button" class="thumb" data-i="143"><img src="archives/4E316-17/thumb/t144.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 144 du registre 4 E 316/17"><span class="num">144</span></button>
+    <button type="button" class="thumb" data-i="144"><img src="archives/4E316-17/thumb/t145.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 145 du registre 4 E 316/17"><span class="num">145</span></button>
+    <button type="button" class="thumb" data-i="145"><img src="archives/4E316-17/thumb/t146.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 146 du registre 4 E 316/17"><span class="num">146</span></button>
+    <button type="button" class="thumb" data-i="146"><img src="archives/4E316-17/thumb/t147.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 147 du registre 4 E 316/17"><span class="num">147</span></button>
+    <button type="button" class="thumb" data-i="147"><img src="archives/4E316-17/thumb/t148.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 148 du registre 4 E 316/17"><span class="num">148</span></button>
+    <button type="button" class="thumb" data-i="148"><img src="archives/4E316-17/thumb/t149.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 149 du registre 4 E 316/17"><span class="num">149</span></button>
+    <button type="button" class="thumb" data-i="149"><img src="archives/4E316-17/thumb/t150.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 150 du registre 4 E 316/17"><span class="num">150</span></button>
+    <button type="button" class="thumb" data-i="150"><img src="archives/4E316-17/thumb/t151.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 151 du registre 4 E 316/17"><span class="num">151</span></button>
+    <button type="button" class="thumb" data-i="151"><img src="archives/4E316-17/thumb/t152.jpg" width="320" height="232" loading="lazy" decoding="async" alt="Vue 152 du registre 4 E 316/17"><span class="num">152</span></button>
+    <button type="button" class="thumb" data-i="152"><img src="archives/4E316-17/thumb/t153.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 153 du registre 4 E 316/17"><span class="num">153</span></button>
+    <button type="button" class="thumb" data-i="153"><img src="archives/4E316-17/thumb/t154.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 154 du registre 4 E 316/17"><span class="num">154</span></button>
+    <button type="button" class="thumb" data-i="154"><img src="archives/4E316-17/thumb/t155.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 155 du registre 4 E 316/17"><span class="num">155</span></button>
+    <button type="button" class="thumb" data-i="155"><img src="archives/4E316-17/thumb/t156.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 156 du registre 4 E 316/17"><span class="num">156</span></button>
+    <button type="button" class="thumb" data-i="156"><img src="archives/4E316-17/thumb/t157.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 157 du registre 4 E 316/17"><span class="num">157</span></button>
+    <button type="button" class="thumb" data-i="157"><img src="archives/4E316-17/thumb/t158.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 158 du registre 4 E 316/17"><span class="num">158</span></button>
+    <button type="button" class="thumb" data-i="158"><img src="archives/4E316-17/thumb/t159.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 159 du registre 4 E 316/17"><span class="num">159</span></button>
+    <button type="button" class="thumb" data-i="159"><img src="archives/4E316-17/thumb/t160.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 160 du registre 4 E 316/17"><span class="num">160</span></button>
+    <button type="button" class="thumb" data-i="160"><img src="archives/4E316-17/thumb/t161.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 161 du registre 4 E 316/17"><span class="num">161</span></button>
+    <button type="button" class="thumb" data-i="161"><img src="archives/4E316-17/thumb/t162.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 162 du registre 4 E 316/17"><span class="num">162</span></button>
+    <button type="button" class="thumb" data-i="162"><img src="archives/4E316-17/thumb/t163.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 163 du registre 4 E 316/17"><span class="num">163</span></button>
+    <button type="button" class="thumb" data-i="163"><img src="archives/4E316-17/thumb/t164.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 164 du registre 4 E 316/17"><span class="num">164</span></button>
+    <button type="button" class="thumb" data-i="164"><img src="archives/4E316-17/thumb/t165.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 165 du registre 4 E 316/17"><span class="num">165</span></button>
+    <button type="button" class="thumb" data-i="165"><img src="archives/4E316-17/thumb/t166.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 166 du registre 4 E 316/17"><span class="num">166</span></button>
+    <button type="button" class="thumb" data-i="166"><img src="archives/4E316-17/thumb/t167.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 167 du registre 4 E 316/17"><span class="num">167</span></button>
+    <button type="button" class="thumb" data-i="167"><img src="archives/4E316-17/thumb/t168.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 168 du registre 4 E 316/17"><span class="num">168</span></button>
+    <button type="button" class="thumb" data-i="168"><img src="archives/4E316-17/thumb/t169.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 169 du registre 4 E 316/17"><span class="num">169</span></button>
+    <button type="button" class="thumb" data-i="169"><img src="archives/4E316-17/thumb/t170.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 170 du registre 4 E 316/17"><span class="num">170</span></button>
+    <button type="button" class="thumb" data-i="170"><img src="archives/4E316-17/thumb/t171.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 171 du registre 4 E 316/17"><span class="num">171</span></button>
+    <button type="button" class="thumb" data-i="171"><img src="archives/4E316-17/thumb/t172.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 172 du registre 4 E 316/17"><span class="num">172</span></button>
+    <button type="button" class="thumb" data-i="172"><img src="archives/4E316-17/thumb/t173.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 173 du registre 4 E 316/17"><span class="num">173</span></button>
+    <button type="button" class="thumb" data-i="173"><img src="archives/4E316-17/thumb/t174.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 174 du registre 4 E 316/17"><span class="num">174</span></button>
+    <button type="button" class="thumb" data-i="174"><img src="archives/4E316-17/thumb/t175.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 175 du registre 4 E 316/17"><span class="num">175</span></button>
+    <button type="button" class="thumb" data-i="175"><img src="archives/4E316-17/thumb/t176.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 176 du registre 4 E 316/17"><span class="num">176</span></button>
+    <button type="button" class="thumb" data-i="176"><img src="archives/4E316-17/thumb/t177.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 177 du registre 4 E 316/17"><span class="num">177</span></button>
+    <button type="button" class="thumb" data-i="177"><img src="archives/4E316-17/thumb/t178.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 178 du registre 4 E 316/17"><span class="num">178</span></button>
+    <button type="button" class="thumb" data-i="178"><img src="archives/4E316-17/thumb/t179.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 179 du registre 4 E 316/17"><span class="num">179</span></button>
+  </div>
+  <p class="source">Archives départementales des Landes, cote 4 E 316/17, reproduction pour la recherche.</p>
+</section>
+<section class="wrap" id="4E316-24" data-base="archives/4E316-24"
+         data-count="208" data-cote="4 E 316/24">
+  <h2>État civil de Tilh, 1922-1927</h2>
+  <p class="sub">Cote 4 E 316/24 · naissances, mariages et décès, 1922-1927 · 208 vues</p>
+  <div class="thumbs">
+    <button type="button" class="thumb" data-i="0"><img src="archives/4E316-24/thumb/t001.jpg" width="320" height="234" loading="lazy" decoding="async" alt="Vue 1 du registre 4 E 316/24"><span class="num">1</span></button>
+    <button type="button" class="thumb" data-i="1"><img src="archives/4E316-24/thumb/t002.jpg" width="320" height="234" loading="lazy" decoding="async" alt="Vue 2 du registre 4 E 316/24"><span class="num">2</span></button>
+    <button type="button" class="thumb" data-i="2"><img src="archives/4E316-24/thumb/t003.jpg" width="320" height="234" loading="lazy" decoding="async" alt="Vue 3 du registre 4 E 316/24"><span class="num">3</span></button>
+    <button type="button" class="thumb" data-i="3"><img src="archives/4E316-24/thumb/t004.jpg" width="320" height="235" loading="lazy" decoding="async" alt="Vue 4 du registre 4 E 316/24"><span class="num">4</span></button>
+    <button type="button" class="thumb" data-i="4"><img src="archives/4E316-24/thumb/t005.jpg" width="320" height="236" loading="lazy" decoding="async" alt="Vue 5 du registre 4 E 316/24"><span class="num">5</span></button>
+    <button type="button" class="thumb" data-i="5"><img src="archives/4E316-24/thumb/t006.jpg" width="320" height="237" loading="lazy" decoding="async" alt="Vue 6 du registre 4 E 316/24"><span class="num">6</span></button>
+    <button type="button" class="thumb" data-i="6"><img src="archives/4E316-24/thumb/t007.jpg" width="320" height="236" loading="lazy" decoding="async" alt="Vue 7 du registre 4 E 316/24"><span class="num">7</span></button>
+    <button type="button" class="thumb" data-i="7"><img src="archives/4E316-24/thumb/t008.jpg" width="320" height="237" loading="lazy" decoding="async" alt="Vue 8 du registre 4 E 316/24"><span class="num">8</span></button>
+    <button type="button" class="thumb" data-i="8"><img src="archives/4E316-24/thumb/t009.jpg" width="320" height="231" loading="lazy" decoding="async" alt="Vue 9 du registre 4 E 316/24"><span class="num">9</span></button>
+    <button type="button" class="thumb" data-i="9"><img src="archives/4E316-24/thumb/t010.jpg" width="320" height="231" loading="lazy" decoding="async" alt="Vue 10 du registre 4 E 316/24"><span class="num">10</span></button>
+    <button type="button" class="thumb" data-i="10"><img src="archives/4E316-24/thumb/t011.jpg" width="320" height="231" loading="lazy" decoding="async" alt="Vue 11 du registre 4 E 316/24"><span class="num">11</span></button>
+    <button type="button" class="thumb" data-i="11"><img src="archives/4E316-24/thumb/t012.jpg" width="320" height="231" loading="lazy" decoding="async" alt="Vue 12 du registre 4 E 316/24"><span class="num">12</span></button>
+    <button type="button" class="thumb" data-i="12"><img src="archives/4E316-24/thumb/t013.jpg" width="320" height="230" loading="lazy" decoding="async" alt="Vue 13 du registre 4 E 316/24"><span class="num">13</span></button>
+    <button type="button" class="thumb" data-i="13"><img src="archives/4E316-24/thumb/t014.jpg" width="320" height="229" loading="lazy" decoding="async" alt="Vue 14 du registre 4 E 316/24"><span class="num">14</span></button>
+    <button type="button" class="thumb" data-i="14"><img src="archives/4E316-24/thumb/t015.jpg" width="320" height="229" loading="lazy" decoding="async" alt="Vue 15 du registre 4 E 316/24"><span class="num">15</span></button>
+    <button type="button" class="thumb" data-i="15"><img src="archives/4E316-24/thumb/t016.jpg" width="320" height="228" loading="lazy" decoding="async" alt="Vue 16 du registre 4 E 316/24"><span class="num">16</span></button>
+    <button type="button" class="thumb" data-i="16"><img src="archives/4E316-24/thumb/t017.jpg" width="320" height="227" loading="lazy" decoding="async" alt="Vue 17 du registre 4 E 316/24"><span class="num">17</span></button>
+    <button type="button" class="thumb" data-i="17"><img src="archives/4E316-24/thumb/t018.jpg" width="320" height="228" loading="lazy" decoding="async" alt="Vue 18 du registre 4 E 316/24"><span class="num">18</span></button>
+    <button type="button" class="thumb" data-i="18"><img src="archives/4E316-24/thumb/t019.jpg" width="320" height="228" loading="lazy" decoding="async" alt="Vue 19 du registre 4 E 316/24"><span class="num">19</span></button>
+    <button type="button" class="thumb" data-i="19"><img src="archives/4E316-24/thumb/t020.jpg" width="320" height="226" loading="lazy" decoding="async" alt="Vue 20 du registre 4 E 316/24"><span class="num">20</span></button>
+    <button type="button" class="thumb" data-i="20"><img src="archives/4E316-24/thumb/t021.jpg" width="320" height="228" loading="lazy" decoding="async" alt="Vue 21 du registre 4 E 316/24"><span class="num">21</span></button>
+    <button type="button" class="thumb" data-i="21"><img src="archives/4E316-24/thumb/t022.jpg" width="320" height="226" loading="lazy" decoding="async" alt="Vue 22 du registre 4 E 316/24"><span class="num">22</span></button>
+    <button type="button" class="thumb" data-i="22"><img src="archives/4E316-24/thumb/t023.jpg" width="320" height="227" loading="lazy" decoding="async" alt="Vue 23 du registre 4 E 316/24"><span class="num">23</span></button>
+    <button type="button" class="thumb" data-i="23"><img src="archives/4E316-24/thumb/t024.jpg" width="320" height="226" loading="lazy" decoding="async" alt="Vue 24 du registre 4 E 316/24"><span class="num">24</span></button>
+    <button type="button" class="thumb" data-i="24"><img src="archives/4E316-24/thumb/t025.jpg" width="320" height="226" loading="lazy" decoding="async" alt="Vue 25 du registre 4 E 316/24"><span class="num">25</span></button>
+    <button type="button" class="thumb" data-i="25"><img src="archives/4E316-24/thumb/t026.jpg" width="320" height="227" loading="lazy" decoding="async" alt="Vue 26 du registre 4 E 316/24"><span class="num">26</span></button>
+    <button type="button" class="thumb" data-i="26"><img src="archives/4E316-24/thumb/t027.jpg" width="320" height="226" loading="lazy" decoding="async" alt="Vue 27 du registre 4 E 316/24"><span class="num">27</span></button>
+    <button type="button" class="thumb" data-i="27"><img src="archives/4E316-24/thumb/t028.jpg" width="320" height="225" loading="lazy" decoding="async" alt="Vue 28 du registre 4 E 316/24"><span class="num">28</span></button>
+    <button type="button" class="thumb" data-i="28"><img src="archives/4E316-24/thumb/t029.jpg" width="320" height="228" loading="lazy" decoding="async" alt="Vue 29 du registre 4 E 316/24"><span class="num">29</span></button>
+    <button type="button" class="thumb" data-i="29"><img src="archives/4E316-24/thumb/t030.jpg" width="320" height="228" loading="lazy" decoding="async" alt="Vue 30 du registre 4 E 316/24"><span class="num">30</span></button>
+    <button type="button" class="thumb" data-i="30"><img src="archives/4E316-24/thumb/t031.jpg" width="320" height="228" loading="lazy" decoding="async" alt="Vue 31 du registre 4 E 316/24"><span class="num">31</span></button>
+    <button type="button" class="thumb" data-i="31"><img src="archives/4E316-24/thumb/t032.jpg" width="320" height="228" loading="lazy" decoding="async" alt="Vue 32 du registre 4 E 316/24"><span class="num">32</span></button>
+    <button type="button" class="thumb" data-i="32"><img src="archives/4E316-24/thumb/t033.jpg" width="320" height="227" loading="lazy" decoding="async" alt="Vue 33 du registre 4 E 316/24"><span class="num">33</span></button>
+    <button type="button" class="thumb" data-i="33"><img src="archives/4E316-24/thumb/t034.jpg" width="320" height="226" loading="lazy" decoding="async" alt="Vue 34 du registre 4 E 316/24"><span class="num">34</span></button>
+    <button type="button" class="thumb" data-i="34"><img src="archives/4E316-24/thumb/t035.jpg" width="320" height="226" loading="lazy" decoding="async" alt="Vue 35 du registre 4 E 316/24"><span class="num">35</span></button>
+    <button type="button" class="thumb" data-i="35"><img src="archives/4E316-24/thumb/t036.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 36 du registre 4 E 316/24"><span class="num">36</span></button>
+    <button type="button" class="thumb" data-i="36"><img src="archives/4E316-24/thumb/t037.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 37 du registre 4 E 316/24"><span class="num">37</span></button>
+    <button type="button" class="thumb" data-i="37"><img src="archives/4E316-24/thumb/t038.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 38 du registre 4 E 316/24"><span class="num">38</span></button>
+    <button type="button" class="thumb" data-i="38"><img src="archives/4E316-24/thumb/t039.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 39 du registre 4 E 316/24"><span class="num">39</span></button>
+    <button type="button" class="thumb" data-i="39"><img src="archives/4E316-24/thumb/t040.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 40 du registre 4 E 316/24"><span class="num">40</span></button>
+    <button type="button" class="thumb" data-i="40"><img src="archives/4E316-24/thumb/t041.jpg" width="320" height="223" loading="lazy" decoding="async" alt="Vue 41 du registre 4 E 316/24"><span class="num">41</span></button>
+    <button type="button" class="thumb" data-i="41"><img src="archives/4E316-24/thumb/t042.jpg" width="320" height="223" loading="lazy" decoding="async" alt="Vue 42 du registre 4 E 316/24"><span class="num">42</span></button>
+    <button type="button" class="thumb" data-i="42"><img src="archives/4E316-24/thumb/t043.jpg" width="320" height="223" loading="lazy" decoding="async" alt="Vue 43 du registre 4 E 316/24"><span class="num">43</span></button>
+    <button type="button" class="thumb" data-i="43"><img src="archives/4E316-24/thumb/t044.jpg" width="320" height="223" loading="lazy" decoding="async" alt="Vue 44 du registre 4 E 316/24"><span class="num">44</span></button>
+    <button type="button" class="thumb" data-i="44"><img src="archives/4E316-24/thumb/t045.jpg" width="320" height="223" loading="lazy" decoding="async" alt="Vue 45 du registre 4 E 316/24"><span class="num">45</span></button>
+    <button type="button" class="thumb" data-i="45"><img src="archives/4E316-24/thumb/t046.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 46 du registre 4 E 316/24"><span class="num">46</span></button>
+    <button type="button" class="thumb" data-i="46"><img src="archives/4E316-24/thumb/t047.jpg" width="320" height="223" loading="lazy" decoding="async" alt="Vue 47 du registre 4 E 316/24"><span class="num">47</span></button>
+    <button type="button" class="thumb" data-i="47"><img src="archives/4E316-24/thumb/t048.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 48 du registre 4 E 316/24"><span class="num">48</span></button>
+    <button type="button" class="thumb" data-i="48"><img src="archives/4E316-24/thumb/t049.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 49 du registre 4 E 316/24"><span class="num">49</span></button>
+    <button type="button" class="thumb" data-i="49"><img src="archives/4E316-24/thumb/t050.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 50 du registre 4 E 316/24"><span class="num">50</span></button>
+    <button type="button" class="thumb" data-i="50"><img src="archives/4E316-24/thumb/t051.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 51 du registre 4 E 316/24"><span class="num">51</span></button>
+    <button type="button" class="thumb" data-i="51"><img src="archives/4E316-24/thumb/t052.jpg" width="320" height="223" loading="lazy" decoding="async" alt="Vue 52 du registre 4 E 316/24"><span class="num">52</span></button>
+    <button type="button" class="thumb" data-i="52"><img src="archives/4E316-24/thumb/t053.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 53 du registre 4 E 316/24"><span class="num">53</span></button>
+    <button type="button" class="thumb" data-i="53"><img src="archives/4E316-24/thumb/t054.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 54 du registre 4 E 316/24"><span class="num">54</span></button>
+    <button type="button" class="thumb" data-i="54"><img src="archives/4E316-24/thumb/t055.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 55 du registre 4 E 316/24"><span class="num">55</span></button>
+    <button type="button" class="thumb" data-i="55"><img src="archives/4E316-24/thumb/t056.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 56 du registre 4 E 316/24"><span class="num">56</span></button>
+    <button type="button" class="thumb" data-i="56"><img src="archives/4E316-24/thumb/t057.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 57 du registre 4 E 316/24"><span class="num">57</span></button>
+    <button type="button" class="thumb" data-i="57"><img src="archives/4E316-24/thumb/t058.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 58 du registre 4 E 316/24"><span class="num">58</span></button>
+    <button type="button" class="thumb" data-i="58"><img src="archives/4E316-24/thumb/t059.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 59 du registre 4 E 316/24"><span class="num">59</span></button>
+    <button type="button" class="thumb" data-i="59"><img src="archives/4E316-24/thumb/t060.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 60 du registre 4 E 316/24"><span class="num">60</span></button>
+    <button type="button" class="thumb" data-i="60"><img src="archives/4E316-24/thumb/t061.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 61 du registre 4 E 316/24"><span class="num">61</span></button>
+    <button type="button" class="thumb" data-i="61"><img src="archives/4E316-24/thumb/t062.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 62 du registre 4 E 316/24"><span class="num">62</span></button>
+    <button type="button" class="thumb" data-i="62"><img src="archives/4E316-24/thumb/t063.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 63 du registre 4 E 316/24"><span class="num">63</span></button>
+    <button type="button" class="thumb" data-i="63"><img src="archives/4E316-24/thumb/t064.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 64 du registre 4 E 316/24"><span class="num">64</span></button>
+    <button type="button" class="thumb" data-i="64"><img src="archives/4E316-24/thumb/t065.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 65 du registre 4 E 316/24"><span class="num">65</span></button>
+    <button type="button" class="thumb" data-i="65"><img src="archives/4E316-24/thumb/t066.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 66 du registre 4 E 316/24"><span class="num">66</span></button>
+    <button type="button" class="thumb" data-i="66"><img src="archives/4E316-24/thumb/t067.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 67 du registre 4 E 316/24"><span class="num">67</span></button>
+    <button type="button" class="thumb" data-i="67"><img src="archives/4E316-24/thumb/t068.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 68 du registre 4 E 316/24"><span class="num">68</span></button>
+    <button type="button" class="thumb" data-i="68"><img src="archives/4E316-24/thumb/t069.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 69 du registre 4 E 316/24"><span class="num">69</span></button>
+    <button type="button" class="thumb" data-i="69"><img src="archives/4E316-24/thumb/t070.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 70 du registre 4 E 316/24"><span class="num">70</span></button>
+    <button type="button" class="thumb" data-i="70"><img src="archives/4E316-24/thumb/t071.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 71 du registre 4 E 316/24"><span class="num">71</span></button>
+    <button type="button" class="thumb" data-i="71"><img src="archives/4E316-24/thumb/t072.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 72 du registre 4 E 316/24"><span class="num">72</span></button>
+    <button type="button" class="thumb" data-i="72"><img src="archives/4E316-24/thumb/t073.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 73 du registre 4 E 316/24"><span class="num">73</span></button>
+    <button type="button" class="thumb" data-i="73"><img src="archives/4E316-24/thumb/t074.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 74 du registre 4 E 316/24"><span class="num">74</span></button>
+    <button type="button" class="thumb" data-i="74"><img src="archives/4E316-24/thumb/t075.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 75 du registre 4 E 316/24"><span class="num">75</span></button>
+    <button type="button" class="thumb" data-i="75"><img src="archives/4E316-24/thumb/t076.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 76 du registre 4 E 316/24"><span class="num">76</span></button>
+    <button type="button" class="thumb" data-i="76"><img src="archives/4E316-24/thumb/t077.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 77 du registre 4 E 316/24"><span class="num">77</span></button>
+    <button type="button" class="thumb" data-i="77"><img src="archives/4E316-24/thumb/t078.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 78 du registre 4 E 316/24"><span class="num">78</span></button>
+    <button type="button" class="thumb" data-i="78"><img src="archives/4E316-24/thumb/t079.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 79 du registre 4 E 316/24"><span class="num">79</span></button>
+    <button type="button" class="thumb" data-i="79"><img src="archives/4E316-24/thumb/t080.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 80 du registre 4 E 316/24"><span class="num">80</span></button>
+    <button type="button" class="thumb" data-i="80"><img src="archives/4E316-24/thumb/t081.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 81 du registre 4 E 316/24"><span class="num">81</span></button>
+    <button type="button" class="thumb" data-i="81"><img src="archives/4E316-24/thumb/t082.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 82 du registre 4 E 316/24"><span class="num">82</span></button>
+    <button type="button" class="thumb" data-i="82"><img src="archives/4E316-24/thumb/t083.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 83 du registre 4 E 316/24"><span class="num">83</span></button>
+    <button type="button" class="thumb" data-i="83"><img src="archives/4E316-24/thumb/t084.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 84 du registre 4 E 316/24"><span class="num">84</span></button>
+    <button type="button" class="thumb" data-i="84"><img src="archives/4E316-24/thumb/t085.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 85 du registre 4 E 316/24"><span class="num">85</span></button>
+    <button type="button" class="thumb" data-i="85"><img src="archives/4E316-24/thumb/t086.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 86 du registre 4 E 316/24"><span class="num">86</span></button>
+    <button type="button" class="thumb" data-i="86"><img src="archives/4E316-24/thumb/t087.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 87 du registre 4 E 316/24"><span class="num">87</span></button>
+    <button type="button" class="thumb" data-i="87"><img src="archives/4E316-24/thumb/t088.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 88 du registre 4 E 316/24"><span class="num">88</span></button>
+    <button type="button" class="thumb" data-i="88"><img src="archives/4E316-24/thumb/t089.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 89 du registre 4 E 316/24"><span class="num">89</span></button>
+    <button type="button" class="thumb" data-i="89"><img src="archives/4E316-24/thumb/t090.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 90 du registre 4 E 316/24"><span class="num">90</span></button>
+    <button type="button" class="thumb" data-i="90"><img src="archives/4E316-24/thumb/t091.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 91 du registre 4 E 316/24"><span class="num">91</span></button>
+    <button type="button" class="thumb" data-i="91"><img src="archives/4E316-24/thumb/t092.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 92 du registre 4 E 316/24"><span class="num">92</span></button>
+    <button type="button" class="thumb" data-i="92"><img src="archives/4E316-24/thumb/t093.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 93 du registre 4 E 316/24"><span class="num">93</span></button>
+    <button type="button" class="thumb" data-i="93"><img src="archives/4E316-24/thumb/t094.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 94 du registre 4 E 316/24"><span class="num">94</span></button>
+    <button type="button" class="thumb" data-i="94"><img src="archives/4E316-24/thumb/t095.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 95 du registre 4 E 316/24"><span class="num">95</span></button>
+    <button type="button" class="thumb" data-i="95"><img src="archives/4E316-24/thumb/t096.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 96 du registre 4 E 316/24"><span class="num">96</span></button>
+    <button type="button" class="thumb" data-i="96"><img src="archives/4E316-24/thumb/t097.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 97 du registre 4 E 316/24"><span class="num">97</span></button>
+    <button type="button" class="thumb" data-i="97"><img src="archives/4E316-24/thumb/t098.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 98 du registre 4 E 316/24"><span class="num">98</span></button>
+    <button type="button" class="thumb" data-i="98"><img src="archives/4E316-24/thumb/t099.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 99 du registre 4 E 316/24"><span class="num">99</span></button>
+    <button type="button" class="thumb" data-i="99"><img src="archives/4E316-24/thumb/t100.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 100 du registre 4 E 316/24"><span class="num">100</span></button>
+    <button type="button" class="thumb" data-i="100"><img src="archives/4E316-24/thumb/t101.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 101 du registre 4 E 316/24"><span class="num">101</span></button>
+    <button type="button" class="thumb" data-i="101"><img src="archives/4E316-24/thumb/t102.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 102 du registre 4 E 316/24"><span class="num">102</span></button>
+    <button type="button" class="thumb" data-i="102"><img src="archives/4E316-24/thumb/t103.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 103 du registre 4 E 316/24"><span class="num">103</span></button>
+    <button type="button" class="thumb" data-i="103"><img src="archives/4E316-24/thumb/t104.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 104 du registre 4 E 316/24"><span class="num">104</span></button>
+    <button type="button" class="thumb" data-i="104"><img src="archives/4E316-24/thumb/t105.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 105 du registre 4 E 316/24"><span class="num">105</span></button>
+    <button type="button" class="thumb" data-i="105"><img src="archives/4E316-24/thumb/t106.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 106 du registre 4 E 316/24"><span class="num">106</span></button>
+    <button type="button" class="thumb" data-i="106"><img src="archives/4E316-24/thumb/t107.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 107 du registre 4 E 316/24"><span class="num">107</span></button>
+    <button type="button" class="thumb" data-i="107"><img src="archives/4E316-24/thumb/t108.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 108 du registre 4 E 316/24"><span class="num">108</span></button>
+    <button type="button" class="thumb" data-i="108"><img src="archives/4E316-24/thumb/t109.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 109 du registre 4 E 316/24"><span class="num">109</span></button>
+    <button type="button" class="thumb" data-i="109"><img src="archives/4E316-24/thumb/t110.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 110 du registre 4 E 316/24"><span class="num">110</span></button>
+    <button type="button" class="thumb" data-i="110"><img src="archives/4E316-24/thumb/t111.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 111 du registre 4 E 316/24"><span class="num">111</span></button>
+    <button type="button" class="thumb" data-i="111"><img src="archives/4E316-24/thumb/t112.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 112 du registre 4 E 316/24"><span class="num">112</span></button>
+    <button type="button" class="thumb" data-i="112"><img src="archives/4E316-24/thumb/t113.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 113 du registre 4 E 316/24"><span class="num">113</span></button>
+    <button type="button" class="thumb" data-i="113"><img src="archives/4E316-24/thumb/t114.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 114 du registre 4 E 316/24"><span class="num">114</span></button>
+    <button type="button" class="thumb" data-i="114"><img src="archives/4E316-24/thumb/t115.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 115 du registre 4 E 316/24"><span class="num">115</span></button>
+    <button type="button" class="thumb" data-i="115"><img src="archives/4E316-24/thumb/t116.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 116 du registre 4 E 316/24"><span class="num">116</span></button>
+    <button type="button" class="thumb" data-i="116"><img src="archives/4E316-24/thumb/t117.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 117 du registre 4 E 316/24"><span class="num">117</span></button>
+    <button type="button" class="thumb" data-i="117"><img src="archives/4E316-24/thumb/t118.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 118 du registre 4 E 316/24"><span class="num">118</span></button>
+    <button type="button" class="thumb" data-i="118"><img src="archives/4E316-24/thumb/t119.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 119 du registre 4 E 316/24"><span class="num">119</span></button>
+    <button type="button" class="thumb" data-i="119"><img src="archives/4E316-24/thumb/t120.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 120 du registre 4 E 316/24"><span class="num">120</span></button>
+    <button type="button" class="thumb" data-i="120"><img src="archives/4E316-24/thumb/t121.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 121 du registre 4 E 316/24"><span class="num">121</span></button>
+    <button type="button" class="thumb" data-i="121"><img src="archives/4E316-24/thumb/t122.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 122 du registre 4 E 316/24"><span class="num">122</span></button>
+    <button type="button" class="thumb" data-i="122"><img src="archives/4E316-24/thumb/t123.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 123 du registre 4 E 316/24"><span class="num">123</span></button>
+    <button type="button" class="thumb" data-i="123"><img src="archives/4E316-24/thumb/t124.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 124 du registre 4 E 316/24"><span class="num">124</span></button>
+    <button type="button" class="thumb" data-i="124"><img src="archives/4E316-24/thumb/t125.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 125 du registre 4 E 316/24"><span class="num">125</span></button>
+    <button type="button" class="thumb" data-i="125"><img src="archives/4E316-24/thumb/t126.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 126 du registre 4 E 316/24"><span class="num">126</span></button>
+    <button type="button" class="thumb" data-i="126"><img src="archives/4E316-24/thumb/t127.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 127 du registre 4 E 316/24"><span class="num">127</span></button>
+    <button type="button" class="thumb" data-i="127"><img src="archives/4E316-24/thumb/t128.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 128 du registre 4 E 316/24"><span class="num">128</span></button>
+    <button type="button" class="thumb" data-i="128"><img src="archives/4E316-24/thumb/t129.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 129 du registre 4 E 316/24"><span class="num">129</span></button>
+    <button type="button" class="thumb" data-i="129"><img src="archives/4E316-24/thumb/t130.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 130 du registre 4 E 316/24"><span class="num">130</span></button>
+    <button type="button" class="thumb" data-i="130"><img src="archives/4E316-24/thumb/t131.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 131 du registre 4 E 316/24"><span class="num">131</span></button>
+    <button type="button" class="thumb" data-i="131"><img src="archives/4E316-24/thumb/t132.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 132 du registre 4 E 316/24"><span class="num">132</span></button>
+    <button type="button" class="thumb" data-i="132"><img src="archives/4E316-24/thumb/t133.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 133 du registre 4 E 316/24"><span class="num">133</span></button>
+    <button type="button" class="thumb" data-i="133"><img src="archives/4E316-24/thumb/t134.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 134 du registre 4 E 316/24"><span class="num">134</span></button>
+    <button type="button" class="thumb" data-i="134"><img src="archives/4E316-24/thumb/t135.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 135 du registre 4 E 316/24"><span class="num">135</span></button>
+    <button type="button" class="thumb" data-i="135"><img src="archives/4E316-24/thumb/t136.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 136 du registre 4 E 316/24"><span class="num">136</span></button>
+    <button type="button" class="thumb" data-i="136"><img src="archives/4E316-24/thumb/t137.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 137 du registre 4 E 316/24"><span class="num">137</span></button>
+    <button type="button" class="thumb" data-i="137"><img src="archives/4E316-24/thumb/t138.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 138 du registre 4 E 316/24"><span class="num">138</span></button>
+    <button type="button" class="thumb" data-i="138"><img src="archives/4E316-24/thumb/t139.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 139 du registre 4 E 316/24"><span class="num">139</span></button>
+    <button type="button" class="thumb" data-i="139"><img src="archives/4E316-24/thumb/t140.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 140 du registre 4 E 316/24"><span class="num">140</span></button>
+    <button type="button" class="thumb" data-i="140"><img src="archives/4E316-24/thumb/t141.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 141 du registre 4 E 316/24"><span class="num">141</span></button>
+    <button type="button" class="thumb" data-i="141"><img src="archives/4E316-24/thumb/t142.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 142 du registre 4 E 316/24"><span class="num">142</span></button>
+    <button type="button" class="thumb" data-i="142"><img src="archives/4E316-24/thumb/t143.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 143 du registre 4 E 316/24"><span class="num">143</span></button>
+    <button type="button" class="thumb" data-i="143"><img src="archives/4E316-24/thumb/t144.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 144 du registre 4 E 316/24"><span class="num">144</span></button>
+    <button type="button" class="thumb" data-i="144"><img src="archives/4E316-24/thumb/t145.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 145 du registre 4 E 316/24"><span class="num">145</span></button>
+    <button type="button" class="thumb" data-i="145"><img src="archives/4E316-24/thumb/t146.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 146 du registre 4 E 316/24"><span class="num">146</span></button>
+    <button type="button" class="thumb" data-i="146"><img src="archives/4E316-24/thumb/t147.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 147 du registre 4 E 316/24"><span class="num">147</span></button>
+    <button type="button" class="thumb" data-i="147"><img src="archives/4E316-24/thumb/t148.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 148 du registre 4 E 316/24"><span class="num">148</span></button>
+    <button type="button" class="thumb" data-i="148"><img src="archives/4E316-24/thumb/t149.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 149 du registre 4 E 316/24"><span class="num">149</span></button>
+    <button type="button" class="thumb" data-i="149"><img src="archives/4E316-24/thumb/t150.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 150 du registre 4 E 316/24"><span class="num">150</span></button>
+    <button type="button" class="thumb" data-i="150"><img src="archives/4E316-24/thumb/t151.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 151 du registre 4 E 316/24"><span class="num">151</span></button>
+    <button type="button" class="thumb" data-i="151"><img src="archives/4E316-24/thumb/t152.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 152 du registre 4 E 316/24"><span class="num">152</span></button>
+    <button type="button" class="thumb" data-i="152"><img src="archives/4E316-24/thumb/t153.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 153 du registre 4 E 316/24"><span class="num">153</span></button>
+    <button type="button" class="thumb" data-i="153"><img src="archives/4E316-24/thumb/t154.jpg" width="320" height="215" loading="lazy" decoding="async" alt="Vue 154 du registre 4 E 316/24"><span class="num">154</span></button>
+    <button type="button" class="thumb" data-i="154"><img src="archives/4E316-24/thumb/t155.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 155 du registre 4 E 316/24"><span class="num">155</span></button>
+    <button type="button" class="thumb" data-i="155"><img src="archives/4E316-24/thumb/t156.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 156 du registre 4 E 316/24"><span class="num">156</span></button>
+    <button type="button" class="thumb" data-i="156"><img src="archives/4E316-24/thumb/t157.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 157 du registre 4 E 316/24"><span class="num">157</span></button>
+    <button type="button" class="thumb" data-i="157"><img src="archives/4E316-24/thumb/t158.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 158 du registre 4 E 316/24"><span class="num">158</span></button>
+    <button type="button" class="thumb" data-i="158"><img src="archives/4E316-24/thumb/t159.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 159 du registre 4 E 316/24"><span class="num">159</span></button>
+    <button type="button" class="thumb" data-i="159"><img src="archives/4E316-24/thumb/t160.jpg" width="320" height="215" loading="lazy" decoding="async" alt="Vue 160 du registre 4 E 316/24"><span class="num">160</span></button>
+    <button type="button" class="thumb" data-i="160"><img src="archives/4E316-24/thumb/t161.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 161 du registre 4 E 316/24"><span class="num">161</span></button>
+    <button type="button" class="thumb" data-i="161"><img src="archives/4E316-24/thumb/t162.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 162 du registre 4 E 316/24"><span class="num">162</span></button>
+    <button type="button" class="thumb" data-i="162"><img src="archives/4E316-24/thumb/t163.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 163 du registre 4 E 316/24"><span class="num">163</span></button>
+    <button type="button" class="thumb" data-i="163"><img src="archives/4E316-24/thumb/t164.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 164 du registre 4 E 316/24"><span class="num">164</span></button>
+    <button type="button" class="thumb" data-i="164"><img src="archives/4E316-24/thumb/t165.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 165 du registre 4 E 316/24"><span class="num">165</span></button>
+    <button type="button" class="thumb" data-i="165"><img src="archives/4E316-24/thumb/t166.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 166 du registre 4 E 316/24"><span class="num">166</span></button>
+    <button type="button" class="thumb" data-i="166"><img src="archives/4E316-24/thumb/t167.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 167 du registre 4 E 316/24"><span class="num">167</span></button>
+    <button type="button" class="thumb" data-i="167"><img src="archives/4E316-24/thumb/t168.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 168 du registre 4 E 316/24"><span class="num">168</span></button>
+    <button type="button" class="thumb" data-i="168"><img src="archives/4E316-24/thumb/t169.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 169 du registre 4 E 316/24"><span class="num">169</span></button>
+    <button type="button" class="thumb" data-i="169"><img src="archives/4E316-24/thumb/t170.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 170 du registre 4 E 316/24"><span class="num">170</span></button>
+    <button type="button" class="thumb" data-i="170"><img src="archives/4E316-24/thumb/t171.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 171 du registre 4 E 316/24"><span class="num">171</span></button>
+    <button type="button" class="thumb" data-i="171"><img src="archives/4E316-24/thumb/t172.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 172 du registre 4 E 316/24"><span class="num">172</span></button>
+    <button type="button" class="thumb" data-i="172"><img src="archives/4E316-24/thumb/t173.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 173 du registre 4 E 316/24"><span class="num">173</span></button>
+    <button type="button" class="thumb" data-i="173"><img src="archives/4E316-24/thumb/t174.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 174 du registre 4 E 316/24"><span class="num">174</span></button>
+    <button type="button" class="thumb" data-i="174"><img src="archives/4E316-24/thumb/t175.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 175 du registre 4 E 316/24"><span class="num">175</span></button>
+    <button type="button" class="thumb" data-i="175"><img src="archives/4E316-24/thumb/t176.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 176 du registre 4 E 316/24"><span class="num">176</span></button>
+    <button type="button" class="thumb" data-i="176"><img src="archives/4E316-24/thumb/t177.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 177 du registre 4 E 316/24"><span class="num">177</span></button>
+    <button type="button" class="thumb" data-i="177"><img src="archives/4E316-24/thumb/t178.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 178 du registre 4 E 316/24"><span class="num">178</span></button>
+    <button type="button" class="thumb" data-i="178"><img src="archives/4E316-24/thumb/t179.jpg" width="320" height="216" loading="lazy" decoding="async" alt="Vue 179 du registre 4 E 316/24"><span class="num">179</span></button>
+    <button type="button" class="thumb" data-i="179"><img src="archives/4E316-24/thumb/t180.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 180 du registre 4 E 316/24"><span class="num">180</span></button>
+    <button type="button" class="thumb" data-i="180"><img src="archives/4E316-24/thumb/t181.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 181 du registre 4 E 316/24"><span class="num">181</span></button>
+    <button type="button" class="thumb" data-i="181"><img src="archives/4E316-24/thumb/t182.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 182 du registre 4 E 316/24"><span class="num">182</span></button>
+    <button type="button" class="thumb" data-i="182"><img src="archives/4E316-24/thumb/t183.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 183 du registre 4 E 316/24"><span class="num">183</span></button>
+    <button type="button" class="thumb" data-i="183"><img src="archives/4E316-24/thumb/t184.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 184 du registre 4 E 316/24"><span class="num">184</span></button>
+    <button type="button" class="thumb" data-i="184"><img src="archives/4E316-24/thumb/t185.jpg" width="320" height="217" loading="lazy" decoding="async" alt="Vue 185 du registre 4 E 316/24"><span class="num">185</span></button>
+    <button type="button" class="thumb" data-i="185"><img src="archives/4E316-24/thumb/t186.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 186 du registre 4 E 316/24"><span class="num">186</span></button>
+    <button type="button" class="thumb" data-i="186"><img src="archives/4E316-24/thumb/t187.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 187 du registre 4 E 316/24"><span class="num">187</span></button>
+    <button type="button" class="thumb" data-i="187"><img src="archives/4E316-24/thumb/t188.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 188 du registre 4 E 316/24"><span class="num">188</span></button>
+    <button type="button" class="thumb" data-i="188"><img src="archives/4E316-24/thumb/t189.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 189 du registre 4 E 316/24"><span class="num">189</span></button>
+    <button type="button" class="thumb" data-i="189"><img src="archives/4E316-24/thumb/t190.jpg" width="320" height="219" loading="lazy" decoding="async" alt="Vue 190 du registre 4 E 316/24"><span class="num">190</span></button>
+    <button type="button" class="thumb" data-i="190"><img src="archives/4E316-24/thumb/t191.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 191 du registre 4 E 316/24"><span class="num">191</span></button>
+    <button type="button" class="thumb" data-i="191"><img src="archives/4E316-24/thumb/t192.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 192 du registre 4 E 316/24"><span class="num">192</span></button>
+    <button type="button" class="thumb" data-i="192"><img src="archives/4E316-24/thumb/t193.jpg" width="320" height="218" loading="lazy" decoding="async" alt="Vue 193 du registre 4 E 316/24"><span class="num">193</span></button>
+    <button type="button" class="thumb" data-i="193"><img src="archives/4E316-24/thumb/t194.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 194 du registre 4 E 316/24"><span class="num">194</span></button>
+    <button type="button" class="thumb" data-i="194"><img src="archives/4E316-24/thumb/t195.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 195 du registre 4 E 316/24"><span class="num">195</span></button>
+    <button type="button" class="thumb" data-i="195"><img src="archives/4E316-24/thumb/t196.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 196 du registre 4 E 316/24"><span class="num">196</span></button>
+    <button type="button" class="thumb" data-i="196"><img src="archives/4E316-24/thumb/t197.jpg" width="320" height="220" loading="lazy" decoding="async" alt="Vue 197 du registre 4 E 316/24"><span class="num">197</span></button>
+    <button type="button" class="thumb" data-i="197"><img src="archives/4E316-24/thumb/t198.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 198 du registre 4 E 316/24"><span class="num">198</span></button>
+    <button type="button" class="thumb" data-i="198"><img src="archives/4E316-24/thumb/t199.jpg" width="320" height="221" loading="lazy" decoding="async" alt="Vue 199 du registre 4 E 316/24"><span class="num">199</span></button>
+    <button type="button" class="thumb" data-i="199"><img src="archives/4E316-24/thumb/t200.jpg" width="320" height="222" loading="lazy" decoding="async" alt="Vue 200 du registre 4 E 316/24"><span class="num">200</span></button>
+    <button type="button" class="thumb" data-i="200"><img src="archives/4E316-24/thumb/t201.jpg" width="320" height="223" loading="lazy" decoding="async" alt="Vue 201 du registre 4 E 316/24"><span class="num">201</span></button>
+    <button type="button" class="thumb" data-i="201"><img src="archives/4E316-24/thumb/t202.jpg" width="320" height="224" loading="lazy" decoding="async" alt="Vue 202 du registre 4 E 316/24"><span class="num">202</span></button>
+    <button type="button" class="thumb" data-i="202"><img src="archives/4E316-24/thumb/t203.jpg" width="320" height="226" loading="lazy" decoding="async" alt="Vue 203 du registre 4 E 316/24"><span class="num">203</span></button>
+    <button type="button" class="thumb" data-i="203"><img src="archives/4E316-24/thumb/t204.jpg" width="320" height="226" loading="lazy" decoding="async" alt="Vue 204 du registre 4 E 316/24"><span class="num">204</span></button>
+    <button type="button" class="thumb" data-i="204"><img src="archives/4E316-24/thumb/t205.jpg" width="320" height="227" loading="lazy" decoding="async" alt="Vue 205 du registre 4 E 316/24"><span class="num">205</span></button>
+    <button type="button" class="thumb" data-i="205"><img src="archives/4E316-24/thumb/t206.jpg" width="320" height="226" loading="lazy" decoding="async" alt="Vue 206 du registre 4 E 316/24"><span class="num">206</span></button>
+    <button type="button" class="thumb" data-i="206"><img src="archives/4E316-24/thumb/t207.jpg" width="320" height="226" loading="lazy" decoding="async" alt="Vue 207 du registre 4 E 316/24"><span class="num">207</span></button>
+    <button type="button" class="thumb" data-i="207"><img src="archives/4E316-24/thumb/t208.jpg" width="320" height="227" loading="lazy" decoding="async" alt="Vue 208 du registre 4 E 316/24"><span class="num">208</span></button>
+  </div>
+  <p class="source">Archives départementales des Landes, cote 4 E 316/24, reproduction pour la recherche.</p>
+</section>
+<!-- REGISTRES:FIN -->
+</main>
+
+<footer class="wrap">
+  <dl>
+    <dt>4 E 316/17</dt><dd>Naissances de Tilh, 1890-1909 — Archives départementales des Landes</dd>
+    <dt>4 E 316/19</dt><dd>Mariages de Tilh, 1890-1909 — Archives départementales des Landes</dd>
+    <dt>4 E 316/24</dt><dd>Registre d'état civil de Tilh, 1922-1927 — Archives départementales des Landes</dd>
+    <dt>6 M 105</dt><dd>Recensement de population, 1819 — Archives départementales des Landes</dd>
+    <dt>GG 1</dt><dd>Registre paroissial de Saint-Girons-en-Béarn, microfilm 5Mi479/1 — Archives des Pyrénées-Atlantiques</dd>
+  </dl>
+  <p>Enquête conduite en novembre 2026. Les actes cités sont librement communicables.</p>
+</footer>
+
+<div id="viewer" role="dialog" aria-modal="true" aria-labelledby="vw-title">
+  <div class="vw-bar">
+    <span class="vw-title" id="vw-title">Registre</span>
+    <form class="vw-goto" id="vw-goto-form">
+      <label for="vw-goto">Aller à la vue</label>
+      <input id="vw-goto" type="number" min="1" step="1" inputmode="numeric" autocomplete="off">
+      <button type="submit">Aller</button>
+    </form>
+    <span class="vw-count" id="vw-count" aria-live="polite">1 / 1</span>
+    <button type="button" class="vw-close" id="vw-close" aria-label="Fermer la visionneuse">&times;</button>
+  </div>
+  <div class="vw-stage" id="vw-stage">
+    <button type="button" class="vw-nav prev" id="vw-prev" aria-label="Vue précédente">
+      <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"
+           fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 4 7 12l8 8"/>
+      </svg>
+    </button>
+    <img id="vw-img" alt="">
+    <button type="button" class="vw-nav next" id="vw-next" aria-label="Vue suivante">
+      <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"
+           fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 4l8 8-8 8"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  /* Visionneuse : une section par registre, chaque section porte sa base d'URL,
+     son nombre de vues et sa cote. Aucune image n'est chargée avant l'ouverture
+     d'une vue ; seule la vue suivante est préchargée, une à la fois. */
+  const viewer = document.getElementById('viewer');
+  const vwImg = document.getElementById('vw-img');
+  const vwCount = document.getElementById('vw-count');
+  const vwTitle = document.getElementById('vw-title');
+  const vwGoto = document.getElementById('vw-goto');
+  const vwClose = document.getElementById('vw-close');
+  let cur = null;
+
+  const urlFor = (base, i) => base + '/f' + String(i + 1).padStart(3, '0') + '.jpg';
+
+  function show(i) {
+    const n = cur.count;
+    cur.i = ((i % n) + n) % n;
+    const src = urlFor(cur.base, cur.i);
+    vwImg.src = src;
+    vwImg.alt = 'Vue ' + (cur.i + 1) + ' du registre ' + cur.cote;
+    vwCount.textContent = (cur.i + 1) + ' / ' + n;
+    vwGoto.value = cur.i + 1;
+    vwGoto.max = n;
+    new Image().src = urlFor(cur.base, (cur.i + 1) % n);
+  }
+
+  function open(section, i, trigger) {
+    cur = {
+      id: section.id,
+      base: section.dataset.base,
+      count: Number(section.dataset.count),
+      cote: section.dataset.cote,
+      i: 0,
+      lastFocus: trigger
+    };
+    vwTitle.textContent = 'Registre ' + cur.cote;
+    document.body.classList.add('vw-open');
+    viewer.classList.add('on');
+    show(i);
+    vwClose.focus();
+  }
+
+  function close() {
+    if (!cur) return;
+    viewer.classList.remove('on');
+    document.body.classList.remove('vw-open');
+    vwImg.removeAttribute('src');
+    vwImg.alt = '';
+    if (cur.lastFocus) cur.lastFocus.focus();
+    cur = null;
+  }
+
+  document.addEventListener('click', e => {
+    const thumb = e.target.closest('.thumb');
+    if (thumb) {
+      const section = thumb.closest('section[data-base]');
+      open(section, Number(thumb.dataset.i), thumb);
+      return;
+    }
+    if (e.target === document.getElementById('vw-stage')) close();
+  });
+
+  document.getElementById('vw-prev').addEventListener('click', () => { if (cur) show(cur.i - 1); });
+  document.getElementById('vw-next').addEventListener('click', () => { if (cur) show(cur.i + 1); });
+  vwClose.addEventListener('click', close);
+
+  document.getElementById('vw-goto-form').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!cur) return;
+    const v = parseInt(vwGoto.value, 10);
+    if (isNaN(v)) { vwGoto.value = cur.i + 1; return; }
+    show(Math.min(Math.max(v, 1), cur.count) - 1);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!cur) return;
+    if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); close(); return; }
+    if (e.target === vwGoto) return;                 /* les flèches restent au champ */
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur.i - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); show(cur.i + 1); }
+  });
+
+  /* le focus ne sort pas de la visionneuse tant qu'elle est ouverte */
+  viewer.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const f = [...viewer.querySelectorAll('button, input')].filter(el => !el.disabled && el.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+</script>
+</body>
+</html>

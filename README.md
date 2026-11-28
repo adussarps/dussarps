@@ -1,17 +1,20 @@
 # Dussarps — une enquête de famille
 
-Page statique, sans dépendance ni build : `index.html` + `assets/`. Elle s'ouvre en double-cliquant
-le fichier, ou se publie telle quelle sur GitHub Pages.
+Page statique, sans dépendance ni build : `index.html`, `registres.html` et leurs images. Elle
+s'ouvre en double-cliquant le fichier, ou se publie telle quelle sur GitHub Pages.
 
 En ligne : **https://adussarps.github.io/dussarps/**
 
 ## Structure
 
 ```
-index.html          la page (CSS et JS inclus)
-assets/             images optimisées (5,8 Mo pour les quatorze images de la page)
+index.html          l'enquête (CSS et JS inclus)
+registres.html      les registres feuilletables (grilles générées, voir plus bas)
+assets/             images optimisées de l'enquête (5,8 Mo)
+archives/           registres entiers, page par page (106 Mo)
+tools/              import et génération des planches de vignettes
 .nojekyll           désactive la compilation Jekyll sur GitHub Pages
-.gitignore          fichiers locaux ignorés (.DS_Store, *.log)
+.gitignore          fichiers locaux ignorés (.DS_Store, *.log, exports AD40)
 PUBLISH.md          état de la publication et procédure de mise à jour
 ```
 
@@ -77,3 +80,40 @@ jour si le nom du dépôt ou le domaine changent (voir `PUBLISH.md`).
   dans `.ticks` si le nombre change (et dans les deux media queries qui la repassent à 4 puis 2).
 - **Changer les barres** : la longueur est portée par `--w`, en pourcentage du maximum. Une barre
   vide porte la classe `empty` (Tilh, absent de l'index).
+
+## Les registres entiers
+
+`registres.html` feuillette les registres complets, une planche de vignettes par registre et une
+visionneuse plein écran (flèches, compteur, champ « aller à la vue », Échap).
+
+Les images vivent dans `archives/<cote>/` : `f001.jpg`… pour les pages, `thumb/t001.jpg`… pour les
+vignettes, `index.tsv` pour leurs dimensions. **Les originaux des Archives départementales ne sont
+jamais copiés dans le dépôt** : le script lit les fichiers là où ils sont téléchargés.
+
+### Ajouter un registre
+
+```bash
+# 1. convertir (les fichiers source restent dans ~/Downloads)
+tools/import-register.sh 4E316-19 FRAD040_4E_316_19
+
+# 2. déclarer le registre dans tools/build-registres.py (liste REGISTERS), puis
+python3 tools/build-registres.py
+```
+
+`import-register.sh <cote> <préfixe-source> [dossier-source]` :
+
+- crée `archives/<cote>/` et `archives/<cote>/thumb/` ;
+- convertit chaque page en JPEG de 1600 px de côté maximum, numéroté sur trois chiffres ;
+- génère les vignettes de 320 px ;
+- descend la qualité tant qu'une page dépasse 350 Ko ou une vignette 25 Ko, de sorte que les vues
+  légères gardent la meilleure qualité possible ;
+- signale les doublons de navigateur (`0018 (1).JPG`) au lieu de les importer en silence ;
+- écrit `index.tsv` et affiche le compte, le poids moyen et les dépassements.
+
+`build-registres.py` réécrit la région `<main>` de `registres.html` comprise entre les marqueurs
+`REGISTRES:DEBUT` et `REGISTRES:FIN` : une section par registre, avec sa cote, sa période, son type
+d'acte, son nombre de vues et sa planche de vignettes. Le reste de la page se modifie à la main.
+
+Les vignettes portent `loading="lazy"` et `decoding="async"` : le navigateur ne demande que celles
+qui approchent de l'écran, et la visionneuse ne charge une page qu'à l'ouverture (plus la suivante,
+une seule à la fois).

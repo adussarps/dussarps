@@ -172,6 +172,9 @@
   .footnote{margin:16px 0 0; font-family:var(--sans); font-size:11.5px; color:var(--muted); line-height:1.5}
   .footnote[hidden]{display:none}
   .reader-note{font-style:italic}
+  .more{margin:18px 0 0; font-family:var(--sans); font-size:13px}
+  .more a{color:var(--accent); text-decoration:none; border-bottom:1px solid currentColor}
+  .more a:hover{color:var(--ink)}
   /* inventaire imprimé : construit par le script, masqué à l'écran */
   .reader-inventory{display:none}
 
@@ -433,10 +436,12 @@
         <span class="reader-count" id="count" aria-live="polite">1 / 14</span>
         <a class="reader-src" id="src" href="https://earchives.le64.fr/archives-en-ligne/ark:/81221/r27274z08rqhpk/f7"
            target="_blank" rel="noopener">Voir à la source</a>
+        <a class="reader-src" id="reg" href="registres.html" hidden>Ouvrir le registre</a>
       </p>
     </div>
     <p class="footnote reader-note" id="note" hidden></p>
     <div class="reader-inventory" id="inventory" aria-hidden="true"></div>
+    <p class="more"><a href="registres.html">Feuilleter les registres complets</a></p>
   </div>
 </section>
 
@@ -520,6 +525,7 @@
     },
     {
       src: 'assets/registre-1890-couv.jpg',
+      registre: '4E316-17',
       alt: "Couverture du registre des naissances de Tilh, 1890-1909",
       cote: '4 E 316/17, vue 1',
       legende: '<b>Tilh, 1890-1909.</b> Couverture du registre des naissances.',
@@ -527,6 +533,7 @@
     },
     {
       src: 'assets/acte-1893-page.jpg',
+      registre: '4E316-17',
       alt: "Acte n° 19, naissance d'Irma Dussarps, 14 octobre 1893",
       cote: '4 E 316/17, vue 32',
       legende: '<b>Acte n° 19 — Irma Dussarps, 14 octobre 1893.</b>',
@@ -534,6 +541,7 @@
     },
     {
       src: 'assets/acte-1893-zoom.jpg',
+      registre: '4E316-17',
       alt: "Détail du même acte : Jean Dussarps, laboureur, 35 ans ; Marie Sousleys, cultivatrice, 29 ans",
       cote: 'vue 32, détail',
       legende: 'Jean Dussarps, laboureur, 35 ans ; Marie Sousleys, cultivatrice, 29 ans.',
@@ -541,6 +549,7 @@
     },
     {
       src: 'assets/acte-1893-marge.jpg',
+      registre: '4E316-17',
       alt: "Mention marginale : « Décédée le 16.06.1975 à Baigts de Béarn. »",
       cote: 'vue 32, marge',
       legende: '« Décédée le 16.06.1975 à Baigts de Béarn. »',
@@ -548,6 +557,7 @@
     },
     {
       src: 'assets/registre-ouverture.jpg',
+      registre: '4E316-24',
       alt: "Ouverture du registre d'état civil de Tilh, 17 janvier 1922",
       cote: '4 E 316/24, vue 1',
       legende: '<b>Tilh, 1922.</b> Ouverture du registre, 17 janvier 1922.',
@@ -555,6 +565,7 @@
     },
     {
       src: 'assets/acte-1926-page.jpg',
+      registre: '4E316-24',
       alt: "Acte n° 10, naissance de Georges Dussarps, 26 juin 1926",
       cote: '4 E 316/24, vue 30',
       legende: '<b>Acte n° 10 — Georges Dussarps, 26 juin 1926.</b>',
@@ -562,6 +573,7 @@
     },
     {
       src: 'assets/acte-1926-zoom.jpg',
+      registre: '4E316-24',
       alt: "Détail du même acte, à la loupe",
       cote: 'vue 30, détail',
       legende: 'Le même acte, à la loupe.',
@@ -569,6 +581,7 @@
     },
     {
       src: 'assets/acte-1926-marge.jpg',
+      registre: '4E316-24',
       alt: "Mention marginale : « Marié à la mairie de Bordeaux, 1ᵉʳ février 1950. »",
       cote: 'vue 30, marge',
       legende: '« Marié à la mairie de Bordeaux, 1ᵉʳ février 1950. »',
@@ -595,6 +608,7 @@
   const countEl = document.getElementById('count');
   const srcEl = document.getElementById('src');
   const noteEl = document.getElementById('note');
+  const regEl = document.getElementById('reg');
   let i = 0;
 
   function render() {
@@ -605,6 +619,8 @@
     capEl.innerHTML = '<b>' + d.cote + '</b> — ' + d.legende;
     countEl.textContent = (i + 1) + ' / ' + DOCS.length;
     srcEl.href = d.lien;
+    regEl.href = 'registres.html#' + d.registre;
+    regEl.hidden = !d.registre;
     noteEl.textContent = d.note || '';
     noteEl.hidden = !d.note;
   }
