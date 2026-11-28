@@ -11,7 +11,7 @@ En ligne : **https://adussarps.github.io/dussarps/**
 index.html          l'enquête (CSS et JS inclus)
 registres.html      les registres feuilletables (grilles générées, voir plus bas)
 assets/             images optimisées de l'enquête (5,8 Mo)
-archives/           registres entiers, page par page (172 Mo, 623 vues)
+archives/           registres entiers, page par page (173 Mo, 627 vues)
 tools/              import et génération des planches de vignettes
 .nojekyll           désactive la compilation Jekyll sur GitHub Pages
 .gitignore          fichiers locaux ignorés (.DS_Store, *.log, exports AD40)
