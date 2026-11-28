@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Dussarps — une enquête de famille">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Dussarps — une enquête de famille">
-<meta property="og:description" content="Neuf documents, cinq communes, trois orthographes. Ce que les registres disent — et ce qu'ils taisent.">
+<meta property="og:description" content="Quatorze documents, cinq communes, trois orthographes. Ce que les registres disent — et ce qu'ils taisent.">
 <meta property="og:url" content="https://adussarps.github.io/dussarps/">
 <meta property="og:image" content="https://adussarps.github.io/dussarps/assets/acte-1926-zoom.jpg">
 <meta property="og:image:width" content="1400">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Acte de naissance de Georges Dussarps, 26 juin 1926, Tilh">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dussarps — une enquête de famille">
-<meta name="twitter:description" content="Neuf documents, cinq communes, trois orthographes. Ce que les registres disent — et ce qu'ils taisent.">
+<meta name="twitter:description" content="Quatorze documents, cinq communes, trois orthographes. Ce que les registres disent — et ce qu'ils taisent.">
 <meta name="twitter:image" content="https://adussarps.github.io/dussarps/assets/acte-1926-zoom.jpg">
 <meta name="twitter:image:alt" content="Acte de naissance de Georges Dussarps, 26 juin 1926, Tilh">
 <style>
@@ -137,7 +137,7 @@
   }
 
   /* liseuse */
-  .reader{margin-top:8px}
+  .reader{margin:8px 0 44px}
   .stage{
     position:relative; background:#141210; border:1px solid #2a2620;
     height:min(78vh,720px); min-height:260px;
@@ -168,12 +168,10 @@
   .reader-count{font-variant-numeric:tabular-nums; letter-spacing:.06em}
   .reader-src{color:var(--accent); text-decoration:none; border-bottom:1px solid currentColor}
   .reader-src:hover{color:var(--ink)}
-  .hint{margin:14px 0 0; font-family:var(--sans); font-size:11.5px; color:var(--muted)}
-  .hint kbd{
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px;
-    border:1px solid var(--line); border-bottom-width:2px; border-radius:2px;
-    padding:0 3px; background:#fff; color:var(--ink);
-  }
+  /* petit texte : note d'un document, règle de comptage sous un graphique */
+  .footnote{margin:16px 0 0; font-family:var(--sans); font-size:11.5px; color:var(--muted); line-height:1.5}
+  .footnote[hidden]{display:none}
+  .reader-note{font-style:italic}
   /* inventaire imprimé : construit par le script, masqué à l'écran */
   .reader-inventory{display:none}
 
@@ -241,7 +239,7 @@
     .chrono:before{display:none}
     .tree-scroll{overflow:visible}
     .tree-scroll .tree{min-width:0}
-    .hint,#lb,.skip{display:none !important}
+    #lb,.skip{display:none !important}
     a{color:#000; text-decoration:none}
   }
 </style>
@@ -253,7 +251,7 @@
 <header class="wrap">
   <div class="kicker">Enquête généalogique · Landes &amp; Béarn</div>
   <h1>Dussarps</h1>
-  <p class="lede">Neuf documents, cinq communes, trois orthographes. Ce que les registres disent — et ce qu'ils taisent.</p>
+  <p class="lede">Quatorze documents, cinq communes, trois orthographes. Ce que les registres disent — et ce qu'ils taisent.</p>
 </header>
 
 <main id="contenu">
@@ -397,14 +395,16 @@
     <div class="bar"><span class="lbl">Dussarps</span><span class="track"><span class="fill" style="--w:56%"></span></span><span class="num">72</span></div>
     <div class="bar"><span class="lbl">Desarps</span><span class="track"><span class="fill" style="--w:4%"></span></span><span class="num">5</span></div>
   </div>
+  <p class="footnote">129 + 72 + 5 = 206 ; les femmes mariées sont comptées sous leur nom de naissance.</p>
   <p class="sub" style="margin-top:26px">À Tilh, entre 1892 et 1900, une même fratrie est indexée sous trois graphies :
   DESSARPS, DUSSARPS et DOSSARPS.<br>
-  Irma est « Dussarps » le 14 octobre 1893 ; sa sœur Jeanne, née un mois plus tôt, est « Dessarps ».</p>
+  Irma est « Dussarps » le 14 octobre 1893 ; sa sœur Jeanne (1893), née un mois plus tôt, est « Dessarps ».
+  La Jeanne de 1905 est Jeanne Gaits, la mère de Georges : une autre personne.</p>
 </section>
 
 <section class="wrap" id="liseuse">
   <h2>La liseuse</h2>
-  <p class="sub">Neuf documents, feuilletés dans l'ordre de l'enquête.</p>
+  <p class="sub">Quatorze documents, dans l'ordre de l'enquête. Flèches du clavier, ou cliquez pour agrandir.</p>
   <div class="reader">
     <div class="stage" id="stage" tabindex="0" role="group"
          aria-roledescription="visionneuse de documents"
@@ -415,9 +415,10 @@
           <path d="M15 4 7 12l8 8"/>
         </svg>
       </button>
-      <button type="button" class="doc" id="doc" aria-label="Agrandir : acte de sépulture, Saint-Girons-en-Béarn, 1729">
-        <img src="assets/acte-1729.jpg" decoding="async"
-             alt="Acte de sépulture, Saint-Girons-en-Béarn, 1729">
+      <button type="button" class="doc" id="doc"
+              aria-label="Agrandir : Saint-Girons-en-Béarn, 1729. Registre paroissial : sépultures et baptêmes Desarps.">
+        <img src="assets/bearn-1729-page.jpg" decoding="async"
+             alt="Registre paroissial de Saint-Girons-en-Béarn, 1729 : sépultures et baptêmes Desarps">
       </button>
       <button type="button" class="nav next" id="next" aria-label="Document suivant">
         <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"
@@ -427,14 +428,14 @@
       </button>
     </div>
     <div class="reader-foot">
-      <p class="reader-cap" id="cap"><b>GG 1, vue 7</b> — Saint-Girons-en-Béarn, 1729 — l'acte de sépulture du départ</p>
+      <p class="reader-cap" id="cap"><b>GG 1, vue 7</b> — <b>Saint-Girons-en-Béarn, 1729.</b> Registre paroissial : sépultures et baptêmes Desarps.</p>
       <p class="reader-side">
-        <span class="reader-count" id="count" aria-live="polite">1 / 9</span>
+        <span class="reader-count" id="count" aria-live="polite">1 / 14</span>
         <a class="reader-src" id="src" href="https://earchives.le64.fr/archives-en-ligne/ark:/81221/r27274z08rqhpk/f7"
            target="_blank" rel="noopener">Voir à la source</a>
       </p>
     </div>
-    <p class="hint">Flèches <kbd>&#8592;</kbd> <kbd>&#8594;</kbd> au clavier, ou les boutons. Clic sur l'image pour l'agrandir.</p>
+    <p class="footnote reader-note" id="note" hidden></p>
     <div class="reader-inventory" id="inventory" aria-hidden="true"></div>
   </div>
 </section>
@@ -477,73 +478,114 @@
   <img alt="">
 </div>
 <script>
-  /* Les neuf documents, dans l'ordre de l'enquête. Seule source de vérité de la liseuse :
-     le compteur, la légende, le lien et l'inventaire imprimé en sont dérivés. */
+  /* Les quatorze documents, dans l'ordre de l'enquête. Seule source de vérité de la liseuse :
+     le compteur, la légende, la note, le lien et l'inventaire imprimé en sont dérivés.
+     `legende` peut porter du gras ou de l'italique ; les balises sont retirées des contextes
+     texte (aria-label, inventaire imprimé) par plain(). `note` est optionnelle. */
   const DOCS = [
     {
-      src: 'assets/acte-1729.jpg',
-      alt: "Acte de sépulture, Saint-Girons-en-Béarn, 1729",
+      src: 'assets/bearn-1729-page.jpg',
+      alt: "Registre paroissial de Saint-Girons-en-Béarn, 1729 : sépultures et baptêmes Desarps",
       cote: 'GG 1, vue 7',
-      legende: "Saint-Girons-en-Béarn, 1729 — l'acte de sépulture du départ",
+      legende: "<b>Saint-Girons-en-Béarn, 1729.</b> Registre paroissial : sépultures et baptêmes Desarps.",
       lien: 'https://earchives.le64.fr/archives-en-ligne/ark:/81221/r27274z08rqhpk/f7'
+    },
+    {
+      src: 'assets/bearn-1729-zoom.jpg',
+      alt: "Détail : le mot « Desarps » tel qu'il est écrit dans le registre de 1729",
+      cote: 'GG 1, vue 7, détail',
+      legende: "Le mot tel qu'il est écrit : <b>Desarps</b>. Sept lettres, un seul <i>s</i> lisible.",
+      lien: 'https://earchives.le64.fr/archives-en-ligne/ark:/81221/r27274z08rqhpk/f7'
+    },
+    {
+      src: 'assets/bearn-1816-page.jpg',
+      alt: "Registre des naissances de Saint-Girons, 1816",
+      cote: '5Mi479/1, vue 318',
+      legende: '<b>Saint-Girons, 1816.</b> Registre des naissances.',
+      lien: 'https://earchives.le64.fr/archives-en-ligne/ark:/81221/r27274z08rqhpk/f318'
+    },
+    {
+      src: 'assets/bearn-1816-acte.jpg',
+      alt: "Acte n° 6 : naissance de Catherine Dessarps, 9 novembre 1816",
+      cote: 'vue 318, détail',
+      legende: "Acte n° 6 : <b>Catherine Dessarps</b>, 9 novembre 1816. Jean Dessarps, laboureur, 46 ans ; Jeanne Guicheray.",
+      lien: 'https://earchives.le64.fr/archives-en-ligne/ark:/81221/r27274z08rqhpk/f318'
     },
     {
       src: 'assets/recensement-1819.jpg',
       alt: "Recensement de Tilh, 1819, entrée « Desarps, Marie, 8 ans »",
       cote: '6 M 105',
-      legende: "Tilh, 1819 — « Desarps, Marie, 8 ans »",
+      legende: "<b>Tilh, 1819.</b> « Desarps, Marie, 8 ans » — seule mention du nom dans le recensement.",
       lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
     },
     {
       src: 'assets/registre-1890-couv.jpg',
       alt: "Couverture du registre des naissances de Tilh, 1890-1909",
       cote: '4 E 316/17, vue 1',
-      legende: 'Couverture du registre des naissances, 1890-1909',
+      legende: '<b>Tilh, 1890-1909.</b> Couverture du registre des naissances.',
       lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
     },
     {
       src: 'assets/acte-1893-page.jpg',
       alt: "Acte n° 19, naissance d'Irma Dussarps, 14 octobre 1893",
       cote: '4 E 316/17, vue 32',
-      legende: "Acte n° 19 — naissance d'Irma Dussarps, 14 octobre 1893",
+      legende: '<b>Acte n° 19 — Irma Dussarps, 14 octobre 1893.</b>',
       lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
     },
     {
       src: 'assets/acte-1893-zoom.jpg',
-      alt: "Détail du même acte : Jean Dussarps, 35 ans ; Marie Sousleys, 29 ans",
-      cote: '4 E 316/17, vue 32 (détail)',
-      legende: 'Le même acte : Jean Dussarps, 35 ans ; Marie Sousleys, 29 ans',
+      alt: "Détail du même acte : Jean Dussarps, laboureur, 35 ans ; Marie Sousleys, cultivatrice, 29 ans",
+      cote: 'vue 32, détail',
+      legende: 'Jean Dussarps, laboureur, 35 ans ; Marie Sousleys, cultivatrice, 29 ans.',
       lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
     },
     {
       src: 'assets/acte-1893-marge.jpg',
-      alt: "Mention marginale : « Décédée le 16.06.1975 à Baigts de Béarn »",
-      cote: '4 E 316/17, vue 32 (marge)',
-      legende: '« Décédée le 16.06.1975 à Baigts de Béarn »',
+      alt: "Mention marginale : « Décédée le 16.06.1975 à Baigts de Béarn. »",
+      cote: 'vue 32, marge',
+      legende: '« Décédée le 16.06.1975 à Baigts de Béarn. »',
       lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
     },
     {
       src: 'assets/registre-ouverture.jpg',
       alt: "Ouverture du registre d'état civil de Tilh, 17 janvier 1922",
       cote: '4 E 316/24, vue 1',
-      legende: "Ouverture du registre, 17 janvier 1922",
+      legende: '<b>Tilh, 1922.</b> Ouverture du registre, 17 janvier 1922.',
       lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
     },
     {
       src: 'assets/acte-1926-page.jpg',
       alt: "Acte n° 10, naissance de Georges Dussarps, 26 juin 1926",
       cote: '4 E 316/24, vue 30',
-      legende: 'Acte n° 10 — naissance de Georges Dussarps, 26 juin 1926',
+      legende: '<b>Acte n° 10 — Georges Dussarps, 26 juin 1926.</b>',
+      lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
+    },
+    {
+      src: 'assets/acte-1926-zoom.jpg',
+      alt: "Détail du même acte, à la loupe",
+      cote: 'vue 30, détail',
+      legende: 'Le même acte, à la loupe.',
       lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
     },
     {
       src: 'assets/acte-1926-marge.jpg',
-      alt: "Mention marginale : « Marié à la mairie de Bordeaux, 1ᵉʳ février 1950 »",
-      cote: '4 E 316/24, vue 30 (marge)',
-      legende: '« Marié à la mairie de Bordeaux, 1ᵉʳ février 1950 »',
+      alt: "Mention marginale : « Marié à la mairie de Bordeaux, 1ᵉʳ février 1950. »",
+      cote: 'vue 30, marge',
+      legende: '« Marié à la mairie de Bordeaux, 1ᵉʳ février 1950. »',
       lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
+    },
+    {
+      src: 'assets/bearn-mire.jpg',
+      alt: "Mire du microfilm : Genealogical Society of Utah, 10 octobre 1991",
+      cote: '5Mi479/1, vue 2',
+      legende: '<b>La chaîne de provenance.</b> Mire du microfilm : Genealogical Society of Utah, 10 octobre 1991.',
+      note: "Nous ne voyons pas l'original, mais un microfilm de 1991 numérisé.",
+      lien: 'https://earchives.le64.fr/archives-en-ligne/ark:/81221/r27274z08rqhpk/f2'
     }
   ];
+
+  /* retire le balisage d'une légende pour les contextes qui n'acceptent que du texte */
+  const plain = s => s.replace(/<\/?[bi]>/g, '');
 
   /* — liseuse — */
   const stage = document.getElementById('stage');
@@ -552,16 +594,19 @@
   const capEl = document.getElementById('cap');
   const countEl = document.getElementById('count');
   const srcEl = document.getElementById('src');
+  const noteEl = document.getElementById('note');
   let i = 0;
 
   function render() {
     const d = DOCS[i];
     docImg.src = d.src;
     docImg.alt = d.alt;
-    docBtn.setAttribute('aria-label', 'Agrandir : ' + d.legende);
+    docBtn.setAttribute('aria-label', 'Agrandir : ' + plain(d.legende));
     capEl.innerHTML = '<b>' + d.cote + '</b> — ' + d.legende;
     countEl.textContent = (i + 1) + ' / ' + DOCS.length;
     srcEl.href = d.lien;
+    noteEl.textContent = d.note || '';
+    noteEl.hidden = !d.note;
   }
 
   function step(n) {
@@ -577,13 +622,13 @@
   });
   render();
 
-  /* inventaire imprimé : les neuf documents en liste, à la place de la scène */
+  /* inventaire imprimé : les quatorze documents en liste, à la place de la scène */
   const ol = document.createElement('ol');
   DOCS.forEach(d => {
     const li = document.createElement('li');
     const b = document.createElement('b');
     b.textContent = d.cote;
-    li.append(b, document.createTextNode(' — ' + d.legende));
+    li.append(b, document.createTextNode(' — ' + plain(d.legende) + (d.note ? ' ' + d.note : '')));
     ol.append(li);
   });
   document.getElementById('inventory').append(ol);
