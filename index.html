@@ -7,25 +7,26 @@
 <meta name="description" content="Généalogie Dussarps : Landes et Béarn, 1633-2014. Sources archivistiques.">
 <meta name="theme-color" content="#f5f2ea">
 <meta name="color-scheme" content="light">
-<link rel="canonical" href="https://votre-compte.github.io/dussarps/">
+<link rel="canonical" href="https://adussarps.github.io/dussarps/">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjZjVmMmVhIi8+PHJlY3QgeD0iMy41IiB5PSIzLjUiIHdpZHRoPSIyNSIgaGVpZ2h0PSIyNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGMzYTJiIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjE2IiB5PSIyMi41IiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxNyIgZmlsbD0iIzhjM2EyYiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RDwvdGV4dD48L3N2Zz4=">
 
-<!-- Partage. Remplacer « votre-compte » (4 occurrences) et, le cas échéant, « dussarps »
-     par le nom du dépôt, une fois l'adresse GitHub Pages connue. Voir PUBLISH.md. -->
+<!-- Partage. Les adresses sont absolues : GitHub Pages sert le site sous
+     https://adussarps.github.io/dussarps/. À remettre à jour si le nom du dépôt
+     ou le domaine changent. Voir PUBLISH.md. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dussarps — une enquête de famille">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Dussarps — une enquête de famille">
-<meta property="og:description" content="Six actes, cinq communes, trois orthographes. Ce que les registres disent — et ce qu'ils taisent.">
-<meta property="og:url" content="https://votre-compte.github.io/dussarps/">
-<meta property="og:image" content="https://votre-compte.github.io/dussarps/assets/acte-1926-zoom.jpg">
+<meta property="og:description" content="Neuf documents, cinq communes, trois orthographes. Ce que les registres disent — et ce qu'ils taisent.">
+<meta property="og:url" content="https://adussarps.github.io/dussarps/">
+<meta property="og:image" content="https://adussarps.github.io/dussarps/assets/acte-1926-zoom.jpg">
 <meta property="og:image:width" content="1400">
 <meta property="og:image:height" content="1244">
 <meta property="og:image:alt" content="Acte de naissance de Georges Dussarps, 26 juin 1926, Tilh">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dussarps — une enquête de famille">
-<meta name="twitter:description" content="Six actes, cinq communes, trois orthographes. Ce que les registres disent — et ce qu'ils taisent.">
-<meta name="twitter:image" content="https://votre-compte.github.io/dussarps/assets/acte-1926-zoom.jpg">
+<meta name="twitter:description" content="Neuf documents, cinq communes, trois orthographes. Ce que les registres disent — et ce qu'ils taisent.">
+<meta name="twitter:image" content="https://adussarps.github.io/dussarps/assets/acte-1926-zoom.jpg">
 <meta name="twitter:image:alt" content="Acte de naissance de Georges Dussarps, 26 juin 1926, Tilh">
 <style>
   :root{
@@ -104,17 +105,18 @@
   /* timeline */
   .chrono{position:relative; margin-top:16px; padding:40px 0 0}
   .chrono:before{content:""; position:absolute; left:0; right:0; top:58px; height:1px; background:var(--line)}
-  .ticks{display:grid; grid-template-columns:repeat(7,1fr); gap:8px}
+  .ticks{display:grid; grid-template-columns:repeat(8,1fr); gap:8px}
   .tick{position:relative; padding-top:44px}
   .tick:before{content:""; position:absolute; top:0; left:0; width:9px; height:9px; border-radius:50%; background:var(--accent); transform:translateY(-4px)}
   .tick .yr{font-family:var(--sans); font-size:13px; letter-spacing:.06em; font-weight:600}
   .tick .pl{font-family:var(--sans); font-size:11px; color:var(--muted); line-height:1.45; margin-top:4px}
-  @media(max-width:820px){
+  @media(max-width:960px){
     .chrono:before{display:none}
-    .ticks{grid-template-columns:1fr 1fr; gap:22px}
+    .ticks{grid-template-columns:repeat(4,1fr); gap:22px}
     .tick{padding-top:0; padding-left:18px; border-left:1px solid var(--line)}
     .tick:before{top:6px; left:-5px; transform:none}
   }
+  @media(max-width:560px){ .ticks{grid-template-columns:1fr 1fr; gap:18px} }
 
   /* bars */
   .bars{display:grid; gap:10px; margin-top:8px}
@@ -123,6 +125,8 @@
   .bar .track{height:16px; background:#e8e3d6; position:relative}
   .bar .fill{position:absolute; inset:0 auto 0 0; width:var(--w); background:var(--ink)}
   .bar .fill.alt{background:var(--accent)}
+  /* une barre vide (aucune entrée dans l'index) : le cadre dit que le zéro est un fait, pas un défaut d'affichage */
+  .bar.empty .track{box-shadow:inset 0 0 0 1px rgba(140,58,43,.4)}
   .bar .num{font-family:var(--sans); font-size:12px; color:var(--muted); text-align:right; font-variant-numeric:tabular-nums}
   @media(max-width:560px){ .bar{grid-template-columns:96px 1fr 40px} }
   @media(max-width:380px){
@@ -132,17 +136,46 @@
     .bar{grid-template-columns:80px 1fr 36px; gap:10px}
   }
 
-  /* gallery */
-  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
-  @media(max-width:820px){ .grid{grid-template-columns:1fr 1fr} }
-  @media(max-width:520px){ .grid{grid-template-columns:1fr} }
-  .card .zoom{
-    display:block; width:100%; padding:0; margin:0; border:0; background:none;
+  /* liseuse */
+  .reader{margin-top:8px}
+  .stage{
+    position:relative; background:#141210; border:1px solid #2a2620;
+    height:min(78vh,720px); min-height:260px;
+    display:flex; align-items:center; justify-content:center; overflow:hidden;
+  }
+  .stage .doc{
+    display:block; width:100%; height:100%; padding:0; margin:0; border:0; background:none;
     font:inherit; color:inherit; cursor:zoom-in; -webkit-appearance:none; appearance:none;
   }
-  .card .zoom:focus-visible{outline:2px solid var(--accent); outline-offset:4px}
-  .card img{aspect-ratio:4/3; object-fit:cover; filter:contrast(1.02)}
-  .card figcaption{margin-top:10px}
+  .stage .doc img{width:100%; height:100%; object-fit:contain; display:block}
+  .stage .doc:focus-visible{outline:2px solid #f5f2ea; outline-offset:-4px}
+  .nav{
+    position:absolute; top:0; bottom:0; width:52px; padding:0; border:0;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(to right, rgba(20,18,15,.7), rgba(20,18,15,0));
+    color:#f5f2ea; cursor:pointer; -webkit-appearance:none; appearance:none;
+  }
+  .nav.prev{left:0}
+  .nav.next{right:0; background:linear-gradient(to left, rgba(20,18,15,.7), rgba(20,18,15,0))}
+  .nav:hover{color:#fff; background:rgba(20,18,15,.55)}
+  .nav:focus-visible{outline:2px solid #f5f2ea; outline-offset:-3px}
+  .nav svg{display:block; filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))}
+  @media(max-width:560px){ .nav{width:40px} .nav svg{width:24px; height:24px} }
+  .reader-foot{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 24px; margin-top:12px}
+  .reader-cap{margin:0; flex:1 1 22ch; font-family:var(--sans); font-size:12.5px; color:var(--muted); line-height:1.5}
+  .reader-cap b{color:var(--ink); font-weight:600}
+  .reader-side{margin:0; flex:0 0 auto; display:flex; align-items:baseline; gap:18px; font-family:var(--sans); font-size:12.5px; color:var(--muted)}
+  .reader-count{font-variant-numeric:tabular-nums; letter-spacing:.06em}
+  .reader-src{color:var(--accent); text-decoration:none; border-bottom:1px solid currentColor}
+  .reader-src:hover{color:var(--ink)}
+  .hint{margin:14px 0 0; font-family:var(--sans); font-size:11.5px; color:var(--muted)}
+  .hint kbd{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px;
+    border:1px solid var(--line); border-bottom-width:2px; border-radius:2px;
+    padding:0 3px; background:#fff; color:var(--ink);
+  }
+  /* inventaire imprimé : construit par le script, masqué à l'écran */
+  .reader-inventory{display:none}
 
   /* manque */
   .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
@@ -193,10 +226,18 @@
     figure,.miss,.tick,.bar,.facts li,.tree{break-inside:avoid}
     h2,h3{break-after:avoid}
     .hero{grid-template-columns:1fr 1fr; gap:14pt}
-    .grid{grid-template-columns:1fr 1fr; gap:8pt}
     .cards{grid-template-columns:1fr 1fr 1fr; gap:10pt}
-    .card .zoom{cursor:auto}
-    .card img{filter:none}
+    /* liseuse : une seule image, jamais de hauteur d'écran, et l'inventaire complet
+       en liste. C'est ce qui évite les pages vides. */
+    #liseuse{break-inside:auto}
+    .stage{display:block; height:auto; min-height:0; background:none; border:0; overflow:visible}
+    .stage .doc{height:auto; cursor:auto}
+    .stage .doc img{height:auto; max-height:150mm}
+    .nav,.reader-count,.reader-src{display:none !important}
+    .reader-foot{margin-top:8pt}
+    .reader-inventory{display:block; margin-top:10pt; columns:2; column-gap:14pt; font-family:var(--sans); font-size:9pt; color:#000; line-height:1.4}
+    .reader-inventory ol{margin:0; padding-left:14pt}
+    .reader-inventory li{break-inside:avoid; margin-bottom:3pt}
     .chrono:before{display:none}
     .tree-scroll{overflow:visible}
     .tree-scroll .tree{min-width:0}
@@ -212,7 +253,7 @@
 <header class="wrap">
   <div class="kicker">Enquête généalogique · Landes &amp; Béarn</div>
   <h1>Dussarps</h1>
-  <p class="lede">Six actes, cinq communes, trois orthographes. Ce que les registres disent — et ce qu'ils taisent.</p>
+  <p class="lede">Neuf documents, cinq communes, trois orthographes. Ce que les registres disent — et ce qu'ils taisent.</p>
 </header>
 
 <main id="contenu">
@@ -244,57 +285,71 @@
   <p class="sub">Une lignée documentée, un sommet vide.</p>
 
   <div class="tree-scroll" tabindex="0">
-  <svg class="tree" viewBox="0 0 960 470" role="img" aria-label="Arbre généalogique : les parents de Jean Dussarps ne sont pas établis ; Jean Dussarps, cultivateur, et Jeanne Gaits, ménagère, sont les parents de Georges Dussarps (1926-2014) ; la génération suivante n'est pas publiée.">
-    <!-- unknown parents -->
-    <rect class="box-unk" x="380" y="10" width="200" height="56" rx="2"/>
-    <text class="name" x="480" y="36" text-anchor="middle" fill="#6d655a">?</text>
-    <text class="meta" x="480" y="53" text-anchor="middle">parents de Jean — non établis</text>
+  <svg class="tree" viewBox="0 0 960 560" role="img" aria-label="Arbre généalogique, cinq niveaux. Les parents de Jean Dussarps, laboureur né vers 1858, ne sont pas établis. Jean Dussarps, laboureur, et Marie Sousleys, cultivatrice, sont les parents de Jean Dussarps, cultivateur né à Tilh le 1er décembre 1900, qui épouse Jeanne Gaits, ménagère née à Tilh le 27 septembre 1905 ; ils sont les parents de Georges Dussarps, 1926-2014, conseiller municipal de Saint-Girons, marié à Bordeaux le 1er février 1950. La génération suivante n'est pas publiée.">
+    <!-- niveau 1 : parents de Jean, non établis -->
+    <rect class="box-unk" x="380" y="8" width="200" height="54" rx="2"/>
+    <text class="name" x="480" y="34" text-anchor="middle" fill="#6d655a">?</text>
+    <text class="meta" x="480" y="51" text-anchor="middle">parents de Jean — non établis</text>
 
-    <path class="link-d" d="M480 66 V96"/>
-    <path class="link-d" d="M285 96 H675"/>
-    <path class="link-d" d="M285 96 V132"/>
-    <path class="link-d" d="M675 96 V132"/>
+    <path class="link-d" d="M480 62 V84 H285 V106"/>
 
-    <!-- generation 2 -->
-    <rect class="box" x="150" y="132" width="270" height="80" rx="2"/>
-    <text class="name" x="285" y="163" text-anchor="middle">Jean Dussarps</text>
-    <text class="meta" x="285" y="182" text-anchor="middle">cultivateur · né à Tilh un 1ᵉʳ décembre</text>
-    <text class="meta" x="285" y="197" text-anchor="middle">année omise dans l'acte</text>
+    <!-- niveau 2 : Jean, laboureur, et Marie Sousleys -->
+    <rect class="box" x="150" y="106" width="270" height="80" rx="2"/>
+    <text class="name" x="285" y="137" text-anchor="middle">Jean Dussarps</text>
+    <text class="meta" x="285" y="156" text-anchor="middle">laboureur · 35 ans en 1893</text>
+    <text class="meta" x="285" y="171" text-anchor="middle">né vers 1858</text>
 
-    <rect class="box" x="540" y="132" width="270" height="80" rx="2"/>
-    <text class="name" x="675" y="163" text-anchor="middle">Jeanne Gaits</text>
-    <text class="meta" x="675" y="182" text-anchor="middle">ménagère</text>
-    <text class="meta" x="675" y="197" text-anchor="middle">née à Tilh le 27 septembre 1905</text>
+    <rect class="box" x="540" y="106" width="270" height="80" rx="2"/>
+    <text class="name" x="675" y="137" text-anchor="middle">Marie Sousleys</text>
+    <text class="meta" x="675" y="156" text-anchor="middle">cultivatrice · 29 ans en 1893</text>
+    <text class="meta" x="675" y="171" text-anchor="middle">née vers 1864</text>
 
-    <path class="link" d="M420 172 H540"/>
-    <text class="tag" x="480" y="164" text-anchor="middle">×</text>
+    <path class="link" d="M420 146 H540"/>
+    <text class="tag" x="480" y="138" text-anchor="middle">×</text>
 
-    <path class="link" d="M480 212 V256"/>
-    <circle cx="480" cy="256" r="3" fill="#1b1916"/>
+    <path class="link" d="M480 146 V210 H285 V236"/>
 
-    <!-- generation 3 -->
-    <rect class="box" x="330" y="256" width="300" height="82" rx="2"/>
-    <text class="name" x="480" y="288" text-anchor="middle">Georges Dussarps</text>
-    <text class="meta" x="480" y="307" text-anchor="middle">1926 — 2014 · conseiller municipal de Saint-Girons</text>
-    <text class="meta" x="480" y="322" text-anchor="middle">marié à Bordeaux le 1ᵉʳ février 1950</text>
+    <!-- niveau 3 : Jean, cultivateur, et Jeanne Gaits -->
+    <rect class="box" x="150" y="236" width="270" height="80" rx="2"/>
+    <text class="name" x="285" y="267" text-anchor="middle">Jean Dussarps</text>
+    <text class="meta" x="285" y="286" text-anchor="middle">cultivateur</text>
+    <text class="meta" x="285" y="301" text-anchor="middle">né à Tilh le 1ᵉʳ décembre 1900</text>
 
-    <path class="link-d" d="M480 338 V382"/>
-    <rect class="box-unk" x="355" y="382" width="250" height="52" rx="2"/>
-    <text class="meta" x="480" y="405" text-anchor="middle">génération suivante</text>
-    <text class="meta" x="480" y="420" text-anchor="middle">non publiée</text>
+    <rect class="box" x="540" y="236" width="270" height="80" rx="2"/>
+    <text class="name" x="675" y="267" text-anchor="middle">Jeanne Gaits</text>
+    <text class="meta" x="675" y="286" text-anchor="middle">ménagère</text>
+    <text class="meta" x="675" y="301" text-anchor="middle">née à Tilh le 27 septembre 1905</text>
+
+    <path class="link" d="M420 276 H540"/>
+    <text class="tag" x="480" y="268" text-anchor="middle">×</text>
+
+    <path class="link" d="M480 276 V366"/>
+
+    <!-- niveau 4 : Georges -->
+    <rect class="box" x="330" y="366" width="300" height="82" rx="2"/>
+    <text class="name" x="480" y="398" text-anchor="middle">Georges Dussarps</text>
+    <text class="meta" x="480" y="417" text-anchor="middle">1926 — 2014 · conseiller municipal de Saint-Girons</text>
+    <text class="meta" x="480" y="432" text-anchor="middle">marié à Bordeaux le 1ᵉʳ février 1950</text>
+
+    <!-- niveau 5 : non publié -->
+    <path class="link-d" d="M480 448 V486"/>
+    <rect class="box-unk" x="355" y="486" width="250" height="52" rx="2"/>
+    <text class="meta" x="480" y="509" text-anchor="middle">génération suivante</text>
+    <text class="meta" x="480" y="524" text-anchor="middle">non publiée</text>
   </svg>
   </div>
 </section>
 
 <section class="wrap">
   <h2>La chronologie</h2>
-  <p class="sub">Quatre siècles, sept jalons.</p>
+  <p class="sub">Quatre siècles, huit jalons.</p>
   <div class="chrono">
     <div class="ticks">
       <div class="tick"><div class="yr">1633</div><div class="pl">Castelnau-Chalosse<br>première attestation du nom</div></div>
       <div class="tick"><div class="yr">1681</div><div class="pl">Tilh<br>« Desarps Bernard »</div></div>
       <div class="tick"><div class="yr">1729</div><div class="pl">Saint-Girons-en-Béarn<br>l'acte qui a tout déclenché</div></div>
       <div class="tick"><div class="yr">1819</div><div class="pl">Ossages<br>52 Dessarps, métayers</div></div>
+      <div class="tick"><div class="yr">1893</div><div class="pl">Tilh<br>naissance d'Irma</div></div>
       <div class="tick"><div class="yr">1905</div><div class="pl">Tilh<br>naissance de Jeanne Gaits</div></div>
       <div class="tick"><div class="yr">1926</div><div class="pl">Tilh<br>naissance de Georges</div></div>
       <div class="tick"><div class="yr">2014</div><div class="pl">Sauveterre-de-Béarn<br>décès de Georges</div></div>
@@ -304,72 +359,83 @@
 
 <section class="wrap">
   <h2>Les lieux</h2>
-  <p class="sub">206 individus recensés entre 1793 et 1936, par commune.</p>
+  <p class="sub">206 individus recensés entre 1793 et 1936, dans 22 communes.</p>
   <div class="bars">
+    <div class="bar"><span class="lbl">Dax</span><span class="track"><span class="fill" style="--w:100%"></span></span><span class="num">52</span></div>
     <div class="bar"><span class="lbl">Ossages</span><span class="track"><span class="fill" style="--w:100%"></span></span><span class="num">52</span></div>
-    <div class="bar"><span class="lbl">Dax</span><span class="track"><span class="fill" style="--w:98%"></span></span><span class="num">51</span></div>
     <div class="bar"><span class="lbl">Rivière-Saas-et-Gourby</span><span class="track"><span class="fill" style="--w:48%"></span></span><span class="num">25</span></div>
     <div class="bar"><span class="lbl">Hinx</span><span class="track"><span class="fill" style="--w:37%"></span></span><span class="num">19</span></div>
     <div class="bar"><span class="lbl">Pomarez</span><span class="track"><span class="fill" style="--w:23%"></span></span><span class="num">12</span></div>
     <div class="bar"><span class="lbl">Saint-Pandelon</span><span class="track"><span class="fill" style="--w:13%"></span></span><span class="num">7</span></div>
-    <div class="bar"><span class="lbl">Gaas · Saubusse · St-Geours</span><span class="track"><span class="fill" style="--w:12%"></span></span><span class="num">6</span></div>
-    <div class="bar"><span class="lbl">Bélus · Bénesse · Gamarde</span><span class="track"><span class="fill" style="--w:6%"></span></span><span class="num">3</span></div>
-    <div class="bar"><span class="lbl">Tilh</span><span class="track"><span class="fill alt" style="--w:1%"></span></span><span class="num">1</span></div>
+    <div class="bar"><span class="lbl">Gaas</span><span class="track"><span class="fill" style="--w:12%"></span></span><span class="num">6</span></div>
+    <div class="bar"><span class="lbl">Saint-Geours-de-Maremne</span><span class="track"><span class="fill" style="--w:12%"></span></span><span class="num">6</span></div>
+    <div class="bar"><span class="lbl">Saubusse</span><span class="track"><span class="fill" style="--w:12%"></span></span><span class="num">6</span></div>
+    <div class="bar"><span class="lbl">Bélus</span><span class="track"><span class="fill" style="--w:6%"></span></span><span class="num">3</span></div>
+    <div class="bar"><span class="lbl">Bénesse-lès-Dax</span><span class="track"><span class="fill" style="--w:6%"></span></span><span class="num">3</span></div>
+    <div class="bar"><span class="lbl">Gamarde-les-Bains</span><span class="track"><span class="fill" style="--w:6%"></span></span><span class="num">3</span></div>
+    <div class="bar"><span class="lbl">Saint-Sever</span><span class="track"><span class="fill" style="--w:4%"></span></span><span class="num">2</span></div>
+    <div class="bar"><span class="lbl">Saint-Vincent-de-Tyrosse</span><span class="track"><span class="fill" style="--w:4%"></span></span><span class="num">2</span></div>
+    <div class="bar"><span class="lbl">Cagnotte</span><span class="track"><span class="fill" style="--w:2%"></span></span><span class="num">1</span></div>
+    <div class="bar"><span class="lbl">Castelsarrazin</span><span class="track"><span class="fill" style="--w:2%"></span></span><span class="num">1</span></div>
+    <div class="bar"><span class="lbl">Gastes</span><span class="track"><span class="fill" style="--w:2%"></span></span><span class="num">1</span></div>
+    <div class="bar"><span class="lbl">Habas</span><span class="track"><span class="fill" style="--w:2%"></span></span><span class="num">1</span></div>
+    <div class="bar"><span class="lbl">Labatut</span><span class="track"><span class="fill" style="--w:2%"></span></span><span class="num">1</span></div>
+    <div class="bar"><span class="lbl">Mugron</span><span class="track"><span class="fill" style="--w:2%"></span></span><span class="num">1</span></div>
+    <div class="bar"><span class="lbl">Pouillon</span><span class="track"><span class="fill" style="--w:2%"></span></span><span class="num">1</span></div>
+    <div class="bar"><span class="lbl">Saint-Paul-lès-Dax</span><span class="track"><span class="fill" style="--w:2%"></span></span><span class="num">1</span></div>
+    <div class="bar empty"><span class="lbl">Tilh</span><span class="track"><span class="fill alt" style="--w:0%"></span></span><span class="num">0</span></div>
   </div>
-  <p class="sub" style="margin-top:26px">Le nom est partout — sauf dans le village où naît Georges.</p>
+  <p class="sub" style="margin-top:26px">Le nom est partout — sauf à Tilh, où l'index n'en donne aucun. La seule mention
+  tilhoise, <i>Desarps, Marie, 8 ans</i> (1819), a été lue directement dans le registre, hors index.</p>
 </section>
 
 <section class="wrap">
   <h2>Les orthographes</h2>
-  <p class="sub">Le même nom, trois formes, deux siècles de coexistence.</p>
+  <p class="sub">206 individus, trois graphies, deux siècles de coexistence.</p>
   <div class="bars">
-    <div class="bar"><span class="lbl">Dessarps</span><span class="track"><span class="fill" style="--w:100%"></span></span><span class="num">112</span></div>
-    <div class="bar"><span class="lbl">Dussarps</span><span class="track"><span class="fill" style="--w:60%"></span></span><span class="num">67</span></div>
+    <div class="bar"><span class="lbl">Dessarps</span><span class="track"><span class="fill" style="--w:100%"></span></span><span class="num">129</span></div>
+    <div class="bar"><span class="lbl">Dussarps</span><span class="track"><span class="fill" style="--w:56%"></span></span><span class="num">72</span></div>
     <div class="bar"><span class="lbl">Desarps</span><span class="track"><span class="fill" style="--w:4%"></span></span><span class="num">5</span></div>
   </div>
-  <p class="sub" style="margin-top:26px">À Tilh, entre 1892 et 1900, une même fratrie est indexée sous trois graphies.<br>
+  <p class="sub" style="margin-top:26px">À Tilh, entre 1892 et 1900, une même fratrie est indexée sous trois graphies :
+  DESSARPS, DUSSARPS et DOSSARPS.<br>
   Irma est « Dussarps » le 14 octobre 1893 ; sa sœur Jeanne, née un mois plus tôt, est « Dessarps ».</p>
 </section>
 
-<section class="wrap">
-  <h2>Les sources</h2>
-  <p class="sub hint">Cliquez pour agrandir.</p>
-  <div class="grid">
-    <figure class="card">
-      <button type="button" class="zoom" aria-label="Agrandir : ouverture du registre de Tilh, 1922">
-        <img src="assets/registre-ouverture.jpg" width="1400" height="1027" loading="lazy" decoding="async"
-             alt="Ouverture du registre de Tilh, 1922">
+<section class="wrap" id="liseuse">
+  <h2>La liseuse</h2>
+  <p class="sub">Neuf documents, feuilletés dans l'ordre de l'enquête.</p>
+  <div class="reader">
+    <div class="stage" id="stage" tabindex="0" role="group"
+         aria-roledescription="visionneuse de documents"
+         aria-label="Documents d'archives, un par page. Flèches gauche et droite pour changer de document.">
+      <button type="button" class="nav prev" id="prev" aria-label="Document précédent">
+        <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"
+             fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 4 7 12l8 8"/>
+        </svg>
       </button>
-      <figcaption><b>4 E 316/24, vue 1.</b> Ouverture du registre, 17 janvier 1922.</figcaption>
-    </figure>
-    <figure class="card">
-      <button type="button" class="zoom" aria-label="Agrandir : page du registre portant l'acte n° 10">
-        <img src="assets/acte-1926-page.jpg" width="1500" height="1072" loading="lazy" decoding="async"
-             alt="Page du registre portant l'acte n° 10">
+      <button type="button" class="doc" id="doc" aria-label="Agrandir : acte de sépulture, Saint-Girons-en-Béarn, 1729">
+        <img src="assets/acte-1729.jpg" decoding="async"
+             alt="Acte de sépulture, Saint-Girons-en-Béarn, 1729">
       </button>
-      <figcaption><b>4 E 316/24, vue 30.</b> Acte n° 10, page entière.</figcaption>
-    </figure>
-    <figure class="card">
-      <button type="button" class="zoom" aria-label="Agrandir : mention marginale de mariage, Bordeaux 1950">
-        <img src="assets/acte-1926-marge.jpg" width="825" height="1400" loading="lazy" decoding="async"
-             alt="Mention marginale de mariage, Bordeaux 1950">
+      <button type="button" class="nav next" id="next" aria-label="Document suivant">
+        <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"
+             fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 4l8 8-8 8"/>
+        </svg>
       </button>
-      <figcaption><b>Marge du même acte.</b> « Marié à la mairie de Bordeaux, 1<sup>er</sup> février 1950. »</figcaption>
-    </figure>
-    <figure class="card">
-      <button type="button" class="zoom" aria-label="Agrandir : recensement de Tilh 1819, entrée Desarps">
-        <img src="assets/recensement-1819.jpg" width="1333" height="1400" loading="lazy" decoding="async"
-             alt="Recensement de Tilh 1819, entrée Desarps">
-      </button>
-      <figcaption><b>6 M 105, Tilh 1819.</b> « Desarps, Marie, 8 ans » — seule mention du nom sur 238 habitants.</figcaption>
-    </figure>
-    <figure class="card">
-      <button type="button" class="zoom" aria-label="Agrandir : registre paroissial de Saint-Girons, 1729">
-        <img src="assets/acte-1729.jpg" width="1500" height="1125" loading="lazy" decoding="async"
-             alt="Registre paroissial de Saint-Girons, 1729">
-      </button>
-      <figcaption><b>GG 1, vue 7.</b> Saint-Girons-en-Béarn, 1729. Sépultures et baptêmes Desarps.</figcaption>
-    </figure>
+    </div>
+    <div class="reader-foot">
+      <p class="reader-cap" id="cap"><b>GG 1, vue 7</b> — Saint-Girons-en-Béarn, 1729 — l'acte de sépulture du départ</p>
+      <p class="reader-side">
+        <span class="reader-count" id="count" aria-live="polite">1 / 9</span>
+        <a class="reader-src" id="src" href="https://earchives.le64.fr/archives-en-ligne/ark:/81221/r27274z08rqhpk/f7"
+           target="_blank" rel="noopener">Voir à la source</a>
+      </p>
+    </div>
+    <p class="hint">Flèches <kbd>&#8592;</kbd> <kbd>&#8594;</kbd> au clavier, ou les boutons. Clic sur l'image pour l'agrandir.</p>
+    <div class="reader-inventory" id="inventory" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -378,12 +444,13 @@
   <p class="sub">Trois trous, et où ils se trouvent.</p>
   <div class="cards">
     <div class="miss">
-      <h3>Les parents de Jean</h3>
-      <p>Né à Tilh un 1<sup>er</sup> décembre. Le registre <code>4 E 316/17</code> (naissances 1890-1909) doit le contenir.</p>
+      <h3>Le mariage de Jean et Marie</h3>
+      <p><code>4 E 316/19</code>, mariages de Tilh 1890-1909. L'acte nomme les parents des deux époux :
+      quatre générations d'un coup. Si le mariage précède 1890 : <code>4 E 316/15</code>.</p>
     </div>
     <div class="miss">
-      <h3>L'année du père</h3>
-      <p>Le greffier a écrit « mil neuf cent » et s'est arrêté au bord de la page. Le vide est dans l'acte, pas dans la lecture.</p>
+      <h3>Les naissances de Jean et Marie</h3>
+      <p><code>4 E 316/6</code>, naissances de Tilh 1850-1869 : Jean vers 1858, Marie vers 1864.</p>
     </div>
     <div class="miss">
       <h3>Le lien avec le Béarn</h3>
@@ -396,9 +463,10 @@
 
 <footer class="wrap">
   <dl>
+    <dt>4 E 316/17</dt><dd>Naissances de Tilh, 1890-1909 — Archives départementales des Landes</dd>
+    <dt>4 E 316/19</dt><dd>Mariages de Tilh, 1890-1909 — Archives départementales des Landes</dd>
     <dt>4 E 316/24</dt><dd>Registre d'état civil de Tilh, 1922-1927 — Archives départementales des Landes</dd>
-    <dt>4 E 316/17</dt><dd>Naissances de Tilh, 1890-1909 — cible suivante</dd>
-    <dt>6 M 105</dt><dd>Recensement de population, 1819</dd>
+    <dt>6 M 105</dt><dd>Recensement de population, 1819 — Archives départementales des Landes</dd>
     <dt>GG 1</dt><dd>Registre paroissial de Saint-Girons-en-Béarn, microfilm 5Mi479/1 — Archives des Pyrénées-Atlantiques</dd>
   </dl>
   <p>Enquête conduite en novembre 2026. Les actes cités sont librement communicables.</p>
@@ -409,6 +477,118 @@
   <img alt="">
 </div>
 <script>
+  /* Les neuf documents, dans l'ordre de l'enquête. Seule source de vérité de la liseuse :
+     le compteur, la légende, le lien et l'inventaire imprimé en sont dérivés. */
+  const DOCS = [
+    {
+      src: 'assets/acte-1729.jpg',
+      alt: "Acte de sépulture, Saint-Girons-en-Béarn, 1729",
+      cote: 'GG 1, vue 7',
+      legende: "Saint-Girons-en-Béarn, 1729 — l'acte de sépulture du départ",
+      lien: 'https://earchives.le64.fr/archives-en-ligne/ark:/81221/r27274z08rqhpk/f7'
+    },
+    {
+      src: 'assets/recensement-1819.jpg',
+      alt: "Recensement de Tilh, 1819, entrée « Desarps, Marie, 8 ans »",
+      cote: '6 M 105',
+      legende: "Tilh, 1819 — « Desarps, Marie, 8 ans »",
+      lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
+    },
+    {
+      src: 'assets/registre-1890-couv.jpg',
+      alt: "Couverture du registre des naissances de Tilh, 1890-1909",
+      cote: '4 E 316/17, vue 1',
+      legende: 'Couverture du registre des naissances, 1890-1909',
+      lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
+    },
+    {
+      src: 'assets/acte-1893-page.jpg',
+      alt: "Acte n° 19, naissance d'Irma Dussarps, 14 octobre 1893",
+      cote: '4 E 316/17, vue 32',
+      legende: "Acte n° 19 — naissance d'Irma Dussarps, 14 octobre 1893",
+      lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
+    },
+    {
+      src: 'assets/acte-1893-zoom.jpg',
+      alt: "Détail du même acte : Jean Dussarps, 35 ans ; Marie Sousleys, 29 ans",
+      cote: '4 E 316/17, vue 32 (détail)',
+      legende: 'Le même acte : Jean Dussarps, 35 ans ; Marie Sousleys, 29 ans',
+      lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
+    },
+    {
+      src: 'assets/acte-1893-marge.jpg',
+      alt: "Mention marginale : « Décédée le 16.06.1975 à Baigts de Béarn »",
+      cote: '4 E 316/17, vue 32 (marge)',
+      legende: '« Décédée le 16.06.1975 à Baigts de Béarn »',
+      lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
+    },
+    {
+      src: 'assets/registre-ouverture.jpg',
+      alt: "Ouverture du registre d'état civil de Tilh, 17 janvier 1922",
+      cote: '4 E 316/24, vue 1',
+      legende: "Ouverture du registre, 17 janvier 1922",
+      lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
+    },
+    {
+      src: 'assets/acte-1926-page.jpg',
+      alt: "Acte n° 10, naissance de Georges Dussarps, 26 juin 1926",
+      cote: '4 E 316/24, vue 30',
+      legende: 'Acte n° 10 — naissance de Georges Dussarps, 26 juin 1926',
+      lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
+    },
+    {
+      src: 'assets/acte-1926-marge.jpg',
+      alt: "Mention marginale : « Marié à la mairie de Bordeaux, 1ᵉʳ février 1950 »",
+      cote: '4 E 316/24, vue 30 (marge)',
+      legende: '« Marié à la mairie de Bordeaux, 1ᵉʳ février 1950 »',
+      lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
+    }
+  ];
+
+  /* — liseuse — */
+  const stage = document.getElementById('stage');
+  const docBtn = document.getElementById('doc');
+  const docImg = docBtn.querySelector('img');
+  const capEl = document.getElementById('cap');
+  const countEl = document.getElementById('count');
+  const srcEl = document.getElementById('src');
+  let i = 0;
+
+  function render() {
+    const d = DOCS[i];
+    docImg.src = d.src;
+    docImg.alt = d.alt;
+    docBtn.setAttribute('aria-label', 'Agrandir : ' + d.legende);
+    capEl.innerHTML = '<b>' + d.cote + '</b> — ' + d.legende;
+    countEl.textContent = (i + 1) + ' / ' + DOCS.length;
+    srcEl.href = d.lien;
+  }
+
+  function step(n) {
+    i = (i + n + DOCS.length) % DOCS.length;
+    render();
+  }
+
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
+  stage.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  });
+  render();
+
+  /* inventaire imprimé : les neuf documents en liste, à la place de la scène */
+  const ol = document.createElement('ol');
+  DOCS.forEach(d => {
+    const li = document.createElement('li');
+    const b = document.createElement('b');
+    b.textContent = d.cote;
+    li.append(b, document.createTextNode(' — ' + d.legende));
+    ol.append(li);
+  });
+  document.getElementById('inventory').append(ol);
+
+  /* — agrandissement — */
   const lb = document.getElementById('lb');
   const lbImg = lb.querySelector('img');
   const lbClose = lb.querySelector('.lb-close');
@@ -434,9 +614,7 @@
     lastTrigger = null;
   }
 
-  document.querySelectorAll('.card .zoom').forEach(trigger => {
-    trigger.addEventListener('click', () => openLb(trigger));
-  });
+  docBtn.addEventListener('click', () => openLb(docBtn));
   lbClose.addEventListener('click', e => { e.stopPropagation(); closeLb(); });
   lb.addEventListener('click', closeLb);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Esc') closeLb(); });
