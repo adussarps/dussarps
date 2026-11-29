@@ -22,13 +22,13 @@ PUBLISH.md          état de la publication et procédure de mise à jour
 
 1. **Le point de départ** — l'acte de naissance de Georges Dussarps, 26 juin 1926, Tilh (4 E 316/24).
 2. **L'arbre** — six niveaux et deux branches : les parents de Jean Dussarps (Jean Dussarps et
-   Jeanne Bistor) et ceux de Marie Sousleys (Jean Sousleys et Anne Duboy), tous deux non identifiés
+   Jeanne Victor) et ceux de Marie Sousleys (Jean Sousleys et Anne Duboy), tous deux non identifiés
    au-dessus, jusqu'à la génération non publiée.
-3. **La chronologie** — neuf jalons, 1633-2014.
+3. **La chronologie** — dix jalons, 1633-2014.
 4. **Les lieux** — 206 individus recensés, répartition par commune (22 communes, plus Tilh à zéro).
 5. **Les orthographes** — Dessarps 129, Dussarps 72, Desarps 5, avec la règle de comptage sous le
    graphique (femmes mariées comptées sous leur nom de naissance).
-6. **La liseuse** — seize documents, feuilletés un par un, agrandissables au clic.
+6. **La liseuse** — dix-huit documents, feuilletés un par un, agrandissables au clic.
 7. **Ce qui manque** — les trois trous et les cotes qui les combleraient.
 
 `assets/acte-1729.jpg` reste dans le dossier mais n'est plus référencé par la page : la liseuse
@@ -59,7 +59,7 @@ et L. 213-2).
 
 La page a une feuille `@media print` : lightbox, liseuse interactive et flèches masquées, sections
 non coupées, images à leur place. La liseuse imprime le document affiché, suivi de l'inventaire des
-seize documents en liste — c'est ce qui évite les pages vides. `Ctrl`/`Cmd` + `P` suffit ; le
+dix-huit documents en liste — c'est ce qui évite les pages vides. `Ctrl`/`Cmd` + `P` suffit ; le
 résultat tient en cinq pages A4.
 
 Les balises `og:` et `twitter:` pointent vers l'adresse publique. Elles sont absolues : à remettre à

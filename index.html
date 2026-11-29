@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Dussarps — généalogie, Landes et Béarn">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Dussarps — généalogie, Landes et Béarn">
-<meta property="og:description" content="Seize documents d'archives, de 1729 à 2014. Quatre générations établies, une inconnue.">
+<meta property="og:description" content="Dix-huit documents d'archives, de 1729 à 2014. Quatre générations établies, une inconnue.">
 <meta property="og:url" content="https://adussarps.github.io/dussarps/">
 <meta property="og:image" content="https://adussarps.github.io/dussarps/assets/acte-1926-zoom.jpg">
 <meta property="og:image:width" content="1400">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Acte de naissance de Georges Dussarps, 26 juin 1926, Tilh">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dussarps — généalogie, Landes et Béarn">
-<meta name="twitter:description" content="Seize documents d'archives, de 1729 à 2014. Quatre générations établies, une inconnue.">
+<meta name="twitter:description" content="Dix-huit documents d'archives, de 1729 à 2014. Quatre générations établies, une inconnue.">
 <meta name="twitter:image" content="https://adussarps.github.io/dussarps/assets/acte-1926-zoom.jpg">
 <meta name="twitter:image:alt" content="Acte de naissance de Georges Dussarps, 26 juin 1926, Tilh">
 <style>
@@ -103,20 +103,18 @@
   .tree .tag{font-size:10px; fill:var(--accent); letter-spacing:.16em; text-transform:uppercase}
 
   /* timeline */
-  .chrono{position:relative; margin-top:16px; padding:40px 0 0}
-  .chrono:before{content:""; position:absolute; left:0; right:0; top:58px; height:1px; background:var(--line)}
-  .ticks{display:grid; grid-template-columns:repeat(9,1fr); gap:8px}
-  .tick{position:relative; padding-top:44px}
-  .tick:before{content:""; position:absolute; top:0; left:0; width:9px; height:9px; border-radius:50%; background:var(--accent); transform:translateY(-4px)}
+  .chrono{position:relative; margin:16px 0 44px; padding:12px 0 0}
+  .ticks{display:grid; grid-template-columns:repeat(5,1fr); gap:34px 16px}
+  .tick{position:relative; padding-top:18px; border-top:1px solid var(--line); min-width:0}
+  .tick:before{content:""; position:absolute; top:-5px; left:0; width:9px; height:9px; border-radius:50%; background:var(--accent)}
   .tick .yr{font-family:var(--sans); font-size:13px; letter-spacing:.06em; font-weight:600}
-  .tick .pl{font-family:var(--sans); font-size:11px; color:var(--muted); line-height:1.45; margin-top:4px}
+  .tick .pl{font-family:var(--sans); font-size:11px; color:var(--muted); line-height:1.45; margin-top:4px; overflow-wrap:break-word}
   @media(max-width:960px){
-    .chrono:before{display:none}
-    .ticks{grid-template-columns:repeat(4,1fr); gap:22px}
-    .tick{padding-top:0; padding-left:18px; border-left:1px solid var(--line)}
-    .tick:before{top:6px; left:-5px; transform:none}
+    .ticks{grid-template-columns:repeat(2,1fr); gap:22px}
+    .tick{padding-top:0; padding-left:18px; border-top:0; border-left:1px solid var(--line)}
+    .tick:before{top:6px; left:-5px}
   }
-  @media(max-width:560px){ .ticks{grid-template-columns:1fr 1fr; gap:18px} }
+  @media(max-width:380px){ .ticks{grid-template-columns:1fr; gap:16px} }
 
   /* bars */
   .bars{display:grid; gap:10px; margin-top:8px}
@@ -239,7 +237,7 @@
     .reader-inventory{display:block; margin-top:10pt; columns:2; column-gap:14pt; font-family:var(--sans); font-size:9pt; color:#000; line-height:1.4}
     .reader-inventory ol{margin:0; padding-left:14pt}
     .reader-inventory li{break-inside:avoid; margin-bottom:3pt}
-    .chrono:before{display:none}
+    .ticks{grid-template-columns:repeat(5,1fr); gap:12pt 10pt}
     .tree-scroll{overflow:visible}
     .tree-scroll .tree{min-width:0}
     #lb,.skip{display:none !important}
@@ -254,7 +252,7 @@
 <header class="wrap">
   <div class="kicker">Enquête généalogique · Landes &amp; Béarn</div>
   <h1>Dussarps</h1>
-  <p class="lede">Seize documents d'archives, de 1729 à 2014. Quatre générations établies, une inconnue.</p>
+  <p class="lede">Dix-huit documents d'archives, de 1729 à 2014. Quatre générations établies, une inconnue.</p>
 </header>
 
 <main id="contenu">
@@ -286,7 +284,7 @@
   <p class="sub">Cinq générations documentées. Deux branches non identifiées.</p>
 
   <div class="tree-scroll" tabindex="0">
-  <svg class="tree" viewBox="0 0 1080 692" role="img" aria-label="Arbre généalogique, six niveaux, deux branches non identifiées. Niveau 1 : deux nœuds non identifiés, les parents de Jean Dussarps et les parents de Jean Sousleys. Niveau 2 : Jean Dussarps, laboureur domicilié à Tilh, vivant en 1892, et Jeanne Bistor, laboureuse domiciliée à Tilh, vivante en 1892, parents de Jean Dussarps ; Jean Sousleys, laboureur domicilié à Tilh, vivant en 1892, et Anne Duboy, décédée à Saint-Girons le 27 juin 1870, parents de Marie Sousleys. Niveau 3 : Jean Dussarps, laboureur né vers 1858, et Marie Sousleys, cultivatrice née vers 1864, mariés à Tilh le 5 août 1892. Niveau 4 : Jean Dussarps, cultivateur né à Tilh le 1er décembre 1900, et Jeanne Gaits, ménagère née à Tilh le 27 septembre 1905, parents de Georges Dussarps. Niveau 5 : Georges Dussarps, 1926-2014, conseiller municipal de Saint-Girons, marié à Saint-Girons le 1er mai 1950. Niveau 6 : la génération suivante n'est pas publiée.">
+  <svg class="tree" viewBox="0 0 1080 692" role="img" aria-label="Arbre généalogique, six niveaux, deux branches non identifiées. Niveau 1 : deux nœuds non identifiés, les parents de Jean Dussarps et les parents de Jean Sousleys. Niveau 2 : Jean Dussarps, laboureur domicilié à Tilh, vivant en 1892, et Jeanne Victor, laboureuse domiciliée à Tilh, vivante en 1892, parents de Jean Dussarps ; Jean Sousleys, laboureur domicilié à Tilh, vivant en 1892, et Anne Duboy, décédée à Saint-Girons le 27 juin 1870, parents de Marie Sousleys. Niveau 3 : Jean Dussarps, laboureur né à Tilh le 19 juin 1858, et Marie Sousleys, cultivatrice née à Pomarez le 31 juillet 1864, mariés à Tilh le 5 août 1892. Niveau 4 : Jean Dussarps, cultivateur né à Tilh le 1er décembre 1900, et Jeanne Gaits, ménagère née à Tilh le 27 septembre 1905, parents de Georges Dussarps. Niveau 5 : Georges Dussarps, 1926-2014, conseiller municipal de Saint-Girons, marié à Saint-Girons le 1er mai 1950. Niveau 6 : la génération suivante n'est pas publiée.">
     <!-- niveau 1 : deux branches non identifiées -->
     <rect class="box-unk" x="40" y="6" width="190" height="62" rx="2"/>
     <text class="name" x="135" y="30" text-anchor="middle" fill="#6d655a">?</text>
@@ -309,7 +307,7 @@
     <text class="meta" x="135" y="172" text-anchor="middle">vivant en 1892</text>
 
     <rect class="box" x="286" y="96" width="190" height="96" rx="2"/>
-    <text class="name" x="381" y="123" text-anchor="middle">Jeanne Bistor</text>
+    <text class="name" x="381" y="123" text-anchor="middle">Jeanne Victor</text>
     <text class="meta" x="381" y="142" text-anchor="middle">laboureuse</text>
     <text class="meta" x="381" y="157" text-anchor="middle">domiciliée à Tilh</text>
     <text class="meta" x="381" y="172" text-anchor="middle">vivante en 1892</text>
@@ -338,13 +336,13 @@
     <rect class="box" x="270" y="232" width="220" height="96" rx="2"/>
     <text class="name" x="380" y="259" text-anchor="middle">Jean Dussarps</text>
     <text class="meta" x="380" y="278" text-anchor="middle">laboureur · 35 ans en 1893</text>
-    <text class="meta" x="380" y="293" text-anchor="middle">né vers 1858</text>
+    <text class="meta" x="380" y="293" text-anchor="middle">né à Tilh le 19 juin 1858</text>
     <text class="meta" x="380" y="308" text-anchor="middle">marié à Tilh le 5 août 1892</text>
 
     <rect class="box" x="590" y="232" width="220" height="96" rx="2"/>
     <text class="name" x="700" y="259" text-anchor="middle">Marie Sousleys</text>
     <text class="meta" x="700" y="278" text-anchor="middle">cultivatrice · 29 ans en 1893</text>
-    <text class="meta" x="700" y="293" text-anchor="middle">née vers 1864</text>
+    <text class="meta" x="700" y="293" text-anchor="middle">née à Pomarez le 31 juillet 1864</text>
 
     <path class="link" d="M490 280 H590"/>
     <text class="tag" x="540" y="272" text-anchor="middle">×</text>
@@ -384,13 +382,14 @@
 
 <section class="wrap">
   <h2>La chronologie</h2>
-  <p class="sub">Quatre siècles, neuf jalons.</p>
+  <p class="sub">Quatre siècles, dix jalons.</p>
   <div class="chrono">
     <div class="ticks">
       <div class="tick"><div class="yr">1633</div><div class="pl">Castelnau-Chalosse<br>première attestation du nom</div></div>
       <div class="tick"><div class="yr">1681</div><div class="pl">Tilh<br>« Desarps Bernard »</div></div>
       <div class="tick"><div class="yr">1729</div><div class="pl">Saint-Girons-en-Béarn<br>acte de sépulture, registre paroissial</div></div>
       <div class="tick"><div class="yr">1819</div><div class="pl">Ossages<br>52 Dessarps, métayers</div></div>
+      <div class="tick"><div class="yr">1853</div><div class="pl">Ossages<br>naissance de Marguerite Dessarps (index Bas Adour)</div></div>
       <div class="tick"><div class="yr">1870</div><div class="pl">Saint-Girons<br>mort d'Anne Duboy</div></div>
       <div class="tick"><div class="yr">1893</div><div class="pl">Tilh<br>naissance d'Irma</div></div>
       <div class="tick"><div class="yr">1905</div><div class="pl">Tilh<br>naissance de Jeanne Gaits</div></div>
@@ -449,7 +448,7 @@
 
 <section class="wrap" id="liseuse">
   <h2>La liseuse</h2>
-  <p class="sub">Seize documents, dans l'ordre de l'enquête. Flèches du clavier pour changer de document ; un clic agrandit l'image.</p>
+  <p class="sub">Dix-huit documents, dans l'ordre de l'enquête. Flèches du clavier pour changer de document ; un clic agrandit l'image.</p>
   <div class="reader">
     <div class="stage" id="stage" tabindex="0" role="group"
          aria-roledescription="visionneuse de documents"
@@ -475,7 +474,7 @@
     <div class="reader-foot">
       <p class="reader-cap" id="cap"><b>GG 1, vue 7</b> — <b>Saint-Girons-en-Béarn, 1729.</b> Registre paroissial : sépultures et baptêmes Desarps.</p>
       <p class="reader-side">
-        <span class="reader-count" id="count" aria-live="polite">1 / 16</span>
+        <span class="reader-count" id="count" aria-live="polite">1 / 18</span>
         <a class="reader-src" id="src" href="https://earchives.le64.fr/archives-en-ligne/ark:/81221/r27274z08rqhpk/f7"
            target="_blank" rel="noopener">Voir à la source</a>
         <a class="reader-src" id="reg" href="registres.html" hidden>Ouvrir le registre</a>
@@ -493,18 +492,22 @@
   <p class="sub">Trois questions ouvertes, et les cotes qui les trancheraient.</p>
   <div class="cards">
     <div class="miss">
-      <h3>Les dates de Jean Dussarps et Jeanne Bistor</h3>
-      <p><code>4 E 316/10</code>, mariages de Tilh 1850-1869, ou <code>4 E 316/9</code>, 1832-1849 :
-      l'acte donnerait les âges, donc les années de naissance.</p>
+      <h3>Les origines à Ossages et le mariage Dussarps × Victor</h3>
+      <p><code>4 E 214/6</code>, naissances d'Ossages 1832-1869 (naissance de Marguerite Dessarps le
+      22 juillet 1853, indexée au Bas Adour sous la mère Jeanne Victor), et <code>4 E 214/8</code>,
+      mariages d'Ossages 1832-1869 ; à défaut, <code>4 E 316/10</code>, mariages de Tilh 1850-1869
+      (non numérisé).</p>
     </div>
     <div class="miss">
       <h3>Les parents de Jeanne Gaits</h3>
-      <p>L'acte de mariage de Georges, à Saint-Girons le 1<sup>er</sup> mai 1950, communicable depuis
+      <p>Acte de mariage de Georges à Saint-Girons, 1<sup>er</sup> mai 1950, communicable depuis
       2025 : mairie de Saint-Girons-en-Béarn.</p>
     </div>
     <div class="miss">
-      <h3>Le lien avec le Béarn</h3>
-      <p>Les Dessarps de Saint-Girons (1729-1891) portent le même nom. Aucun acte ne les relie aux Dussarps de Tilh.</p>
+      <h3>La forme « de Sarps » et le lien Béarn–Landes</h3>
+      <p>À Tilh, un même acte de 1690 est indexé « SARPS (de) Jeanne » et « DESARPS Jeanne » ; un
+      foyer est attesté à Bonnut de 1693 à 1990. Aucun acte ne relie encore ces branches à la lignée
+      de 1853-1858.</p>
     </div>
   </div>
 </section>
@@ -513,12 +516,15 @@
 
 <footer class="wrap">
   <dl>
+    <dt>4 E 214/6</dt><dd>Naissances d'Ossages, 1832-1869 — Archives départementales des Landes (cible suivante)</dd>
+    <dt>4 E 214/8</dt><dd>Mariages d'Ossages, 1832-1869 — Archives départementales des Landes (cible suivante)</dd>
     <dt>4 E 316/17</dt><dd>Naissances de Tilh, 1890-1909 — Archives départementales des Landes</dd>
     <dt>4 E 316/19</dt><dd>Mariages de Tilh, 1890-1909 — Archives départementales des Landes</dd>
     <dt>4 E 316/24</dt><dd>Registre d'état civil de Tilh, 1922-1927 — Archives départementales des Landes</dd>
     <dt>6 M 105</dt><dd>Recensement de population, 1819 — Archives départementales des Landes</dd>
     <dt>GG 1</dt><dd>Registre paroissial de Saint-Girons-en-Béarn, microfilm 5Mi479/1 — Archives des Pyrénées-Atlantiques</dd>
   </dl>
+  <p>Bases d'index consultées : Généalogie du Bas Adour, CGPA64, Gen&amp;O, FamilySearch (relevés d'index, distingués des actes vérifiés sur image).</p>
   <p>Enquête conduite en novembre 2026. Les actes cités sont librement communicables.</p>
 </footer>
 
@@ -527,7 +533,7 @@
   <img alt="">
 </div>
 <script>
-  /* Les seize documents, dans l'ordre de l'enquête. Seule source de vérité de la liseuse :
+  /* Les dix-huit documents, dans l'ordre de l'enquête. Seule source de vérité de la liseuse :
      le compteur, la légende, la note, le lien et l'inventaire imprimé en sont dérivés.
      `legende` peut porter du gras ou de l'italique ; les balises sont retirées des contextes
      texte (aria-label, inventaire imprimé) par plain(). `note` et `autreRegistre`
@@ -576,6 +582,14 @@
       alt: "Couverture du registre des naissances de Tilh, 1890-1909",
       cote: '4 E 316/17, vue 1',
       legende: '<b>Tilh, 1890-1909.</b> Couverture du registre des naissances.',
+      lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
+    },
+    {
+      src: 'archives/4E316-19/f030.jpg',
+      registre: '4E316-19',
+      alt: "Acte n° 9, mariage de Jean Dussarps et Marie Sousleys, 5 août 1892, Tilh",
+      cote: '4 E 316/19, vue 30',
+      legende: '<b>Tilh, 5 août 1892.</b> Acte n° 9 — mariage de Jean Dussarps (né le 19 juin 1858) et Marie Sousleys (née à Pomarez le 31 juillet 1864). Nomme les quatre parents : Jean Dussarps, Jeanne Victor, Jean Sousleys, Anne Duboy.',
       lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
     },
     {
@@ -653,6 +667,15 @@
       lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
     },
     {
+      src: 'archives/6M176-1921/f002.jpg',
+      alt: "Recensement de Tilh, 1921, pages 36-37, ménage n° 50 : Pierre Dessarps, 71 ans",
+      cote: '6 M 176, pages 36-37',
+      legende: "<b>Recensement de Tilh, 1921.</b> Ménage n° 50 : Pierre Dessarps, 71 ans, né à Ossages ; fils Jean-Léon, 35 ans ; belle-fille née à Bonnut.",
+      note: "Autre foyer du village, attestant un lien direct entre Ossages, Tilh et Bonnut.",
+      registre: '6M176-1921',
+      lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
+    },
+    {
       src: 'archives/6M86-1807/f001.jpg',
       alt: "Recensement de Rivière-Saas-et-Gourby, 1807, ménage n° 205 : Bernard Dussarps, 44 ans",
       cote: '6 M 86',
@@ -706,7 +729,7 @@
   });
   render();
 
-  /* inventaire imprimé : les seize documents en liste, à la place de la scène */
+  /* inventaire imprimé : les dix-huit documents en liste, à la place de la scène */
   const ol = document.createElement('ol');
   DOCS.forEach(d => {
     const li = document.createElement('li');
