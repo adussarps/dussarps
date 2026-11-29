@@ -46,6 +46,14 @@ REGISTERS = [
         "depot": "Archives départementales des Landes",
     },
     {
+        "id": "4E316-23",
+        "cote": "4 E 316/23",
+        "titre": "Décès de Tilh, 1910-1921",
+        "nature": "décès",
+        "periode": "1910-1921",
+        "depot": "Archives départementales des Landes",
+    },
+    {
         "id": "4E316-24",
         "cote": "4 E 316/24",
         "titre": "État civil de Tilh, 1922-1927",

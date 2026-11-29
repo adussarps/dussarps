@@ -11,7 +11,7 @@ En ligne : **https://adussarps.github.io/dussarps/**
 index.html          l'enquête (CSS et JS inclus)
 registres.html      les registres feuilletables (grilles générées, voir plus bas)
 assets/             images optimisées de l'enquête (5,8 Mo)
-archives/           registres entiers, page par page (206 Mo, 761 vues)
+archives/           registres entiers, page par page (225 Mo, 837 vues)
 tools/              import et génération des planches de vignettes
 .nojekyll           désactive la compilation Jekyll sur GitHub Pages
 .gitignore          fichiers locaux ignorés (.DS_Store, *.log, exports AD40)
@@ -43,6 +43,7 @@ personne ajoutée au site doit avoir plus de 100 ans, ou être décédée et dé
 | 4 E 316/17 | Naissances de Tilh, 1890-1909 | AD Landes |
 | 4 E 316/19 | Mariages de Tilh, 1890-1909 | AD Landes |
 | 4 E 316/20 | Décès de Tilh, 1890-1909 | AD Landes |
+| 4 E 316/23 | Décès de Tilh, 1910-1921 | AD Landes |
 | 4 E 316/24 | État civil de Tilh, 1922-1927 | AD Landes |
 | 6 M 86 | Recensement de Rivière-Saas-et-Gourby, 1807 | AD Landes |
 | 6 M 102 | Recensement de Dax, 1819 | AD Landes |
