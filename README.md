@@ -49,8 +49,9 @@ personne ajoutée au site doit avoir plus de 100 ans, ou être décédée et dé
 | 6 M 105 | Recensement de 1819 | AD Landes |
 | GG 1 / 5Mi479/1 | Registre paroissial de Saint-Girons-en-Béarn (1729), naissances de 1816 | AD Pyrénées-Atlantiques |
 
-Deux cotes sont citées sans être consultées : `4 E 316/6` (naissances de Tilh 1850-1869) et
-`4 E 316/15` (mariages de Tilh 1870-1889). Elles figurent dans « Ce qui manque », pas au pied de page.
+Trois cotes antérieures à 1870, non numérisées aux AD40, sont citées dans « Ce qui manque » :
+`4 E 214/6` (naissances d'Ossages 1832-1869), `4 E 214/8` (mariages d'Ossages 1832-1869) et
+`4 E 316/10` (mariages de Tilh 1850-1869). Les deux premières figurent aussi au pied de page.
 
 Tous les actes cités sont librement communicables (délai de 75 ans, code du patrimoine, art. L. 213-1
 et L. 213-2).
@@ -77,8 +78,9 @@ jour si le nom du dépôt ou le domaine changent (voir `PUBLISH.md`).
   facultativement, `note` — affichée en petit sous la légende. `legende` peut porter du gras ou de
   l'italique (`<b>`, `<i>`) ; les balises sont retirées des contextes texte (aria-label, inventaire
   imprimé).
-- **Ajouter un jalon** : dupliquer un `<div class="tick">` — la grille a huit colonnes, à ajuster
-  dans `.ticks` si le nombre change (et dans les deux media queries qui la repassent à 4 puis 2).
+- **Ajouter un jalon** : dupliquer un `<div class="tick">` — la grille a cinq colonnes (deux
+  lignes de cinq jalons), à ajuster dans `.ticks` si le nombre change (et dans les deux media
+  queries qui la repassent à 2 puis 1).
 - **Changer les barres** : la longueur est portée par `--w`, en pourcentage du maximum. Une barre
   vide porte la classe `empty` (Tilh, absent de l'index).
 
