@@ -20,16 +20,13 @@ PUBLISH.md          état de la publication et procédure de mise à jour
 
 ## Sections
 
-1. **Le point de départ** — l'acte de naissance de Georges Dussarps, 26 juin 1926, Tilh (4 E 316/24).
-2. **L'arbre** — six niveaux et deux branches : les parents de Jean Dussarps (Jean Dussarps et
-   Jeanne Victor) et ceux de Marie Sousleys (Jean Sousleys et Anne Duboy), tous deux non identifiés
-   au-dessus, jusqu'à la génération non publiée.
-3. **La chronologie** — dix jalons, 1633-2014.
-4. **Les lieux** — 206 individus recensés, répartition par commune (22 communes, plus Tilh à zéro).
-5. **Les orthographes** — Dessarps 129, Dussarps 72, Desarps 5, avec la règle de comptage sous le
-   graphique (femmes mariées comptées sous leur nom de naissance).
-6. **La liseuse** — dix-huit documents, feuilletés un par un, agrandissables au clic.
-7. **Ce qui manque** — les trois trous et les cotes qui les combleraient.
+1. **Le point de départ** — l'acte de naissance de Georges Dussarps, 26 juin 1926, Tilh (4 E 316/24), avec accès direct à la liseuse et au registre.
+2. **L'arbre et les fiches** — explorateur généalogique interactif à six niveaux et deux branches ascendantes non identifiées. Cliquer ou activer au clavier un nœud ouvre sa fiche détaillée (dates, professions, fratrie, statut de preuve, pièce manquante et liens directs vers la liseuse et les registres).
+3. **La chronologie** — dix jalons cliquables de 1633 à 2014, avec source et accès direct à la pièce dans la liseuse lorsqu'elle est conservée sur le site.
+4. **Cartographie et graphies** — 206 individus recensés dans l'index collaboratif des Landes (1807-1936, sur un fonds couvrant 1793-1936), répartis sur 22 communes (+ Tilh à zéro dans l'index, 10 mentions lues en 1819). Filtres interactifs (`Toutes 206`, `Dessarps 129`, `Dussarps 72`, `Desarps 5`), carte schématique SVG du bassin de l'Adour cliquable par commune, graphique comparatif empilé des six principaux foyers, barres par commune et répartition par année de recensement avec note méthodologique.
+5. **Branches parallèles et figures documentées** — cinq dossiers présentés à part de l'arbre direct (aucun acte ne les relie à la lignée d'Ossages-Tilh) : Saint-Girons-en-Béarn (1729-1891), la branche de cour *Desarps d'Arracq* et le poète « M. Desarps » (1721-1819), les métayers d'Ossages et le foyer Pierre Dessarps (1819-1921), Rivière-Saas-et-Gourby (1807-1936), et la particule `de Sarps` (1690) avec le foyer de Bonnut.
+6. **La liseuse** — dix-huit documents feuilletés un par un, filtres par lieu (`Tous 18`, `Béarn 5`, `Tilh 12`, `Rivière 1`), bande de vignettes cliquables et agrandissement plein écran.
+7. **Questions ouvertes** — les trois points non tranchés et les cotes exactes qui permettraient de les vérifier.
 
 `assets/acte-1729.jpg` reste dans le dossier mais n'est plus référencé par la page : la liseuse
 affiche `bearn-1729-page.jpg` et `bearn-1729-zoom.jpg`, plus lisibles. Le fichier est conservé.
@@ -46,22 +43,23 @@ personne ajoutée au site doit avoir plus de 100 ans, ou être décédée et dé
 | 4 E 316/17 | Naissances de Tilh, 1890-1909 | AD Landes |
 | 4 E 316/19 | Mariages de Tilh, 1890-1909 | AD Landes |
 | 4 E 316/24 | État civil de Tilh, 1922-1927 | AD Landes |
-| 6 M 105 | Recensement de 1819 | AD Landes |
-| GG 1 / 5Mi479/1 | Registre paroissial de Saint-Girons-en-Béarn (1729), naissances de 1816 | AD Pyrénées-Atlantiques |
+| 6 M 86 | Recensement de Rivière-Saas-et-Gourby, 1807 | AD Landes |
+| 6 M 102 | Recensement de Dax, 1819 | AD Landes |
+| 6 M 105 | Recensement de population (Ossages, Tilh, Habas), 1819 | AD Landes |
+| 6 M 176 | Recensement de Tilh, 1921 | AD Landes |
+| GG 1 / 5Mi479/1 | Registre paroissial de Saint-Girons-en-Béarn (1729), état civil (1816, 1870) | AD Pyrénées-Atlantiques |
+| F/7/5196/2 | Dossier d'émigré de Jean Louis Sarps (1791-1815) | Archives nationales |
 
-Trois cotes antérieures à 1870, non numérisées aux AD40, sont citées dans « Ce qui manque » :
+Trois cotes antérieures à 1870, non numérisées aux AD40, sont citées dans « Questions ouvertes » et au pied de page :
 `4 E 214/6` (naissances d'Ossages 1832-1869), `4 E 214/8` (mariages d'Ossages 1832-1869) et
-`4 E 316/10` (mariages de Tilh 1850-1869). Les deux premières figurent aussi au pied de page.
+`4 E 316/10` (mariages de Tilh 1850-1869).
 
 Tous les actes cités sont librement communicables (délai de 75 ans, code du patrimoine, art. L. 213-1
 et L. 213-2).
 
 ## Impression et partage
 
-La page a une feuille `@media print` : lightbox, liseuse interactive et flèches masquées, sections
-non coupées, images à leur place. La liseuse imprime le document affiché, suivi de l'inventaire des
-dix-huit documents en liste — c'est ce qui évite les pages vides. `Ctrl`/`Cmd` + `P` suffit ; le
-résultat tient en cinq pages A4.
+La page a une feuille `@media print` : barre de navigation, filtres, vignettes, lightbox et flèches masqués, cartes de branches parallèles ouvertes automatiquement avant impression (`beforeprint`), sections fluides sans pages vides. La liseuse imprime le document affiché, suivi de l'inventaire des dix-huit documents en liste sur deux colonnes. `Ctrl`/`Cmd` + `P` suffit ; le résultat tient en neuf pages A4.
 
 Les balises `og:` et `twitter:` pointent vers l'adresse publique. Elles sont absolues : à remettre à
 jour si le nom du dépôt ou le domaine changent (voir `PUBLISH.md`).
@@ -73,16 +71,15 @@ jour si le nom du dépôt ou le domaine changent (voir `PUBLISH.md`).
   dimensions changent — ils réservent la place et évitent que la page saute au chargement. Dans la
   liseuse, ce n'est pas nécessaire : la scène a une hauteur fixe.
 - **Ajouter ou retirer un document de la liseuse** : modifier le tableau `DOCS` en tête de script,
-  seul endroit à toucher. Le compteur, la légende, la note, le lien « Voir à la source » et
-  l'inventaire imprimé en sont dérivés. Chaque entrée : `{src, alt, cote, legende, lien}` et,
-  facultativement, `note` — affichée en petit sous la légende. `legende` peut porter du gras ou de
-  l'italique (`<b>`, `<i>`) ; les balises sont retirées des contextes texte (aria-label, inventaire
-  imprimé).
-- **Ajouter un jalon** : dupliquer un `<div class="tick">` — la grille a cinq colonnes (deux
-  lignes de cinq jalons), à ajuster dans `.ticks` si le nombre change (et dans les deux media
-  queries qui la repassent à 2 puis 1).
-- **Changer les barres** : la longueur est portée par `--w`, en pourcentage du maximum. Une barre
-  vide porte la classe `empty` (Tilh, absent de l'index).
+  seul endroit à toucher. Le compteur, les filtres (`groupe`), la bande de vignettes (`thumb`,
+  `titreCourt`), la légende, la note, le lien « Voir à la source » et l'inventaire imprimé en sont
+  dérivés. `legende` peut porter du gras ou de l'italique (`<b>`, `<i>`) ; les balises sont retirées
+  des contextes texte par `plain()`.
+- **Mettre à jour une fiche de l'arbre ou un jalon** : modifier les objets `PERSONS` et `CHRONO`
+  dans le script de `index.html`.
+- **Mettre à jour les données de recensement** : recalculer les tableaux `COMMUNES` et `YEARS_DATA`
+  à partir du fichier CSV source (`recensements-ad40-dussarps.csv`). Les barres, le comparatif des
+  six foyers, l'histogramme annuel et les cercles de la carte SVG en sont dérivés automatiquement.
 
 ## Les registres entiers
 
