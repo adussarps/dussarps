@@ -61,6 +61,14 @@ REGISTERS = [
         "periode": "1819",
         "depot": "Archives départementales des Landes",
     },
+    {
+        "id": "6M86-1807",
+        "cote": "6 M 86",
+        "titre": "Recensement de Rivière-Saas-et-Gourby, 1807",
+        "nature": "recensement",
+        "periode": "1807",
+        "depot": "Archives départementales des Landes",
+    },
 ]
 
 

@@ -11,7 +11,7 @@ En ligne : **https://adussarps.github.io/dussarps/**
 index.html          l'enquête (CSS et JS inclus)
 registres.html      les registres feuilletables (grilles générées, voir plus bas)
 assets/             images optimisées de l'enquête (5,8 Mo)
-archives/           registres entiers, page par page (173 Mo, 627 vues)
+archives/           registres entiers, page par page (173 Mo, 628 vues)
 tools/              import et génération des planches de vignettes
 .nojekyll           désactive la compilation Jekyll sur GitHub Pages
 .gitignore          fichiers locaux ignorés (.DS_Store, *.log, exports AD40)
@@ -28,7 +28,7 @@ PUBLISH.md          état de la publication et procédure de mise à jour
 4. **Les lieux** — 206 individus recensés, répartition par commune (22 communes, plus Tilh à zéro).
 5. **Les orthographes** — Dessarps 129, Dussarps 72, Desarps 5, avec la règle de comptage sous le
    graphique (femmes mariées comptées sous leur nom de naissance).
-6. **La liseuse** — quinze documents, feuilletés un par un, agrandissables au clic.
+6. **La liseuse** — seize documents, feuilletés un par un, agrandissables au clic.
 7. **Ce qui manque** — les trois trous et les cotes qui les combleraient.
 
 `assets/acte-1729.jpg` reste dans le dossier mais n'est plus référencé par la page : la liseuse
@@ -59,7 +59,7 @@ et L. 213-2).
 
 La page a une feuille `@media print` : lightbox, liseuse interactive et flèches masquées, sections
 non coupées, images à leur place. La liseuse imprime le document affiché, suivi de l'inventaire des
-quinze documents en liste — c'est ce qui évite les pages vides. `Ctrl`/`Cmd` + `P` suffit ; le
+seize documents en liste — c'est ce qui évite les pages vides. `Ctrl`/`Cmd` + `P` suffit ; le
 résultat tient en cinq pages A4.
 
 Les balises `og:` et `twitter:` pointent vers l'adresse publique. Elles sont absolues : à remettre à
