@@ -236,6 +236,13 @@
   .tree .link{stroke:var(--ink-soft); stroke-width:1.2; fill:none}
   .tree .link-idx{stroke:var(--gold); stroke-width:1.1; fill:none; stroke-dasharray:5 3}
   .tree .link-d{stroke:var(--muted); stroke-width:1; fill:none; stroke-dasharray:4 4}
+  .tree .link-hyp{stroke:var(--accent); stroke-width:1.45; fill:none; stroke-dasharray:6 4}
+  .tree .branch-group{fill:rgba(140,58,43,.025); stroke:rgba(140,58,43,.45); stroke-width:1; stroke-dasharray:5 4}
+  .tree .branch-group-lbl{font-size:10px; font-weight:600; fill:var(--accent); letter-spacing:.03em}
+  .tree .branch-group-sub{font-size:9.5px; fill:var(--muted); font-style:italic}
+  .tree .hyp-badge-bg{fill:#fdf6f2; stroke:var(--accent); stroke-width:1.45}
+  .tree .hyp-badge-q{font-family:var(--sans); font-size:13px; font-weight:700; fill:var(--accent)}
+  .tree .hyp-lbl{font-size:9.5px; fill:var(--accent); font-style:italic; font-weight:500}
   .tree .tag{font-size:12px; fill:var(--accent); font-weight:600}
 
   .tree-node{cursor:pointer; outline:none}
@@ -247,6 +254,10 @@
     fill:#faf4e6; stroke:var(--gold); stroke-width:1.1;
     transition:fill .18s ease, stroke .18s ease, stroke-width .18s ease;
   }
+  .tree-node .box-hyp{
+    fill:#fdf6f2; stroke:var(--accent); stroke-width:1.25; stroke-dasharray:5 3;
+    transition:fill .18s ease, stroke .18s ease, stroke-width .18s ease;
+  }
   .tree-node .box-unk{
     fill:rgba(238,232,218,.45); stroke:var(--muted); stroke-width:1; stroke-dasharray:4 4;
     transition:fill .18s ease, stroke .18s ease;
@@ -256,15 +267,20 @@
   }
   .tree-node:hover .box{fill:#fff; stroke:var(--accent)}
   .tree-node:hover .box-idx{fill:#fdf8ee; stroke:var(--accent)}
+  .tree-node:hover .box-hyp{fill:#fff; stroke:var(--accent); stroke-width:1.6}
   .tree-node:hover .box-unk{fill:var(--paper-tint); stroke:var(--accent)}
   .tree-node:focus-visible .box,
   .tree-node:focus-visible .box-idx,
+  .tree-node:focus-visible .box-hyp,
   .tree-node:focus-visible .box-unk{stroke:var(--accent); stroke-width:2.2}
   .tree-node.is-selected .box{
     fill:#fdf6f2; stroke:var(--accent); stroke-width:2;
   }
   .tree-node.is-selected .box-idx{
     fill:#fdf6f2; stroke:var(--accent); stroke-width:1.9;
+  }
+  .tree-node.is-selected .box-hyp{
+    fill:#fceee7; stroke:var(--accent); stroke-width:2; stroke-dasharray:5 3;
   }
   .tree-node.is-selected .box-unk{
     fill:#fdf6f2; stroke:var(--accent); stroke-width:1.8; stroke-dasharray:4 3;
@@ -273,6 +289,7 @@
   .tree-node.is-selected .name{fill:var(--accent)}
   .tree-node .dot-acte{fill:var(--accent)}
   .tree-node .dot-indexe{fill:var(--gold)}
+  .tree-node .dot-hyp{fill:#fdf6f2; stroke:var(--accent); stroke-width:1.4}
   .tree-node .dot-inconnu{fill:var(--muted)}
 
   .tree-legend{
@@ -290,6 +307,7 @@
   .swatch-box{width:14px; height:10px; border-radius:1.5px; display:inline-block; vertical-align:middle}
   .swatch-box.acte{background:var(--paper-card); border:1.4px solid var(--ink-soft); box-shadow:inset -3px 0 0 0 var(--accent)}
   .swatch-box.indexe{background:#faf4e6; border:1.2px solid var(--gold); box-shadow:inset -3px 0 0 0 var(--gold)}
+  .swatch-box.hypothese{background:#fdf6f2; border:1.3px dashed var(--accent)}
   .swatch-box.inconnu{background:rgba(238,232,218,.45); border:1.2px dashed var(--muted)}
 
   /* panneau fiche personnage */
@@ -793,9 +811,10 @@
     border-top:1px solid var(--line); padding:48px 0 72px;
     font-family:var(--sans); font-size:12px; color:var(--muted); line-height:1.55;
   }
-  footer dl{display:grid; grid-template-columns:auto 1fr; gap:6px 18px; margin:0 0 24px}
+  footer dl{display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 18px; margin:0 0 24px}
   footer dt{font-variant-numeric:tabular-nums; color:var(--ink); font-weight:600}
-  footer dd{margin:0}
+  footer dd{margin:0; min-width:0; overflow-wrap:break-word}
+  footer code{font-family:var(--mono); font-size:11.5px; overflow-wrap:anywhere}
 
   /* lightbox */
   body.lb-open{overflow:hidden}
@@ -831,7 +850,7 @@
     .bib-card.bib-wide{grid-column:auto}
   }
   @media(max-width:720px){
-    .tree-scroll .tree{min-width:860px}
+    .tree-scroll .tree{min-width:1040px}
   }
   @media(max-width:640px){
     .years-chart{gap:3px}
@@ -852,6 +871,8 @@
     .map-stat .n{font-size:15px}
     .viz-card{padding:14px 12px}
     .map-layer-btn{font-size:11px; padding:5px 8px}
+    footer dl{grid-template-columns:minmax(0,1fr); gap:2px 0}
+    footer dd{margin-bottom:8px}
   }
   @media(max-width:380px){
     h1{font-size:clamp(38px,14vw,72px)}
@@ -975,13 +996,13 @@
 <!-- ARBRE INTERACTIF + FICHES PERSONNAGES -->
 <section class="wrap" id="arbre">
   <h2>L'arbre et les fiches</h2>
-  <p class="sub">Onze générations de la lignée directe (1690–2022). Les cadres pleins distinguent les filiations prouvées sur actes lus ou sources officielles (G3 à G7, ainsi que G8 à G11 à Bonnut côté Sousleys) des générations établies par indexation croisée, non encore vérifiées sur acte original (G8 et G9 à Ossages). Sélectionner un nœud ouvre sa fiche détaillée et les accès directs aux pièces.</p>
+  <p class="sub">Onze générations de la lignée directe (1690–2022). Les cadres pleins distinguent les filiations prouvées sur actes lus ou sources officielles (G3 à G7, ainsi que G8 à G11 à Bonnut côté Sousleys) des générations établies par indexation croisée (G8 et G9 à Ossages) et de la souche Bernadicou (G4 à G8, vérifiée sur actes AD64 mais reliée à Yvonne Bernadicou par un lien pointillé d'hypothèse avec point d'interrogation tant que l'acte de 1950 n'est pas lu). Sélectionner un nœud ouvre sa fiche détaillée et les accès directs aux pièces.</p>
   <p class="tree-hint">Navigation au clic ou au clavier (Tab, puis Entrée ou Espace).</p>
 
   <div class="tree-layout">
     <div class="tree-frame">
       <div class="tree-scroll">
-        <svg class="tree" viewBox="0 0 1148 1146" role="group" aria-label="Arbre généalogique interactif sur onze générations, de 1690 à 2022, vingt-cinq nœuds dont Georges Dussarps et Yvonne Bernadicou en G3, la lignée Sousleys à Bonnut jusqu'en 1690 et les parents d'Alexis Gaïts et Jeanne Dubroca">
+        <svg class="tree" viewBox="0 0 1426 1146" role="group" aria-label="Arbre généalogique interactif sur onze générations, de 1690 à 2022, trente nœuds dont Georges Dussarps et Yvonne Bernadicou en G3, la lignée Sousleys à Bonnut jusqu'en 1690, les parents d'Alexis Gaïts et Jeanne Dubroca et la souche Bernadicou (G4 à G8, raccordement G3 vers G4 hypothétique)">
           <!-- repères discrets de génération -->
           <text class="gen-lbl" x="8" y="58">G11</text>
           <text class="gen-lbl" x="8" y="166">G10</text>
@@ -995,14 +1016,32 @@
           <text class="gen-lbl" x="8" y="1109">G2</text>
 
           <!-- légende de séparation épistémologique -->
-          <text class="gen-note" x="1136" y="34" text-anchor="end">Cadre plein · filiation prouvée sur acte lu</text>
-          <text class="gen-note" x="1136" y="50" text-anchor="end">Cadre sépia · indexation croisée (original à vérifier)</text>
+          <text class="gen-note" x="1414" y="34" text-anchor="end">Cadre plein · filiation prouvée sur acte lu</text>
+          <text class="gen-note" x="1414" y="50" text-anchor="end">Cadre sépia · indexation croisée (original à vérifier)</text>
+          <text class="gen-note" x="1414" y="66" text-anchor="end">Cadre pointillé (?) · hypothèse de raccordement (acte 1950)</text>
           <line class="gen-sep" x1="42" y1="436" x2="396" y2="436"/>
+
+          <!-- cadre distinct : souche Bernadicou vérifiée sur actes AD64 (G5-G8) -->
+          <rect class="branch-group" x="1158" y="286" width="256" height="524" rx="3"/>
+          <text class="branch-group-lbl" x="1286" y="305" text-anchor="middle">Souche Bernadicou — actes AD64</text>
+          <text class="branch-group-sub" x="1286" y="321" text-anchor="middle">raccordement G3→G4 hypothétique</text>
 
           <!-- liens G11 -> G10 -> G9 -> G8 côté Sousleys (Bonnut, actes lus) -->
           <path class="link" d="M723 96 V122"/>
           <path class="link" d="M723 204 V230"/>
           <path class="link" d="M723 312 V338"/>
+
+          <!-- liens vérifiés AD64 G8 -> G7 -> G6 -> G5 -> G4 côté souche Bernadicou -->
+          <path class="link" d="M1286 422 V450"/>
+          <path class="link" d="M1286 534 V574"/>
+          <path class="link" d="M1286 664 V704"/>
+          <path class="link" d="M1286 798 V838"/>
+
+          <!-- lien hypothétique G4 -> G3 (Yvonne Bernadicou) avec repère ? -->
+          <path class="link-hyp" d="M1286 930 V948 H671 V966"/>
+          <text class="hyp-lbl" x="974" y="928" text-anchor="middle">Hypothèse · acte 1950 à confirmer</text>
+          <circle class="hyp-badge-bg" cx="974" cy="948" r="11"/>
+          <text class="hyp-badge-q" x="974" y="952.5" text-anchor="middle">?</text>
 
           <!-- liens indexés G9 -> G8 -> G7 (Ossages ; jonction 1846 Pomarez côté Sousleys) -->
           <path class="link-idx" d="M125 312 V338"/>
@@ -1122,6 +1161,16 @@
             <text class="meta" x="723" y="408" text-anchor="middle">Bonnut (Arnautou) · Pomarez</text>
           </g>
 
+          <g class="tree-node" data-person="jean-bernadicou-g8" role="button" tabindex="0" aria-pressed="false" aria-label="Jean Bernadicou, laboureur, et Marie Baylechade, Lanneplaà au XVIIIe siècle, souche Bernadicou vérifiée sur actes AD64">
+            <rect class="box" x="1168" y="338" width="236" height="84" rx="2"/>
+            <rect class="accent-bar" x="1168" y="338" width="3.5" height="84" rx="1"/>
+            <circle class="dot-acte" cx="1393" cy="349" r="3.5"/>
+            <text class="name" x="1286" y="359" text-anchor="middle">Jean Bernadicou</text>
+            <text class="name-sub" x="1286" y="376" text-anchor="middle">× Marie Baylechade</text>
+            <text class="meta" x="1286" y="394" text-anchor="middle">laboureur · Lanneplaà (XVIIIᵉ s.)</text>
+            <text class="meta" x="1286" y="408" text-anchor="middle">vivant 1803 / † av. nov. 1803</text>
+          </g>
+
           <!-- G7 (1782-1858 · Parents prouvés sur actes lus 1895, 1915 et 1903) -->
           <g class="tree-node" data-person="jean-desarps-1782" role="button" tabindex="0" aria-pressed="false" aria-label="Jean Desarps, né le 8 février 1782 à Ossages, colon au Tolou, père cité sur acte de 1895">
             <rect class="box" x="42" y="450" width="166" height="84" rx="2"/>
@@ -1161,6 +1210,16 @@
             <text class="name-sub" x="723" y="487" text-anchor="middle">× Jeanne Lapeyre</text>
             <text class="meta" x="723" y="505" text-anchor="middle">† 1846 / † 1858 · Pomarez</text>
             <text class="meta" x="723" y="520" text-anchor="middle">parents cités en 1903 · Bonnut</text>
+          </g>
+
+          <g class="tree-node" data-person="jean-bernadicou-g7" role="button" tabindex="0" aria-pressed="false" aria-label="Jean Bernadicou, laboureur né en 1773 à Lanneplaà, et Jeanne Poeydomenge, née en 1780 à Salies-de-Béarn, mariés en 1803">
+            <rect class="box" x="1168" y="450" width="236" height="84" rx="2"/>
+            <rect class="accent-bar" x="1168" y="450" width="3.5" height="84" rx="1"/>
+            <circle class="dot-acte" cx="1393" cy="461" r="3.5"/>
+            <text class="name" x="1286" y="470" text-anchor="middle">Jean Bernadicou</text>
+            <text class="name-sub" x="1286" y="487" text-anchor="middle">× Jeanne Poeydomenge</text>
+            <text class="meta" x="1286" y="505" text-anchor="middle">° 1773 Lanneplaà / ° 1780 Salies</text>
+            <text class="meta" x="1286" y="520" text-anchor="middle">laboureur · m. 1803 Salies</text>
           </g>
 
           <!-- G6 (1815-1935 · Actes lus) -->
@@ -1224,6 +1283,16 @@
             <text class="meta" x="1053" y="647" text-anchor="middle">† 4 fév. 1910 · Petit-Galin</text>
           </g>
 
+          <g class="tree-node" data-person="jean-bernadicou-g6" role="button" tabindex="0" aria-pressed="false" aria-label="Jean Bernadicou, laboureur né en 1820 à Castetarbe, et Suzette dite Marie Chibas, née en 1826 à Salies-de-Béarn, mariés en 1848">
+            <rect class="box" x="1168" y="574" width="236" height="90" rx="2"/>
+            <rect class="accent-bar" x="1168" y="574" width="3.5" height="90" rx="1"/>
+            <circle class="dot-acte" cx="1393" cy="585" r="3.5"/>
+            <text class="name" x="1286" y="596" text-anchor="middle">Jean Bernadicou</text>
+            <text class="name-sub" x="1286" y="613" text-anchor="middle">× Suzette (Marie) Chibas</text>
+            <text class="meta" x="1286" y="632" text-anchor="middle">° 1820 Castetarbe / ° 1826 Salies</text>
+            <text class="meta" x="1286" y="647" text-anchor="middle">laboureur · m. 1848 Salies</text>
+          </g>
+
           <!-- G5 (1858-1925 · Actes lus) -->
           <g class="tree-node" data-person="jean-1858" role="button" tabindex="0" aria-pressed="false" aria-label="Jean Dussarps, né à Tilh le 19 juin 1858, marié le 5 août 1892, vivant en 1925">
             <rect class="box" x="120" y="704" width="226" height="94" rx="2"/>
@@ -1255,7 +1324,17 @@
             <text class="meta" x="962" y="778" text-anchor="middle">7 enfants à Tilh · puis Arsague</text>
           </g>
 
-          <!-- G4 (1900-1926 · Actes lus) -->
+          <g class="tree-node" data-person="pierre-bernadicou-g5" role="button" tabindex="0" aria-pressed="false" aria-label="Pierre Bernadicou, laboureur né en 1851 à Bérenx, et Eugénie Cazenave, ménagère née en 1864 à Castetbon, mariés en 1897 à Salies-de-Béarn">
+            <rect class="box" x="1168" y="704" width="236" height="94" rx="2"/>
+            <rect class="accent-bar" x="1168" y="704" width="3.5" height="94" rx="1"/>
+            <circle class="dot-acte" cx="1393" cy="715" r="3.5"/>
+            <text class="name" x="1286" y="727" text-anchor="middle">Pierre Bernadicou</text>
+            <text class="name-sub" x="1286" y="744" text-anchor="middle">× Eugénie Cazenave</text>
+            <text class="meta" x="1286" y="763" text-anchor="middle">° 1851 Bérenx / ° 1864 Castetbon</text>
+            <text class="meta" x="1286" y="779" text-anchor="middle">laboureur · ménagère · m. 1897 Salies</text>
+          </g>
+
+          <!-- G4 (1900-1926 · Actes lus / Hypothèse Bernadicou) -->
           <g class="tree-node" data-person="jean-1900" role="button" tabindex="0" aria-pressed="false" aria-label="Jean Dussarps, cultivateur, né à Tilh le 1er décembre 1900, marié le 12 février 1925">
             <rect class="box" x="240" y="838" width="246" height="92" rx="2"/>
             <rect class="accent-bar" x="240" y="838" width="3.5" height="92" rx="1"/>
@@ -1274,6 +1353,16 @@
             <text class="meta" x="657" y="882" text-anchor="middle">née à Tilh le 27 septembre 1905</text>
             <text class="meta" x="657" y="897" text-anchor="middle">mariée à Tilh le 12 février 1925</text>
             <text class="meta" x="657" y="912" text-anchor="middle">ménagère · Marchand → Arsague</text>
+          </g>
+
+          <g class="tree-node" data-person="jb-bernadicou-g4" role="button" tabindex="0" aria-pressed="false" aria-label="Hypothèse : Jean-Baptiste Bernadicou, cultivateur né en 1901 à Bérenx, et Marie-Louise Gambade, née en 1904 à Maslacq, mariés en 1924 à Argagnon, à confirmer sur l'acte de mariage du 1er mai 1950">
+            <rect class="box-hyp" x="1168" y="838" width="236" height="92" rx="2"/>
+            <rect class="accent-bar" x="1168" y="838" width="3.5" height="92" rx="1"/>
+            <circle class="dot-hyp" cx="1393" cy="849" r="3.5"/>
+            <text class="name" x="1286" y="860" text-anchor="middle">? J.-B. Bernadicou</text>
+            <text class="name-sub" x="1286" y="877" text-anchor="middle">× Marie-Louise Gambade</text>
+            <text class="meta" x="1286" y="896" text-anchor="middle">1901–1980 / 1904–1992 · m. 1924</text>
+            <text class="meta" x="1286" y="911" text-anchor="middle">cultivateur · hypothèse (acte 1950)</text>
           </g>
 
           <!-- G3 (1926-2022 · Acte lu / Source officielle + Presse/Chancellerie) -->
@@ -1306,8 +1395,9 @@
         </svg>
       </div>
       <div class="tree-legend">
-        <span><i class="swatch-box acte"></i>Acte lu / Source officielle (G3–G7 ; G8–G11 Bonnut)</span>
+        <span><i class="swatch-box acte"></i>Acte lu / Source officielle (G3–G7 ; G8–G11 Bonnut ; G5–G8 souche Bernadicou)</span>
         <span><i class="swatch-box indexe"></i>Indexé — non vérifié sur acte (G8–G9 Ossages)</span>
+        <span><i class="swatch-box hypothese"></i>Hypothèse (?) — raccordement G3→G4 à confirmer (acte 1950)</span>
         <span><i class="swatch-box inconnu"></i>Non identifié ou non publié</span>
       </div>
       <p class="tree-social-note"><b>Endogamie de voisinage et homogamie sociale.</b> Toutes les branches documentées convergent sur un rayon d'une quinzaine de kilomètres (<b>Ossages, Tilh, Mouscardès, Estibeaux, Pomarez, Bonnut</b>), où les mêmes patronymes alliés (<i>Guichemerre</i>, <i>Peyrucaing</i>, <i>Dubrasquet</i>, <i>Bienabe</i>, <i>Ducasse</i>, <i>Sousleys</i>) reparaissent des deux côtés de l'arbre. Ce recoupement ne tient pas à un nombre infime de familles (Tilh seul compte plus de 1 000 habitants et 260 ménages en 1921), mais à un mariage de voisinage dans l'aire des marchés locaux et entre foyers de cultivateurs et métayers partageant la même condition.</p>
@@ -1753,6 +1843,10 @@
     <dt>5Mi367/2</dt><dd>État civil de Maslacq, an IV–1889 (décès Marie Victor 1832) — Archives des Pyrénées-Atlantiques</dd>
     <dt>5Mi87/1</dt><dd>État civil de Baigts-de-Béarn, 1639–1873 (mariage 1819, Piste A) — Archives des Pyrénées-Atlantiques</dd>
     <dt>5Mi87/2</dt><dd>État civil de Baigts-de-Béarn, 1793–1889 (décès 1845 et 1857, Piste B) — Archives des Pyrénées-Atlantiques</dd>
+    <dt>AD64 · Matricules (cl. 1880–1921)</dt><dd>37 fiches matricules Bernadicou / Bernardicou, bureau de Pau, dont Jean[-Baptiste] cl. 1921 mat. 472 (<code>ark:/81221/r355641zpxz5mk/f1</code>) et François cl. 1920 (<code>r352459z5fzb1k/f1</code>) — Archives des Pyrénées-Atlantiques</dd>
+    <dt>AD64 · Bérenx (N 1893–1902)</dt><dd>Naissances de François (1900, f32) et Jean-Baptiste Bernadicou (1901, acte n° 12, f38, avec mention marginale du mariage à Argagnon en 1924), <code>ark:/81221/r18364z2cjprtk</code> — Archives des Pyrénées-Atlantiques</dd>
+    <dt>AD64 · Salies-de-Béarn (1793–1898)</dt><dd>Mariages Bernadicou de 1803 (<code>r27870z05tlmhk/f578</code>, citant Lanneplaà), 1848 (<code>r27845zhnj50ck/f137</code>, citant Castetarbe), 1875 (<code>r27848zwtls3kk/f131</code>) et 1897 (<code>r27850ztxdqpdk/f173</code>) ; naissances 1878–1879 (<code>r27837znw5ttbk</code>) et 1898 (<code>r27838z595cswk/f190</code>) — Archives des Pyrénées-Atlantiques</dd>
+    <dt>AD64 · Maslacq (D 1890–1908)</dt><dd>Décès de Pierre Bernadicou en 1902 (<code>ark:/81221/r24267ztt5gw8k/f19</code>, acte n° 12, foyer écarté) — Archives des Pyrénées-Atlantiques</dd>
     <dt>306 E</dt><dd>Dénombrement général des maisons de la vicomté de Béarn en 1385 (édition Paul Raymond, 1873/1874, ÖNB Digital) — Archives des Pyrénées-Atlantiques</dd>
     <dt>AN F/7/5196/2</dt><dd>Dossier d'émigré de Jean Louis Sarps (1791–1815) — Archives nationales</dd>
   </dl>
@@ -2598,13 +2692,109 @@
         { k: 'Piste parentale (non prouvée)', v: 'D\'après le dépouillement complet des 37 fiches matricules <code>BERNADICOU</code> des AD64 (classes 1880–1921), un seul résident est attesté à Maslacq en 1927 : Jean-Baptiste Bernadicou (né le 10 octobre 1901 à Bérenx, décédé le 19 décembre 1980 à Orthez ; fiche matricule classe 1921 n° 472) × Marie-Louise Gambade (née le 21 mars 1904 à Maslacq, décédée le 3 juillet 1992 à Orthez, mariés le 19 janvier 1924 à Argagnon). Cette souche est remontée sur actes originaux AD64 jusqu\'au XVIII<sup>e</sup> siècle à Lanneplaà (Jean Bernadicou × Marie Baylechade).', s: 'hypothese' },
         { k: 'Réserve méthodologique', v: 'Un Fernand Bernadicou naît également à Maslacq 49 jours plus tard (5 février 1928 – décédé en 1995 à Pau, INSEE) ; Yvonne et Fernand ne pouvant être de la même mère, la filiation exacte d\'Yvonne reste à prouver sur l\'acte de mariage du 1er mai 1950 (mairie de Saint-Girons-en-Béarn, librement communicable depuis mai 2025).', s: 'hypothese' }
       ],
-      note: "Identité et mariage attestés sur la mention marginale de 1950 (4 E 316/24 vue 30) ; naissance à Maslacq et décès à Saint-Girons-en-Béarn établis par le fichier officiel INSEE 2022. Aucun parent n'est ajouté à l'arbre tant que l'acte de 1950 n'est pas lu.",
+      note: "Identité et mariage attestés sur la mention marginale de 1950 (4 E 316/24 vue 30) ; naissance à Maslacq et décès à Saint-Girons-en-Béarn établis par le fichier officiel INSEE 2022. La piste parentale Bernadicou (G4 à G8) est portée en pointillés avec un point d'interrogation tant que l'acte de 1950 n'est pas lu.",
       missing: "L'acte de mariage du 1er mai 1950 à la mairie de Saint-Girons-en-Béarn (librement communicable depuis mai 2025) ou l'acte de décès n° 2 du 31 août 2022, pour trancher la filiation parentale.",
       docs: [
         { idx: 13, label: 'Mention marginale 1950 (vue 30)' },
         { idx: 11, label: 'Acte Georges 1926' }
       ],
       regs: [{ href: 'registres.html#4E316-24', label: 'Registre 4 E 316/24' }]
+    },
+    'jb-bernadicou-g4': {
+      gen: 'G4 · Hypothèse parentale — Souche Bernadicou (Bérenx / Maslacq, 64)',
+      status: 'hypothese',
+      name: '? Jean-Baptiste Bernadicou × Marie-Louise Gambade',
+      dates: 'Jean-Baptiste : 10 oct. 1901, Bérenx – 19 déc. 1980, Orthez · Marie-Louise : 21 mars 1904, Maslacq – 3 juil. 1992, Orthez · m. 19 janv. 1924, Argagnon',
+      rows: [
+        { k: 'Professions', v: 'Jean-Baptiste Bernadicou : cultivateur (fiche matricule classe 1921, bureau de Pau, mat. 472, AD64 <code>ark:/81221/r355641zpxz5mk/f1</code>). Marie-Louise Gambade : profession non indiquée dans les sources consultées (mention marginale de 1901 et fichier INSEE).', s: 'acte' },
+        { k: 'Naissance, mariage & décès', v: 'Jean-Baptiste Bernadicou, né le 10 octobre 1901 à Bérenx, maison Balié (AD64 Bérenx N 1893–1902, <code>ark:/81221/r18364z2cjprtk/f38</code>, acte n° 12), décédé le 19 décembre 1980 à Orthez (acte n° 1, INSEE et mention marginale). Marié le 19 janvier 1924 à Argagnon (mention marginale sur l\'acte de naissance de 1901) avec Marie-Louise Gambade, née le 21 mars 1904 à Maslacq et décédée le 3 juillet 1992 à Orthez (acte n° 151, INSEE).', s: 'acte' },
+        { k: 'Domiciles successifs (fiche matricule)', v: 'Dépouillement des 37 fiches matricules <code>BERNADICOU</code> / <code>BERNARDICOU</code> des AD64 (classes 1880–1921) : Jean-Baptiste (indexé <i>Bernardicou Jean</i>, <code>ark:/81221/r355641zpxz5mk/f1</code>) est le seul à avoir résidé à Maslacq. Domiciles successifs : Argagnon, maison Bouyrie (12 février 1924 — René, né le 30 avril 1924 à Argagnon, † 1er avril 2004 à Serres-Sainte-Marie, INSEE), Maslacq chez M. Chardier (24 décembre 1924, puis 13 octobre 1928) et Mesplède (28 mars 1931 — André, né le 2 août 1935 à Mesplède, † 8 mai 2022 à Orthez, INSEE). Passé à la classe 1915 le 15 février 1937 comme « père de 3 enfants ».', s: 'acte' },
+        { k: 'Réserve : le paradoxe des 49 jours (Fernand Bernadicou)', v: 'Hypothèse à confirmer sur l\'acte de mariage du 1er mai 1950 : un Fernand Bernadicou naît également à Maslacq le 5 février 1928 († 26 mai 1995 à Pau, acte n° 627, INSEE), soit 49 jours après Yvonne (18 décembre 1927 à Maslacq). Yvonne et Fernand ne pouvant être issus de la même mère et Jean-Baptiste ayant 3 enfants en février 1937, un seul des deux peut être l\'enfant de ce couple. Un Raymond Bernadicou naît par ailleurs le 21 avril 1936 à Saint-Girons-en-Béarn († 23 février 2000 à Pau, acte n° 256, INSEE), laissant ouverte la piste d\'un frère cadet ou d\'un proche parent de la même souche.', s: 'hypothese' }
+      ],
+      note: "Filiation de Jean-Baptiste Bernadicou envers Pierre Bernadicou × Eugénie Cazenave (G5) prouvée sur acte de naissance de 1901 ; seul le raccordement G3 → G4 vers Yvonne Bernadicou (1927–2022) demeure hypothétique jusqu'à lecture de l'acte de 1950 ou de 1927.",
+      missing: "La copie intégrale de l'acte de mariage du 1er mai 1950 à la mairie de Saint-Girons-en-Béarn (librement communicable depuis mai 2025) ou de l'acte de décès n° 2 du 31 août 2022, ainsi que l'acte de naissance d'Yvonne (18 décembre 1927, mairie de Maslacq).",
+      docs: [{ idx: 13, label: 'Mention marginale 1950 (vue 30)' }],
+      regs: [],
+      ext: [
+        { href: 'https://earchives.le64.fr/archives-en-ligne/ark:/81221/r18364z2cjprtk/f38', label: 'AD64 · Naissance Bérenx 1901 (f38)' },
+        { href: 'https://earchives.le64.fr/archives-en-ligne/ark:/81221/r355641zpxz5mk/f1', label: 'AD64 · Fiche matricule cl. 1921 (f1)' }
+      ]
+    },
+    'pierre-bernadicou-g5': {
+      gen: 'G5 · Souche Bernadicou (actes AD64 · raccordement G3→G4 hypothétique)',
+      status: 'acte',
+      name: 'Pierre Bernadicou × Eugénie Cazenave',
+      dates: 'Pierre : 1er août 1851, Bérenx – † entre juil. 1916 et 1921 · Eugénie : 19 mai 1864, Castetbon (vivante 1921) · m. 18 mars 1897, Salies-de-Béarn',
+      rows: [
+        { k: 'Professions', v: 'Pierre Bernadicou : laboureur. Eugénie Cazenave : ménagère (acte de mariage du 18 mars 1897 à Salies-de-Béarn, AD64 <code>ark:/81221/r27850ztxdqpdk/f173</code>, acte n° 6).', s: 'acte' },
+        { k: 'Secondes noces & parents d\'Eugénie', v: 'Mariés le 18 mars 1897 à Salies-de-Béarn (AD64 Salies M 1890–1898, <code>ark:/81221/r27850ztxdqpdk/f173</code>, acte n° 6). Pierre, né le 1er août 1851 à Bérenx, domicilié à Lucq (1875), Salies-de-Béarn (1878–1898), Bérenx (1900–1903) puis Ramous (1916), est dit « feu Pierre » en 1921 (<code>ark:/81221/r355641zpxz5mk/f1</code>). Eugénie Cazenave, née le 19 mai 1864 à Castetbon, veuve en 1res noces de Jean Gambade († 13 novembre 1893 à Orthez), réside à Ramous en 1921 ; fille de François Cazenave-Lacaboué (65 ans en 1897, né ~1832) et Marianne Gambade (53 ans en 1897, née ~1844), domiciliés à Saint-Boès, présents et consentants en 1897.', s: 'acte' },
+        { k: 'Enfants du second mariage', v: 'Rose (5 mai 1898 à Salies-de-Béarn, maison Roquehort, <code>ark:/81221/r27838z595cswk/f190</code>, acte n° 45, mariée en 1929 à Bordeaux), François (9 mai 1900 à Bérenx, maison Pédarrieigt, <code>ark:/81221/r18364z2cjprtk/f32</code>, acte n° 7 ; fiche matricule <code>ark:/81221/r352459z5fzb1k/f1</code>, † 9 avril 1982 à Orthez), Jean-Baptiste (10 octobre 1901 à Bérenx, maison Balié, <code>ark:/81221/r18364z2cjprtk/f38</code>, acte n° 12) et Rose (27 novembre 1903 à Bérenx, † 9 février 1980 à Orthez, INSEE). La fiche matricule de Jean-Baptiste mentionne « Famille de six enfants ».', s: 'acte' },
+        { k: 'Premières noces (1875)', v: 'Marié le 3 novembre 1875 à Salies-de-Béarn (AD64 Salies M 1873–1882, <code>ark:/81221/r27848zwtls3kk/f131</code>, acte n° 33) avec Marie Tilhet (27 juillet 1849 – † 11 décembre 1894 à Salies, fille de David Tilhet et Marie Beigbeder), dont David (1878, <code>ark:/81221/r27837znw5ttbk/f219</code>, † 1951 Bérenx), Joseph (1879, <code>ark:/81221/r27837znw5ttbk/f203</code>, souche de Bonnut), Josèphe (1881, indexé), Auguste Pierre (1883–1916, <code>ark:/81221/r82235zqc7dptk/f1</code>), Jeanne (1885, indexé) et Maria (1888, indexé).', s: 'acte' }
+      ],
+      note: "Chaînon vérifié sur actes originaux AD64 pour la souche de Jean-Baptiste Bernadicou (1901–1980) ; le raccordement G3 → G4 vers Yvonne Bernadicou (1927–2022) reste à confirmer sur l'acte de mariage de 1950.",
+      missing: "La date exacte de décès de Pierre Bernadicou à Ramous (entre juillet 1916 et 1921), celle d'Eugénie Cazenave après 1921 et les naissances de Bérenx/Ramous après 1902 (non numérisées aux AD64).",
+      docs: [],
+      regs: [],
+      ext: [
+        { href: 'https://earchives.le64.fr/archives-en-ligne/ark:/81221/r27850ztxdqpdk/f173', label: 'AD64 · Mariage Salies 1897 (f173)' },
+        { href: 'https://earchives.le64.fr/archives-en-ligne/ark:/81221/r27848zwtls3kk/f131', label: 'AD64 · 1er mariage Salies 1875 (f131)' }
+      ]
+    },
+    'jean-bernadicou-g6': {
+      gen: 'G6 · Souche Bernadicou (actes AD64 · raccordement G3→G4 hypothétique)',
+      status: 'acte',
+      name: 'Jean Bernadicou × Suzette (Marie) Chibas',
+      dates: 'Jean : 19 fév. 1820, Castetarbe (vivant 1897 à Lescar) · Suzette : 12 sept. 1826, Salies – † 15 fév. 1890, Pau · m. 16 nov. 1848, Salies-de-Béarn',
+      rows: [
+        { k: 'Professions', v: 'Jean Bernadicou : laboureur. Suzette (dite Marie) Chibas : profession non indiquée dans le relevé d\'acte. Ses parents Jean Chibas et Marie Labastie sont laboureurs à Salies-de-Béarn en 1848.', s: 'acte' },
+        { k: 'Mariage à Salies-de-Béarn', v: 'Mariés le 16 novembre 1848 à Salies-de-Béarn (AD64 Salies M 1843–1852, <code>ark:/81221/r27845zhnj50ck/f137</code>, acte n° 56). Jean Bernadicou, né le 19 février 1820 à Castetarbe (act. commune d\'Orthez), réside à Bérenx (1848), à Lucq (1875) puis à Lescar (1897, présent et consentant au remariage de son fils Pierre).', s: 'acte' },
+        { k: 'Épouse & parents Chibas', v: 'Suzette (dite Marie) Chibas, née le 12 septembre 1826 à Salies-de-Béarn, décédée le 15 février 1890 à Pau (décès mentionné dans l\'acte de mariage de 1897, <code>ark:/81221/r27850ztxdqpdk/f173</code>). Fille de Jean Chibas et Marie Labastie, laboureurs domiciliés à Salies-de-Béarn, présents et consentants en 1848.', s: 'acte' }
+      ],
+      note: "Chaînon prouvé sur actes originaux AD64 (mariages de 1848, 1875 et 1897 à Salies-de-Béarn). Le rattachement de cette souche à Yvonne Bernadicou (G3) reste conditionné à l'acte de 1950.",
+      missing: "La date de décès de Jean Bernadicou après mars 1897 (Lescar ou alentours) et l'acte original de décès de Suzette Chibas à Pau (15 février 1890).",
+      docs: [],
+      regs: [],
+      ext: [
+        { href: 'https://earchives.le64.fr/archives-en-ligne/ark:/81221/r27845zhnj50ck/f137', label: 'AD64 · Mariage Salies 1848 (f137)' },
+        { href: 'https://earchives.le64.fr/archives-en-ligne/ark:/81221/r27850ztxdqpdk/f173', label: 'AD64 · Mariage du fils 1897 (f173)' }
+      ]
+    },
+    'jean-bernadicou-g7': {
+      gen: 'G7 · Souche Bernadicou (actes AD64 · raccordement G3→G4 hypothétique)',
+      status: 'acte',
+      name: 'Jean Bernadicou × Jeanne Poeydomenge',
+      dates: 'Jean : 21 mars 1773, Lanneplaà (vivant 1848) · Jeanne : 28 mai 1780, Salies (vivante 1848) · m. 24 nov. 1803, Salies-de-Béarn',
+      rows: [
+        { k: 'Professions', v: 'Jean Bernadicou : laboureur. Jeanne Poeydomenge : profession non indiquée dans le relevé d\'acte. Son père Philippe Poeydomenge est laboureur à Salies-de-Béarn en 1803.', s: 'acte' },
+        { k: 'Mariage à Salies-de-Béarn (an XII)', v: 'Mariés le 2 frimaire an XII (24 novembre 1803) à Salies-de-Béarn (AD64 Salies M 1793–1807, <code>ark:/81221/r27870z05tlmhk/f578</code>). Jean Bernadicou, né le 21 mars 1773 à Lanneplaà, domicilié à Salies-de-Béarn (1803) puis à Bérenx (vivant et consentant au mariage de son fils Jean en 1848).', s: 'acte' },
+        { k: 'Épouse & parents Poeydomenge', v: 'Jeanne Poeydomenge, née le 28 mai 1780 à Salies-de-Béarn, vivante et domiciliée à Bérenx en 1848 (<code>ark:/81221/r27845zhnj50ck/f137</code>). Fille de Philippe Poeydomenge, laboureur à Salies (vivant en 1803), et de feue Jeanne Hourdebaig (décédée avant novembre 1803).', s: 'acte' }
+      ],
+      note: "Filiation G7 → G6 et G8 → G7 vérifiée sur les actes originaux de Salies-de-Béarn (1803 et 1848). Le rattachement de cette souche à Yvonne Bernadicou (G3) reste conditionné à l'acte de 1950.",
+      missing: "Les actes de décès de Jean Bernadicou et Jeanne Poeydomenge à Bérenx après novembre 1848 et l'acte de baptême du 21 mars 1773 à Lanneplaà.",
+      docs: [],
+      regs: [],
+      ext: [
+        { href: 'https://earchives.le64.fr/archives-en-ligne/ark:/81221/r27870z05tlmhk/f578', label: 'AD64 · Mariage Salies 1803 (f578)' },
+        { href: 'https://earchives.le64.fr/archives-en-ligne/ark:/81221/r27845zhnj50ck/f137', label: 'AD64 · Mariage du fils 1848 (f137)' }
+      ]
+    },
+    'jean-bernadicou-g8': {
+      gen: 'G8 · Souche Bernadicou · XVIIIe siècle (actes AD64 · raccordement G3→G4 hypothétique)',
+      status: 'acte',
+      name: 'Jean Bernadicou × Marie Baylechade',
+      dates: 'Lanneplaà (64), XVIIIe siècle · Jean vivant en nov. 1803 · Marie † av. nov. 1803',
+      rows: [
+        { k: 'Professions', v: 'Jean Bernadicou : laboureur à Lanneplaà. Marie Baylechade : profession non indiquée dans l\'acte de 1803.', s: 'acte' },
+        { k: 'Attestation sur acte (1803)', v: 'Cités comme parents de l\'époux sur l\'acte de mariage de leur fils Jean Bernadicou (né le 21 mars 1773 à Lanneplaà) le 2 frimaire an XII (24 novembre 1803) à Salies-de-Béarn (AD64 Salies M 1793–1807, <code>ark:/81221/r27870z05tlmhk/f578</code>).', s: 'acte' },
+        { k: 'Statut en novembre 1803', v: 'Jean Bernadicou est vivant à Lanneplaà et consent au mariage par acte du 1er frimaire an XII ; Marie Baylechade, de la commune de Lanneplaà, est décédée avant novembre 1803.', s: 'acte' }
+      ],
+      note: "Plus ancienne génération relevée sur acte original AD64 pour la souche Bernadicou (Lanneplaà – Salies-de-Béarn – Bérenx). Le rattachement de cette souche à Yvonne Bernadicou (G3) reste conditionné à l'acte de mariage du 1er mai 1950.",
+      missing: "Les registres paroissiaux de Lanneplaà (mariage Bernadicou × Baylechade avant 1773, baptême de Jean le 21 mars 1773 et sépultures à Lanneplaà).",
+      docs: [],
+      regs: [],
+      ext: [
+        { href: 'https://earchives.le64.fr/archives-en-ligne/ark:/81221/r27870z05tlmhk/f578', label: 'AD64 · Mariage du fils 1803 (f578)' }
+      ]
     },
     'gen-suivante': {
       gen: 'G2 · Règle de confidentialité',
