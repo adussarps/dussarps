@@ -21,12 +21,12 @@ PUBLISH.md          état de la publication et procédure de mise à jour
 ## Sections
 
 1. **Le point de départ** — l'acte de naissance de Georges Dussarps, 26 juin 1926, Tilh (4 E 316/24), avec accès direct à la liseuse et au registre.
-2. **L'arbre et les fiches** — explorateur généalogique interactif à six niveaux et deux branches ascendantes non identifiées. Cliquer ou activer au clavier un nœud ouvre sa fiche détaillée (dates, professions, fratrie, statut de preuve, pièce manquante et liens directs vers la liseuse et les registres).
-3. **La chronologie** — dix jalons cliquables de 1633 à 2014, avec source et accès direct à la pièce dans la liseuse lorsqu'elle est conservée sur le site.
+2. **L'arbre et les fiches** — explorateur généalogique interactif sur neuf générations (G9 à G2, 1752-2014, 18 nœuds cliquables), distinguant visuellement les filiations prouvées sur actes lus (G3-G7), les générations établies par indexation croisée (G8-G9) et la génération suivante non publiée (G2). Cliquer ou activer au clavier un nœud ouvre sa fiche détaillée (dates, professions, fratrie, statut de preuve, pièce manquante et liens directs vers la liseuse et les registres).
+3. **La chronologie** — douze jalons cliquables de 1633 à 2014 (dont 1752, 1806, 1895, 1903 et 1915), avec source et accès direct à la pièce dans la liseuse lorsqu'elle est conservée sur le site.
 4. **Cartographie et graphies** — 206 individus recensés dans l'index collaboratif des Landes (1807-1936, sur un fonds couvrant 1793-1936), répartis sur 22 communes (+ Tilh à zéro dans l'index, 10 mentions lues en 1819). Filtres interactifs (`Toutes 206`, `Dessarps 129`, `Dussarps 72`, `Desarps 5`), carte schématique SVG du bassin de l'Adour cliquable par commune, graphique comparatif empilé des six principaux foyers, barres par commune et répartition par année de recensement avec note méthodologique.
-5. **Branches parallèles et figures documentées** — cinq dossiers présentés à part de l'arbre direct (aucun acte ne les relie à la lignée d'Ossages-Tilh) : Saint-Girons-en-Béarn (1729-1891), la branche de cour *Desarps d'Arracq* et le poète « M. Desarps » (1721-1819), les métayers d'Ossages et le foyer Pierre Dessarps (1819-1921), Rivière-Saas-et-Gourby (1807-1936), et la particule `de Sarps` (1690) avec le foyer de Bonnut.
-6. **La liseuse** — dix-huit documents feuilletés un par un, filtres par lieu (`Tous 18`, `Béarn 5`, `Tilh 12`, `Rivière 1`), bande de vignettes cliquables et agrandissement plein écran.
-7. **Questions ouvertes** — les trois points non tranchés et les cotes exactes qui permettraient de les vérifier.
+5. **Branches parallèles et figures documentées** — cinq dossiers présentés à part de l'arbre direct : Saint-Girons-en-Béarn (1729-1891), la branche de cour *Desarps d'Arracq* et le poète « M. Desarps » (1710-1824, avec note d'hypothèse argumentée), les métayers d'Ossages et le foyer Pierre Dessarps (1781-1921, cousinage germain établi par indexation croisée), Rivière-Saas-et-Gourby (1807-1936), et la particule `de Sarps` (1690) avec le foyer de Bonnut.
+6. **La liseuse** — vingt-deux documents feuilletés un par un (dont les décès de Jean Dussarps en 1895, Louis Dussarps en 1898, Jean-Baptiste Sousleys en 1903 et Jeanne Victor en 1915), filtres par lieu (`Tous 22`, `Béarn 5`, `Tilh 16`, `Rivière 1`), bande de vignettes cliquables et agrandissement plein écran.
+7. **Questions ouvertes** — les trois points non tranchés (Jeanne Victor à Maslacq, parents de Jeanne Gaits, jonction avant 1752 à Ossages et contrat d'Arracq) et les cotes exactes qui permettraient de les vérifier.
 
 `assets/acte-1729.jpg` reste dans le dossier mais n'est plus référencé par la page : la liseuse
 affiche `bearn-1729-page.jpg` et `bearn-1729-zoom.jpg`, plus lisibles. Le fichier est conservé.
@@ -61,7 +61,7 @@ et L. 213-2).
 
 ## Impression et partage
 
-La page a une feuille `@media print` : barre de navigation, filtres, vignettes, lightbox et flèches masqués, cartes de branches parallèles ouvertes automatiquement avant impression (`beforeprint`), sections fluides sans pages vides. La liseuse imprime le document affiché, suivi de l'inventaire des dix-huit documents en liste sur deux colonnes. `Ctrl`/`Cmd` + `P` suffit ; le résultat tient en neuf pages A4.
+La page a une feuille `@media print` : barre de navigation, filtres, vignettes, lightbox et flèches masqués, cartes de branches parallèles ouvertes automatiquement avant impression (`beforeprint`), sections fluides sans pages vides. La liseuse imprime le document affiché, suivi de l'inventaire des vingt-deux documents en liste sur deux colonnes. `Ctrl`/`Cmd` + `P` suffit.
 
 Les balises `og:` et `twitter:` pointent vers l'adresse publique. Elles sont absolues : à remettre à
 jour si le nom du dépôt ou le domaine changent (voir `PUBLISH.md`).

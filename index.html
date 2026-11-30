@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Dussarps — généalogie, Landes et Béarn">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Dussarps — généalogie, Landes et Béarn">
-<meta property="og:description" content="Dix-huit documents d'archives, de 1729 à 2014. Arbre généalogique interactif, cartographie des recensements et sources.">
+<meta property="og:description" content="Vingt-deux documents d'archives, de 1729 à 2014. Arbre généalogique sur neuf générations (1752-2014), cartographie des recensements et sources.">
 <meta property="og:url" content="https://adussarps.github.io/dussarps/">
 <meta property="og:image" content="https://adussarps.github.io/dussarps/assets/acte-1926-zoom.jpg">
 <meta property="og:image:width" content="1400">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Acte de naissance de Georges Dussarps, 26 juin 1926, Tilh">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dussarps — généalogie, Landes et Béarn">
-<meta name="twitter:description" content="Dix-huit documents d'archives, de 1729 à 2014. Arbre généalogique interactif, cartographie des recensements et sources.">
+<meta name="twitter:description" content="Vingt-deux documents d'archives, de 1729 à 2014. Arbre généalogique sur neuf générations (1752-2014), cartographie des recensements et sources.">
 <meta name="twitter:image" content="https://adussarps.github.io/dussarps/assets/acte-1926-zoom.jpg">
 <meta name="twitter:image:alt" content="Acte de naissance de Georges Dussarps, 26 juin 1926, Tilh">
 <style>
@@ -151,6 +151,7 @@
   .badge.indexe{border-color:rgba(154,123,79,.5); color:#725731; background:var(--gold-soft)}
   .badge.presse{border-color:rgba(73,90,99,.45); color:var(--slate); background:var(--slate-soft)}
   .badge.hypothese{border-style:dashed; border-color:var(--accent); color:var(--accent); background:transparent}
+  .badge.indexe-hypothese{border-style:dashed; border-color:var(--gold); color:#725731; background:var(--gold-soft)}
   .badge.inconnu{border-style:dashed; border-color:var(--muted); color:var(--muted); background:transparent}
 
   /* boutons sobres d'archive */
@@ -202,28 +203,36 @@
   }
   .tree-layout{
     display:grid;
-    grid-template-columns:minmax(0,1.35fr) minmax(300px,.95fr);
+    grid-template-columns:minmax(0,1.4fr) minmax(300px,.9fr);
     gap:26px; align-items:start;
   }
   .tree-frame{
     background:var(--paper-card);
     border:1px solid var(--line);
-    padding:18px 14px 14px;
+    padding:16px 12px 14px;
     border-radius:2px;
   }
   .tree-scroll{overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch}
   .tree{width:100%; height:auto; display:block; overflow:visible}
   .tree text{font-family:var(--sans); pointer-events:none}
-  .tree .gen-lbl{font-size:9.5px; fill:var(--muted); letter-spacing:.14em; text-transform:uppercase}
-  .tree .name{font-family:var(--serif); font-size:15.5px; fill:var(--ink)}
-  .tree .meta{font-size:10.5px; fill:var(--muted); letter-spacing:.01em}
-  .tree .link{stroke:var(--ink-soft); stroke-width:1.15; fill:none}
+  .tree .gen-lbl{font-size:9.5px; font-weight:600; fill:var(--muted); letter-spacing:.08em}
+  .tree .gen-note{font-size:9.5px; fill:var(--muted); font-style:italic}
+  .tree .gen-sep{stroke:var(--gold); stroke-width:.9; stroke-dasharray:3 4; opacity:.65}
+  .tree .name{font-family:var(--serif); font-size:14px; fill:var(--ink)}
+  .tree .name-sub{font-family:var(--serif); font-size:13px; fill:var(--ink-soft)}
+  .tree .meta{font-size:10px; fill:var(--muted); letter-spacing:.01em}
+  .tree .link{stroke:var(--ink-soft); stroke-width:1.2; fill:none}
+  .tree .link-idx{stroke:var(--gold); stroke-width:1.1; fill:none; stroke-dasharray:5 3}
   .tree .link-d{stroke:var(--muted); stroke-width:1; fill:none; stroke-dasharray:4 4}
   .tree .tag{font-size:12px; fill:var(--accent); font-weight:600}
 
   .tree-node{cursor:pointer; outline:none}
   .tree-node .box{
-    fill:var(--paper-card); stroke:var(--line-strong); stroke-width:1.1;
+    fill:var(--paper-card); stroke:var(--ink-soft); stroke-width:1.25;
+    transition:fill .18s ease, stroke .18s ease, stroke-width .18s ease;
+  }
+  .tree-node .box-idx{
+    fill:#faf4e6; stroke:var(--gold); stroke-width:1.1;
     transition:fill .18s ease, stroke .18s ease, stroke-width .18s ease;
   }
   .tree-node .box-unk{
@@ -234,11 +243,16 @@
     fill:transparent; transition:fill .18s ease;
   }
   .tree-node:hover .box{fill:#fff; stroke:var(--accent)}
+  .tree-node:hover .box-idx{fill:#fdf8ee; stroke:var(--accent)}
   .tree-node:hover .box-unk{fill:var(--paper-tint); stroke:var(--accent)}
   .tree-node:focus-visible .box,
+  .tree-node:focus-visible .box-idx,
   .tree-node:focus-visible .box-unk{stroke:var(--accent); stroke-width:2.2}
   .tree-node.is-selected .box{
     fill:#fdf6f2; stroke:var(--accent); stroke-width:2;
+  }
+  .tree-node.is-selected .box-idx{
+    fill:#fdf6f2; stroke:var(--accent); stroke-width:1.9;
   }
   .tree-node.is-selected .box-unk{
     fill:#fdf6f2; stroke:var(--accent); stroke-width:1.8; stroke-dasharray:4 3;
@@ -255,10 +269,10 @@
     font-family:var(--sans); font-size:11px; color:var(--muted);
   }
   .tree-legend span{display:inline-flex; align-items:center; gap:6px}
-  .swatch{width:8px; height:8px; border-radius:50%; display:inline-block}
-  .swatch.acte{background:var(--accent)}
-  .swatch.indexe{background:var(--gold)}
-  .swatch.inconnu{background:var(--muted)}
+  .swatch-box{width:14px; height:10px; border-radius:1.5px; display:inline-block; vertical-align:middle}
+  .swatch-box.acte{background:var(--paper-card); border:1.4px solid var(--ink-soft); box-shadow:inset -3px 0 0 0 var(--accent)}
+  .swatch-box.indexe{background:#faf4e6; border:1.2px solid var(--gold); box-shadow:inset -3px 0 0 0 var(--gold)}
+  .swatch-box.inconnu{background:rgba(238,232,218,.45); border:1.2px dashed var(--muted)}
 
   /* panneau fiche personnage */
   .dossier{
@@ -301,7 +315,7 @@
 
   /* CHRONOLOGIE INTERACTIVE */
   .chrono-track{
-    display:grid; grid-template-columns:repeat(5,1fr);
+    display:grid; grid-template-columns:repeat(6,1fr);
     gap:22px 14px; margin-bottom:22px;
   }
   .chrono-btn{
@@ -705,7 +719,7 @@
     .key-notes{grid-template-columns:minmax(0,1fr)}
   }
   @media(max-width:640px){
-    .tree-scroll .tree{min-width:680px}
+    .tree-scroll .tree{min-width:740px}
     .years-chart{gap:3px}
     .yr-lbl{font-size:8.5px; writing-mode:vertical-rl; transform:rotate(180deg); margin-top:4px; height:32px}
     .yr-val{font-size:8.5px}
@@ -755,7 +769,7 @@
     .tree-scroll{overflow:visible}
     .tree-scroll .tree{min-width:0}
     .dossier{position:static; padding:10pt}
-    .chrono-track{grid-template-columns:repeat(5,1fr); gap:10pt 8pt}
+    .chrono-track{grid-template-columns:repeat(6,1fr); gap:10pt 8pt}
     .chrono-btn{border-top:1px solid #bfb4a0; border-left:0; padding:10pt 4pt 4pt 0}
     .viz-grid,.viz-grid-2{grid-template-columns:1fr 1fr; gap:12pt}
     .key-notes{grid-template-columns:1fr 1fr; gap:10pt}
@@ -792,12 +806,12 @@
 <header class="wrap">
   <div class="kicker">Inventaire généalogique · Landes &amp; Béarn</div>
   <h1>Dussarps</h1>
-  <p class="lede">Dix-huit documents d'archives, de 1729 à 2014. Cinq générations documentées entre Ossages, Tilh et Saint-Girons-en-Béarn, et 206 individus recensés dans les Landes.</p>
+  <p class="lede">Vingt-deux documents d'archives, de 1729 à 2014. Neuf générations retracées (1752–2014) entre Ossages, Tilh, Pomarez et le Béarn — prouvées sur actes lus jusqu'à la septième génération, prolongées par index croisés jusqu'en 1752 — et 206 individus recensés dans les Landes.</p>
   <div class="header-meta">
     <span><b>1633–2014</b> période couverte</span>
-    <span><b>6</b> niveaux généalogiques</span>
+    <span><b>9</b> générations (1752–2014)</span>
     <span><b>206</b> recensés (AD40, 22 communes)</span>
-    <span><b>18</b> pièces consultables</span>
+    <span><b>22</b> pièces consultables</span>
   </div>
 </header>
 
@@ -834,176 +848,257 @@
 <!-- ARBRE INTERACTIF + FICHES PERSONNAGES -->
 <section class="wrap" id="arbre">
   <h2>L'arbre et les fiches</h2>
-  <p class="sub">Six niveaux de la lignée directe, deux branches ascendantes non identifiées. Sélectionner un nœud ouvre sa fiche détaillée et les accès directs aux pièces.</p>
+  <p class="sub">Neuf générations de la lignée directe (1752–2014). Les cadres pleins distinguent les filiations prouvées sur actes lus (G3 à G7) des générations établies par indexation croisée, non encore vérifiées sur acte original (G8 et G9). Sélectionner un nœud ouvre sa fiche détaillée et les accès directs aux pièces.</p>
   <p class="tree-hint">Navigation au clic ou au clavier (Tab, puis Entrée ou Espace).</p>
 
   <div class="tree-layout">
     <div class="tree-frame">
       <div class="tree-scroll">
-        <svg class="tree" viewBox="0 0 820 716" role="group" aria-label="Arbre généalogique interactif, six niveaux">
+        <svg class="tree" viewBox="0 0 880 900" role="group" aria-label="Arbre généalogique interactif sur neuf générations, de 1752 à 2014">
           <!-- repères discrets de génération -->
-          <text class="gen-lbl" x="14" y="20">I</text>
-          <text class="gen-lbl" x="14" y="102">II</text>
-          <text class="gen-lbl" x="14" y="250">III</text>
-          <text class="gen-lbl" x="14" y="400">IV</text>
-          <text class="gen-lbl" x="14" y="544">V</text>
-          <text class="gen-lbl" x="14" y="668">VI</text>
+          <text class="gen-lbl" x="10" y="55">G9</text>
+          <text class="gen-lbl" x="10" y="160">G8</text>
+          <text class="gen-lbl" x="10" y="273">G7</text>
+          <text class="gen-lbl" x="10" y="390">G6</text>
+          <text class="gen-lbl" x="10" y="516">G5</text>
+          <text class="gen-lbl" x="10" y="644">G4</text>
+          <text class="gen-lbl" x="10" y="766">G3</text>
+          <text class="gen-lbl" x="10" y="864">G2</text>
 
-          <!-- liens -->
-          <path class="link-d" d="M112 72 V106"/>
-          <path class="link-d" d="M518 72 V106"/>
+          <!-- légende de séparation épistémologique -->
+          <text class="gen-note" x="870" y="34" text-anchor="end">G8–G9 · indexation croisée (actes originaux à vérifier)</text>
+          <text class="gen-note" x="870" y="50" text-anchor="end">G3–G7 · filiations prouvées sur actes lus</text>
+          <line class="gen-sep" x1="42" y1="214" x2="870" y2="214"/>
 
-          <!-- unions niveau 2 -->
-          <path class="link" d="M196 154 H222"/>
-          <text class="tag" x="209" y="146" text-anchor="middle">×</text>
-          <path class="link" d="M602 154 H628"/>
-          <text class="tag" x="615" y="146" text-anchor="middle">×</text>
+          <!-- liens G9 -> G8 -> G7 (indexation croisée) -->
+          <path class="link-idx" d="M139 90 V116"/>
+          <path class="link-idx" d="M139 200 V228"/>
+          <path class="link-idx" d="M347 200 V228"/>
+          <path class="link-idx" d="M777 200 V228"/>
 
-          <!-- filiations niveau 2 -> 3 -->
-          <path class="link" d="M209 154 V228 H274 V250"/>
-          <path class="link" d="M615 154 V228 H548 V250"/>
+          <!-- union G7 -->
+          <path class="link" d="M232 270 H254"/>
+          <text class="tag" x="243" y="262" text-anchor="middle">×</text>
 
-          <!-- union niveau 3 -->
-          <path class="link" d="M388 302 H434"/>
-          <text class="tag" x="411" y="294" text-anchor="middle">×</text>
+          <!-- filiations G7 -> G6 (prouvées sur actes de décès 1895, 1915 et 1903) -->
+          <path class="link" d="M243 270 V328 H139 V344"/>
+          <path class="link" d="M551 312 V328 H347 V344"/>
+          <path class="link" d="M777 312 V328 H569 V344"/>
 
-          <!-- filiation niveau 3 -> 4 -->
-          <path class="link" d="M411 302 V378 H274 V400"/>
+          <!-- unions G6 -->
+          <path class="link" d="M232 388 H254"/>
+          <text class="tag" x="243" y="380" text-anchor="middle">×</text>
+          <path class="link" d="M662 388 H684"/>
+          <text class="tag" x="673" y="380" text-anchor="middle">×</text>
 
-          <!-- union niveau 4 -->
-          <path class="link" d="M388 450 H434"/>
-          <text class="tag" x="411" y="442" text-anchor="middle">×</text>
+          <!-- filiations G6 -> G5 -->
+          <path class="link" d="M243 388 V452 H319 V468"/>
+          <path class="link" d="M673 388 V452 H597 V468"/>
 
-          <!-- filiation niveau 4 -> 5 -> 6 -->
-          <path class="link" d="M411 450 V540"/>
-          <path class="link-d" d="M411 628 V658"/>
+          <!-- union G5 -->
+          <path class="link" d="M437 514 H479"/>
+          <text class="tag" x="458" y="506" text-anchor="middle">×</text>
 
-          <!-- NIVEAU 1 -->
-          <g class="tree-node" data-person="unk-dussarps" role="button" tabindex="0" aria-pressed="false" aria-label="Parents de Jean Dussarps, non identifiés">
-            <rect class="box-unk" x="28" y="10" width="168" height="62" rx="2"/>
-            <rect class="accent-bar" x="28" y="10" width="3.5" height="62" rx="1"/>
-            <circle class="dot-inconnu" cx="185" cy="21" r="3.5"/>
-            <text class="name" x="112" y="33" text-anchor="middle">?</text>
-            <text class="meta" x="112" y="48" text-anchor="middle">non identifiés</text>
-            <text class="meta" x="112" y="61" text-anchor="middle">parents de Jean Dussarps</text>
+          <!-- filiation G5 -> G4 -->
+          <path class="link" d="M458 514 V578 H319 V596"/>
+
+          <!-- union G4 -->
+          <path class="link" d="M437 642 H479"/>
+          <text class="tag" x="458" y="634" text-anchor="middle">×</text>
+
+          <!-- filiation G4 -> G3 -> G2 -->
+          <path class="link" d="M458 642 V722"/>
+          <path class="link-d" d="M458 806 V836"/>
+
+          <!-- G9 (1752 · Indexé, Ossages) -->
+          <g class="tree-node" data-person="bernard-1752" role="button" tabindex="0" aria-pressed="false" aria-label="Bernard Dessarps et Françoise Guichemerre, mariés le 12 février 1752 à Ossages, indexé">
+            <rect class="box-idx" x="46" y="14" width="214" height="76" rx="2"/>
+            <rect class="accent-bar" x="46" y="14" width="3.5" height="76" rx="1"/>
+            <circle class="dot-indexe" cx="249" cy="25" r="3.5"/>
+            <text class="name" x="153" y="35" text-anchor="middle">Bernard Dessarps</text>
+            <text class="name-sub" x="153" y="53" text-anchor="middle">× Françoise Guichemerre</text>
+            <text class="meta" x="153" y="72" text-anchor="middle">m. 12 fév. 1752 · Ossages</text>
           </g>
 
-          <g class="tree-node" data-person="unk-sousleys" role="button" tabindex="0" aria-pressed="false" aria-label="Parents de Jean Sousleys, non identifiés">
-            <rect class="box-unk" x="434" y="10" width="168" height="62" rx="2"/>
-            <rect class="accent-bar" x="434" y="10" width="3.5" height="62" rx="1"/>
-            <circle class="dot-inconnu" cx="591" cy="21" r="3.5"/>
-            <text class="name" x="518" y="33" text-anchor="middle">?</text>
-            <text class="meta" x="518" y="48" text-anchor="middle">non identifiés</text>
-            <text class="meta" x="518" y="61" text-anchor="middle">parents de Jean Sousleys</text>
+          <!-- G8 (1773-1781 · Indexé) -->
+          <g class="tree-node" data-person="jean-pierre-1753" role="button" tabindex="0" aria-pressed="false" aria-label="Jean Pierre Desarps et Marie Dutilh, mariés en février 1781 à Ossages, indexé">
+            <rect class="box-idx" x="46" y="116" width="186" height="84" rx="2"/>
+            <rect class="accent-bar" x="46" y="116" width="3.5" height="84" rx="1"/>
+            <circle class="dot-indexe" cx="221" cy="127" r="3.5"/>
+            <text class="name" x="139" y="137" text-anchor="middle">Jean Pierre Desarps</text>
+            <text class="name-sub" x="139" y="155" text-anchor="middle">× Marie Dutilh</text>
+            <text class="meta" x="139" y="173" text-anchor="middle">b. 1753 · m. fév. 1781</text>
+            <text class="meta" x="139" y="187" text-anchor="middle">Ossages · Petit Lahitte</text>
           </g>
 
-          <!-- NIVEAU 2 -->
-          <g class="tree-node" data-person="jean-dussarps-sr" role="button" tabindex="0" aria-pressed="false" aria-label="Jean Dussarps, laboureur domicilié à Tilh, vivant en 1892">
-            <rect class="box" x="28" y="106" width="168" height="96" rx="2"/>
-            <rect class="accent-bar" x="28" y="106" width="3.5" height="96" rx="1"/>
-            <circle class="dot-acte" cx="185" cy="117" r="3.5"/>
-            <text class="name" x="112" y="135" text-anchor="middle">Jean Dussarps</text>
-            <text class="meta" x="112" y="154" text-anchor="middle">laboureur</text>
-            <text class="meta" x="112" y="169" text-anchor="middle">domicilié à Tilh</text>
-            <text class="meta" x="112" y="184" text-anchor="middle">vivant en 1892</text>
+          <g class="tree-node" data-person="pierre-berges-1773" role="button" tabindex="0" aria-pressed="false" aria-label="Pierre Bergès et Marie Daubagna, mariés le 23 février 1773 à Ossages, indexé">
+            <rect class="box-idx" x="254" y="116" width="186" height="84" rx="2"/>
+            <rect class="accent-bar" x="254" y="116" width="3.5" height="84" rx="1"/>
+            <circle class="dot-indexe" cx="429" cy="127" r="3.5"/>
+            <text class="name" x="347" y="137" text-anchor="middle">Pierre Bergès</text>
+            <text class="name-sub" x="347" y="155" text-anchor="middle">× Marie Daubagna</text>
+            <text class="meta" x="347" y="173" text-anchor="middle">m. 23 fév. 1773</text>
+            <text class="meta" x="347" y="187" text-anchor="middle">Ossages</text>
           </g>
 
-          <g class="tree-node" data-person="jeanne-victor" role="button" tabindex="0" aria-pressed="false" aria-label="Jeanne Victor, laboureuse domiciliée à Tilh, vivante en 1892">
-            <rect class="box" x="222" y="106" width="168" height="96" rx="2"/>
-            <rect class="accent-bar" x="222" y="106" width="3.5" height="96" rx="1"/>
-            <circle class="dot-indexe" cx="379" cy="117" r="3.5"/>
-            <text class="name" x="306" y="135" text-anchor="middle">Jeanne Victor</text>
-            <text class="meta" x="306" y="154" text-anchor="middle">laboureuse</text>
-            <text class="meta" x="306" y="169" text-anchor="middle">domiciliée à Tilh</text>
-            <text class="meta" x="306" y="184" text-anchor="middle">vivante en 1892</text>
+          <g class="tree-node" data-person="bertrand-sousleys-1777" role="button" tabindex="0" aria-pressed="false" aria-label="Bertrand Sousleys et Marthe Dandrèbe, mariés en 1777 à Bonnut, indexé">
+            <rect class="box-idx" x="684" y="116" width="186" height="84" rx="2"/>
+            <rect class="accent-bar" x="684" y="116" width="3.5" height="84" rx="1"/>
+            <circle class="dot-indexe" cx="859" cy="127" r="3.5"/>
+            <text class="name" x="777" y="137" text-anchor="middle">Bertrand Sousleys</text>
+            <text class="name-sub" x="777" y="155" text-anchor="middle">× Marthe Dandrèbe</text>
+            <text class="meta" x="777" y="173" text-anchor="middle">m. 1777 · Bonnut (64)</text>
+            <text class="meta" x="777" y="187" text-anchor="middle">index Gen&amp;O</text>
           </g>
 
-          <g class="tree-node" data-person="jean-sousleys" role="button" tabindex="0" aria-pressed="false" aria-label="Jean Sousleys, laboureur domicilié à Tilh, vivant en 1892">
-            <rect class="box" x="434" y="106" width="168" height="96" rx="2"/>
-            <rect class="accent-bar" x="434" y="106" width="3.5" height="96" rx="1"/>
-            <circle class="dot-acte" cx="591" cy="117" r="3.5"/>
-            <text class="name" x="518" y="135" text-anchor="middle">Jean Sousleys</text>
-            <text class="meta" x="518" y="154" text-anchor="middle">laboureur</text>
-            <text class="meta" x="518" y="169" text-anchor="middle">domicilié à Tilh</text>
-            <text class="meta" x="518" y="184" text-anchor="middle">vivant en 1892</text>
+          <!-- G7 (1782-1858 · Parents prouvés sur actes lus 1895, 1915 et 1903) -->
+          <g class="tree-node" data-person="jean-desarps-1782" role="button" tabindex="0" aria-pressed="false" aria-label="Jean Desarps, né le 8 février 1782 à Ossages, colon au Tolou, père cité sur acte de 1895">
+            <rect class="box" x="46" y="228" width="186" height="84" rx="2"/>
+            <rect class="accent-bar" x="46" y="228" width="3.5" height="84" rx="1"/>
+            <circle class="dot-acte" cx="221" cy="239" r="3.5"/>
+            <text class="name" x="139" y="250" text-anchor="middle">Jean Desarps</text>
+            <text class="meta" x="139" y="269" text-anchor="middle">n. 8 fév. 1782 · Ossages</text>
+            <text class="meta" x="139" y="284" text-anchor="middle">colon au Tolou (1819)</text>
+            <text class="meta" x="139" y="299" text-anchor="middle">m. 28 juin 1806 · Ossages</text>
           </g>
 
-          <g class="tree-node" data-person="anne-duboy" role="button" tabindex="0" aria-pressed="false" aria-label="Anne Duboy, décédée à Saint-Girons le 27 juin 1870">
-            <rect class="box" x="628" y="106" width="168" height="96" rx="2"/>
-            <rect class="accent-bar" x="628" y="106" width="3.5" height="96" rx="1"/>
-            <circle class="dot-acte" cx="785" cy="117" r="3.5"/>
-            <text class="name" x="712" y="135" text-anchor="middle">Anne Duboy</text>
-            <text class="meta" x="712" y="155" text-anchor="middle">† Saint-Girons</text>
-            <text class="meta" x="712" y="171" text-anchor="middle">27 juin 1870</text>
-            <text class="meta" x="712" y="186" text-anchor="middle">(acte de 1892)</text>
+          <g class="tree-node" data-person="francoise-berges-1784" role="button" tabindex="0" aria-pressed="false" aria-label="Françoise Bergès, baptisée le 25 avril 1784 à Ossages, mère citée sur acte de 1895">
+            <rect class="box" x="254" y="228" width="186" height="84" rx="2"/>
+            <rect class="accent-bar" x="254" y="228" width="3.5" height="84" rx="1"/>
+            <circle class="dot-acte" cx="429" cy="239" r="3.5"/>
+            <text class="name" x="347" y="250" text-anchor="middle">Françoise Bergès</text>
+            <text class="meta" x="347" y="269" text-anchor="middle">b. 25 avr. 1784 · Ossages</text>
+            <text class="meta" x="347" y="284" text-anchor="middle">m. 28 juin 1806 · Ossages</text>
+            <text class="meta" x="347" y="299" text-anchor="middle">mère citée en 1895</text>
           </g>
 
-          <!-- NIVEAU 3 -->
+          <g class="tree-node" data-person="pierre-victor-g7" role="button" tabindex="0" aria-pressed="false" aria-label="Pierre Victor et Marie Rey, parents de Jeanne Victor cités sur acte de décès de 1915">
+            <rect class="box" x="458" y="228" width="186" height="84" rx="2"/>
+            <rect class="accent-bar" x="458" y="228" width="3.5" height="84" rx="1"/>
+            <circle class="dot-acte" cx="633" cy="239" r="3.5"/>
+            <text class="name" x="551" y="249" text-anchor="middle">Pierre Victor</text>
+            <text class="name-sub" x="551" y="267" text-anchor="middle">× Marie Rey</text>
+            <text class="meta" x="551" y="285" text-anchor="middle">Maslacq (64)</text>
+            <text class="meta" x="551" y="299" text-anchor="middle">parents cités en 1915</text>
+          </g>
+
+          <g class="tree-node" data-person="jean-sousleys-g7" role="button" tabindex="0" aria-pressed="false" aria-label="Jean Sousleys et Jeanne Lapeyre, décédés à Pomarez en 1846 et 1858, parents cités sur acte de 1903">
+            <rect class="box" x="684" y="228" width="186" height="84" rx="2"/>
+            <rect class="accent-bar" x="684" y="228" width="3.5" height="84" rx="1"/>
+            <circle class="dot-acte" cx="859" cy="239" r="3.5"/>
+            <text class="name" x="777" y="249" text-anchor="middle">Jean Sousleys</text>
+            <text class="name-sub" x="777" y="267" text-anchor="middle">× Jeanne Lapeyre</text>
+            <text class="meta" x="777" y="285" text-anchor="middle">† 1846 / † 1858 · Pomarez</text>
+            <text class="meta" x="777" y="299" text-anchor="middle">parents cités en 1903</text>
+          </g>
+
+          <!-- G6 (1815-1915 · Actes lus) -->
+          <g class="tree-node" data-person="jean-dussarps-sr" role="button" tabindex="0" aria-pressed="false" aria-label="Jean Dussarps, né le 19 octobre 1815 à Ossages, décédé le 23 juillet 1895 à Tilh">
+            <rect class="box" x="46" y="344" width="186" height="88" rx="2"/>
+            <rect class="accent-bar" x="46" y="344" width="3.5" height="88" rx="1"/>
+            <circle class="dot-acte" cx="221" cy="355" r="3.5"/>
+            <text class="name" x="139" y="367" text-anchor="middle">Jean Dussarps</text>
+            <text class="meta" x="139" y="386" text-anchor="middle">n. 19 oct. 1815 · Ossages</text>
+            <text class="meta" x="139" y="401" text-anchor="middle">† 23 juil. 1895 · Tilh (75 a.)</text>
+            <text class="meta" x="139" y="416" text-anchor="middle">laboureur · Andeluc-du-bec</text>
+          </g>
+
+          <g class="tree-node" data-person="jeanne-victor" role="button" tabindex="0" aria-pressed="false" aria-label="Jeanne Victor, née vers 1822 à Maslacq, décédée le 8 novembre 1915 à Tilh">
+            <rect class="box" x="254" y="344" width="186" height="88" rx="2"/>
+            <rect class="accent-bar" x="254" y="344" width="3.5" height="88" rx="1"/>
+            <circle class="dot-acte" cx="429" cy="355" r="3.5"/>
+            <text class="name" x="347" y="367" text-anchor="middle">Jeanne Victor</text>
+            <text class="meta" x="347" y="386" text-anchor="middle">~1822 · Maslacq (64)</text>
+            <text class="meta" x="347" y="401" text-anchor="middle">† 8 nov. 1915 · Tilh (92 a.)</text>
+            <text class="meta" x="347" y="416" text-anchor="middle">ménagère · Grand-Guzé</text>
+          </g>
+
+          <g class="tree-node" data-person="jean-sousleys" role="button" tabindex="0" aria-pressed="false" aria-label="Jean-Baptiste Sousleys, né vers 1825 à Poyartin, décédé le 12 janvier 1903 à Tilh">
+            <rect class="box" x="476" y="344" width="186" height="88" rx="2"/>
+            <rect class="accent-bar" x="476" y="344" width="3.5" height="88" rx="1"/>
+            <circle class="dot-acte" cx="651" cy="355" r="3.5"/>
+            <text class="name" x="569" y="367" text-anchor="middle">J.-B. Sousleys</text>
+            <text class="meta" x="569" y="386" text-anchor="middle">~1825 Poyartin · m. 1856</text>
+            <text class="meta" x="569" y="401" text-anchor="middle">† 12 janv. 1903 · Tilh (77 a.)</text>
+            <text class="meta" x="569" y="416" text-anchor="middle">cultivateur · Grand Gaüzé</text>
+          </g>
+
+          <g class="tree-node" data-person="anne-duboy" role="button" tabindex="0" aria-pressed="false" aria-label="Anne Duboy, mariée en 1856 à Pomarez, décédée le 27 juin 1870 à Saint-Girons">
+            <rect class="box" x="684" y="344" width="186" height="88" rx="2"/>
+            <rect class="accent-bar" x="684" y="344" width="3.5" height="88" rx="1"/>
+            <circle class="dot-acte" cx="859" cy="355" r="3.5"/>
+            <text class="name" x="777" y="367" text-anchor="middle">Anne Duboy</text>
+            <text class="meta" x="777" y="386" text-anchor="middle">fille de Jean Duboy</text>
+            <text class="meta" x="777" y="401" text-anchor="middle">m. 16 janv. 1856 · Pomarez</text>
+            <text class="meta" x="777" y="416" text-anchor="middle">† 27 juin 1870 · St-Girons</text>
+          </g>
+
+          <!-- G5 (1858-1921 · Actes lus) -->
           <g class="tree-node" data-person="jean-1858" role="button" tabindex="0" aria-pressed="false" aria-label="Jean Dussarps, né à Tilh le 19 juin 1858, marié le 5 août 1892">
-            <rect class="box" x="160" y="250" width="228" height="104" rx="2"/>
-            <rect class="accent-bar" x="160" y="250" width="3.5" height="104" rx="1"/>
-            <circle class="dot-acte" cx="377" cy="261" r="3.5"/>
-            <text class="name" x="274" y="279" text-anchor="middle">Jean Dussarps</text>
-            <text class="meta" x="274" y="298" text-anchor="middle">laboureur · recensé en 1921 (62 ans)</text>
-            <text class="meta" x="274" y="314" text-anchor="middle">né à Tilh le 19 juin 1858</text>
-            <text class="meta" x="274" y="330" text-anchor="middle">marié à Tilh le 5 août 1892</text>
+            <rect class="box" x="201" y="468" width="236" height="92" rx="2"/>
+            <rect class="accent-bar" x="201" y="468" width="3.5" height="92" rx="1"/>
+            <circle class="dot-acte" cx="426" cy="479" r="3.5"/>
+            <text class="name" x="319" y="493" text-anchor="middle">Jean Dussarps</text>
+            <text class="meta" x="319" y="512" text-anchor="middle">laboureur · recensé en 1921 (62 ans)</text>
+            <text class="meta" x="319" y="527" text-anchor="middle">né à Tilh le 19 juin 1858</text>
+            <text class="meta" x="319" y="542" text-anchor="middle">marié à Tilh le 5 août 1892</text>
           </g>
 
           <g class="tree-node" data-person="marie-sousleys" role="button" tabindex="0" aria-pressed="false" aria-label="Marie Sousleys, née à Pomarez le 31 juillet 1864">
-            <rect class="box" x="434" y="250" width="228" height="104" rx="2"/>
-            <rect class="accent-bar" x="434" y="250" width="3.5" height="104" rx="1"/>
-            <circle class="dot-acte" cx="651" cy="261" r="3.5"/>
-            <text class="name" x="548" y="279" text-anchor="middle">Marie Sousleys</text>
-            <text class="meta" x="548" y="298" text-anchor="middle">cultivatrice · recensée en 1921 (57 ans)</text>
-            <text class="meta" x="548" y="314" text-anchor="middle">née à Pomarez le 31 juillet 1864</text>
-            <text class="meta" x="548" y="330" text-anchor="middle">mariée à Tilh le 5 août 1892</text>
+            <rect class="box" x="479" y="468" width="236" height="92" rx="2"/>
+            <rect class="accent-bar" x="479" y="468" width="3.5" height="92" rx="1"/>
+            <circle class="dot-acte" cx="704" cy="479" r="3.5"/>
+            <text class="name" x="597" y="493" text-anchor="middle">Marie Sousleys</text>
+            <text class="meta" x="597" y="512" text-anchor="middle">cultivatrice · recensée en 1921 (57 ans)</text>
+            <text class="meta" x="597" y="527" text-anchor="middle">née à Pomarez le 31 juillet 1864</text>
+            <text class="meta" x="597" y="542" text-anchor="middle">mariée à Tilh le 5 août 1892</text>
           </g>
 
-          <!-- NIVEAU 4 -->
+          <!-- G4 (1900-1926 · Actes lus) -->
           <g class="tree-node" data-person="jean-1900" role="button" tabindex="0" aria-pressed="false" aria-label="Jean Dussarps, cultivateur, né à Tilh le 1er décembre 1900">
-            <rect class="box" x="160" y="400" width="228" height="98" rx="2"/>
-            <rect class="accent-bar" x="160" y="400" width="3.5" height="98" rx="1"/>
-            <circle class="dot-acte" cx="377" cy="411" r="3.5"/>
-            <text class="name" x="274" y="429" text-anchor="middle">Jean Dussarps</text>
-            <text class="meta" x="274" y="448" text-anchor="middle">cultivateur · signe en 1926</text>
-            <text class="meta" x="274" y="464" text-anchor="middle">né à Tilh le 1ᵉʳ décembre 1900</text>
-            <text class="meta" x="274" y="480" text-anchor="middle">fratrie : Irma, Louise, Louis</text>
+            <rect class="box" x="201" y="596" width="236" height="92" rx="2"/>
+            <rect class="accent-bar" x="201" y="596" width="3.5" height="92" rx="1"/>
+            <circle class="dot-acte" cx="426" cy="607" r="3.5"/>
+            <text class="name" x="319" y="621" text-anchor="middle">Jean Dussarps</text>
+            <text class="meta" x="319" y="640" text-anchor="middle">cultivateur · signe en 1926</text>
+            <text class="meta" x="319" y="655" text-anchor="middle">né à Tilh le 1ᵉʳ décembre 1900</text>
+            <text class="meta" x="319" y="670" text-anchor="middle">fratrie : Irma, Louise, Louis († 1898)</text>
           </g>
 
           <g class="tree-node" data-person="jeanne-gaits" role="button" tabindex="0" aria-pressed="false" aria-label="Jeanne Gaits, ménagère, née à Tilh le 27 septembre 1905">
-            <rect class="box" x="434" y="400" width="228" height="98" rx="2"/>
-            <rect class="accent-bar" x="434" y="400" width="3.5" height="98" rx="1"/>
-            <circle class="dot-acte" cx="651" cy="411" r="3.5"/>
-            <text class="name" x="548" y="429" text-anchor="middle">Jeanne Gaits</text>
-            <text class="meta" x="548" y="448" text-anchor="middle">ménagère · domiciliée à Tilh</text>
-            <text class="meta" x="548" y="464" text-anchor="middle">née à Tilh le 27 septembre 1905</text>
-            <text class="meta" x="548" y="480" text-anchor="middle">parents non identifiés</text>
+            <rect class="box" x="479" y="596" width="236" height="92" rx="2"/>
+            <rect class="accent-bar" x="479" y="596" width="3.5" height="92" rx="1"/>
+            <circle class="dot-acte" cx="704" cy="607" r="3.5"/>
+            <text class="name" x="597" y="621" text-anchor="middle">Jeanne Gaits</text>
+            <text class="meta" x="597" y="640" text-anchor="middle">ménagère · domiciliée à Tilh</text>
+            <text class="meta" x="597" y="655" text-anchor="middle">née à Tilh le 27 septembre 1905</text>
+            <text class="meta" x="597" y="670" text-anchor="middle">parents non identifiés</text>
           </g>
 
-          <!-- NIVEAU 5 -->
+          <!-- G3 (1926-2014 · Acte lu + Presse/Chancellerie) -->
           <g class="tree-node is-selected" data-person="georges-1926" role="button" tabindex="0" aria-pressed="true" aria-label="Georges Dussarps, 1926-2014, né à Tilh, marié à Saint-Girons">
-            <rect class="box" x="241" y="540" width="340" height="88" rx="2"/>
-            <rect class="accent-bar" x="241" y="540" width="4" height="88" rx="1"/>
-            <circle class="dot-acte" cx="569" cy="551" r="3.5"/>
-            <text class="name" x="411" y="570" text-anchor="middle">Georges Dussarps</text>
-            <text class="meta" x="411" y="589" text-anchor="middle">1926 — 2014 · Tilh → Saint-Girons-en-Béarn</text>
-            <text class="meta" x="411" y="606" text-anchor="middle">marié à Saint-Girons le 1ᵉʳ mai 1950</text>
+            <rect class="box" x="288" y="722" width="340" height="84" rx="2"/>
+            <rect class="accent-bar" x="288" y="722" width="4" height="84" rx="1"/>
+            <circle class="dot-acte" cx="616" cy="733" r="3.5"/>
+            <text class="name" x="458" y="749" text-anchor="middle">Georges Dussarps</text>
+            <text class="meta" x="458" y="768" text-anchor="middle">1926 — 2014 · Tilh → Saint-Girons-en-Béarn</text>
+            <text class="meta" x="458" y="785" text-anchor="middle">marié à Saint-Girons le 1ᵉʳ mai 1950</text>
           </g>
 
-          <!-- NIVEAU 6 -->
+          <!-- G2 (Non publiée) -->
           <g class="tree-node" data-person="gen-suivante" role="button" tabindex="0" aria-pressed="false" aria-label="Génération suivante, non publiée">
-            <rect class="box-unk" x="281" y="658" width="260" height="50" rx="2"/>
-            <rect class="accent-bar" x="281" y="658" width="3.5" height="50" rx="1"/>
-            <circle class="dot-inconnu" cx="530" cy="669" r="3.5"/>
-            <text class="meta" x="411" y="680" text-anchor="middle">génération suivante</text>
-            <text class="meta" x="411" y="695" text-anchor="middle">non publiée (personnes vivantes)</text>
+            <rect class="box-unk" x="328" y="836" width="260" height="50" rx="2"/>
+            <rect class="accent-bar" x="328" y="836" width="3.5" height="50" rx="1"/>
+            <circle class="dot-inconnu" cx="577" cy="847" r="3.5"/>
+            <text class="meta" x="458" y="858" text-anchor="middle">génération suivante</text>
+            <text class="meta" x="458" y="873" text-anchor="middle">non publiée (personnes vivantes)</text>
           </g>
         </svg>
       </div>
       <div class="tree-legend">
-        <span><i class="swatch acte"></i>Acte original lu</span>
-        <span><i class="swatch indexe"></i>Nom confirmé par index croisés</span>
-        <span><i class="swatch inconnu"></i>Non identifié ou non publié</span>
+        <span><i class="swatch-box acte"></i>Acte lu (G3–G7)</span>
+        <span><i class="swatch-box indexe"></i>Indexé — non vérifié sur acte (G8–G9)</span>
+        <span><i class="swatch-box inconnu"></i>Non identifié ou non publié</span>
       </div>
     </div>
 
@@ -1016,7 +1111,7 @@
 <!-- CHRONOLOGIE INTERACTIVE -->
 <section class="wrap" id="chronologie">
   <h2>La chronologie</h2>
-  <p class="sub">Quatre siècles, dix jalons. Cliquer une date affiche le détail de la pièce et sa source.</p>
+  <p class="sub">Quatre siècles, douze jalons. Cliquer une date affiche le détail de la pièce et sa source.</p>
 
   <div class="chrono-track" id="chrono-track" role="tablist" aria-label="Jalons chronologiques"></div>
   <div class="chrono-detail" id="chrono-detail" aria-live="polite"></div>
@@ -1129,7 +1224,7 @@
 <section class="wrap" id="branches">
   <h2>Branches parallèles et figures documentées</h2>
   <p class="sub">Foyers et individus repérés au cours de l'enquête, présentés à part de l'arbre direct.</p>
-  <p class="separation-notice"><b>Séparation stricte :</b> aucun acte ne relie ces personnes à la lignée directe d'Ossages–Tilh.</p>
+  <p class="separation-notice"><b>Séparation des dossiers :</b> ces cinq dossiers sont tenus distincts de la lignée directe ; seul le rameau des métayers d'Ossages (Petit Lahitte / Pierre Dessarps) est rattaché par cousinage germain grâce à l'indexation croisée (1781).</p>
 
   <div class="branches-grid">
     <details class="branch-card" open>
@@ -1171,8 +1266,13 @@
         <ul>
           <li><b>Jean de Sarps</b> (~1685–1742) : banquier à Paris et pourvoyeur de la Reine, marié à Marie-Thérèse Chauchet (contrat du 22 novembre 1710, AN <code>MC/LXV/172</code>) ; achète en <b>1720</b> la <b>caverie d'Arracq</b>, située à <b>Tilh même</b> (ancien canton d'Amou, actuels lieux-dits <i>Arracq</i> et <i>Moulin d'Arracq</i>, route d'Ossages).</li>
           <li><b>Jean-François Desarps d'Arracq</b> (~1720/21 – mort à <b>Tilh</b> le 17 juin 1784) : leur fils, marié à Charlotte de La Balle (1752), valet de chambre ordinaire du roi, correspondant de Condorcet et de l'Académie des sciences en 1783 pour un mémoire sur les écluses (Inventaire Condorcet, notice ID 306).</li>
-          <li><b>Jean-Louis de Sarps / Desarps</b> (né le <b>5 février 1769 à Versailles</b>, paroisse Notre-Dame — mort le <b>19 octobre 1824 à Melun</b>) : son fils. Il vend la caverie d'Arracq en <b>1803</b> pour 55 000 F, figure dans un dossier d'émigré aux Archives nationales (<code>F/7/5196/2</code>), puis est recensé à Dax en 1819 (<code>6 M 102</code>, 50 ans, directeur des contributions indirectes, épouse Marie Hippolyte Castellan, enfants Clémence, Anne Judith dite <b>Nancy</b> — mal indexée « Narcisse » en 1807 — et Auguste, officier). <span class="badge acte">Établi</span> Il est formellement identifié comme le <b>poète « M. Desarps »</b> (1810–1820), auteur de <i>Mon retour à Versailles, lieu de ma naissance</i> (<code>ark:/12148/bpt6k63714135</code>) et de l'<i>Épître en vers sur les emplois de finance</i> (<code>ark:/12148/bpt6k6371407f</code>) (abbé A. Degert, <i>Bulletin de la Société de Borda</i>, 1897, p. 1–16 ; BnF Catalogue général t. 38 ; AN <code>Y5126A</code>). Aucun lien généalogique n'est établi entre cette branche et la lignée directe d'Ossages–Tilh.</li>
+          <li><b>Jean-Louis de Sarps / Desarps</b> (né le <b>5 février 1769 à Versailles</b>, paroisse Notre-Dame — mort le <b>19 octobre 1824 à Melun</b>) : son fils. Il vend la caverie d'Arracq en <b>1803</b> pour 55 000 F, figure dans un dossier d'émigré aux Archives nationales (<code>F/7/5196/2</code>), puis est recensé à Dax en 1819 (<code>6 M 102</code>, 50 ans, directeur des contributions indirectes, épouse Marie Hippolyte Castellan, enfants Clémence, Anne Judith dite <b>Nancy</b> — mal indexée « Narcisse » en 1807 — et Auguste, officier). <span class="badge acte">Établi</span> Il est formellement identifié comme le <b>poète « M. Desarps »</b> (1810–1820), auteur de <i>Mon retour à Versailles, lieu de ma naissance</i> (<code>ark:/12148/bpt6k63714135</code>) et de l'<i>Épître en vers sur les emplois de finance</i> (<code>ark:/12148/bpt6k6371407f</code>) (abbé A. Degert, <i>Bulletin de la Société de Borda</i>, 1897, p. 1–16 ; BnF Catalogue général t. 38 ; AN <code>Y5126A</code>).</li>
         </ul>
+        <div class="dossier-note" style="margin:14px 0 0">
+          <p style="margin:0 0 6px"><span class="badge hypothese">Hypothèse</span> <b>Lien éventuel avec la lignée directe (non démontré) :</b></p>
+          <p style="margin:0 0 6px"><i>Indices favorables à une origine commune lointaine (XVII<sup>e</sup> siècle) :</i> la caverie d'Arracq est située à Tilh même, route d'Ossages — sur l'axe exact des deux villages de la lignée directe (Ossages 1752–1853, puis Tilh 1858–1926) ; le patronyme est concentré dans un rayon de 15 km ; l'achat d'Arracq en 1720 intervient alors que des <i>Desarps</i> sont attestés à Tilh dès 1681.</p>
+          <p style="margin:0"><i>Limites :</i> le dépouillement complet des 58 fiches de la généalogie descendante d'Arnaud Dessarps (1600–1694) établie par Cyril Delmas-Marsalet (CGL, 2016) n'établit aucun lien avec les métayers d'Ossages ; un nom de maison (<code>de Sarps</code>) peut aussi être porté par des foyers distincts ; le contrat de mariage parisien du 22 novembre 1710 (<code>AN MC/LXV/172</code>) reste à consulter.</p>
+        </div>
         <div class="branch-links">
           <a class="btn-link secondary" href="https://www.inventaire-condorcet.com/Inventaire/Personnes_institutions?ID=306" target="_blank" rel="noopener">Inventaire Condorcet (ID 306)</a>
           <a class="btn-link secondary" href="https://gallica.bnf.fr/ark:/12148/bpt6k63714135" target="_blank" rel="noopener">Gallica — Mon retour à Versailles</a>
@@ -1185,17 +1285,18 @@
       <summary>
         <div class="branch-title-wrap">
           <span class="branch-title">Les métayers d'Ossages et le foyer Pierre Dessarps</span>
-          <span class="branch-period">1819–1921</span>
+          <span class="branch-period">1781–1921</span>
         </div>
         <div class="branch-right">
           <span class="badge acte">Acte lu</span>
-          <span class="badge indexe">Indexé</span>
+          <span class="badge indexe">Cousinage établi (index)</span>
           <span class="branch-chev" aria-hidden="true">▾</span>
         </div>
       </summary>
       <div class="branch-body">
         <p>Ossages constitue le premier réservoir rural du nom dans l'index des recensements des Landes : <b>42 Dessarps</b> en 1819 (<code>6 M 105</code>, répartis comme <i>colons</i> sur six domaines : le Guinlé, le Tolou, le Petit Lahitte, Lescloupé, Saint-Alaudy et le Cammas) et <b>52 individus au total</b> de 1819 à 1936, tous orthographiés <i>Dessarps</i>.</p>
-        <p>Un siècle plus tard, au recensement de Tilh de 1921 (<code>6 M 176</code>, pages 36–37, ménage n° 50), un autre foyer du village atteste la circulation entre les trois communes : <b>Pierre Dessarps</b> (71 ans, né à Ossages), son fils Jean-Léon (35 ans, né à Ossages) et sa belle-fille née à <b>Bonnut</b>. Fausse piste écartée : les deux <i>Pierre Dessarps</i> nés à Ossages (1849 et 1850, index Bas Adour) sont fils d'un autre Jean Dessarps × Catherine Tastet — Pierre (71 ans en 1921 à Tilh) n'est donc pas le frère de Jean Dussarps (1858).</p>
+        <p><b>Cousinage germain établi (indexation croisée) :</b> la remontée à Ossages rattache directement le foyer de Pierre Dessarps à la lignée directe via le couple <b>Jean Pierre Desarps (1753) × Marie Dutilh</b> (mariés en février 1781 à Ossages, colons au Petit Lahitte en 1819). Leur fils <b>Jean (né en 1782)</b>, colon au Tolou et époux de Françoise Bergès, est l'ancêtre direct de Jean Dussarps (1815–1895) × Jeanne Victor ; leur autre fils <b>Jean (né en 1786)</b>, colon au Petit Lahitte et époux de Marguerite Guichemerre, est le père de <b>Jean Dessarps × Catherine Tastet</b> (mariés en 1842) et le grand-père de <b>Pierre Dessarps</b> (né en 1850 à Ossages).</p>
+        <p>Un siècle plus tard, au recensement de Tilh de 1921 (<code>6 M 176</code>, pages 36–37, ménage n° 50), ce même <b>Pierre Dessarps</b> (71 ans, né à Ossages) vit au village avec son fils Jean-Léon (35 ans, né à Ossages) et sa belle-fille née à <b>Bonnut</b> : il n'était pas le frère de Jean Dussarps (né en 1858, ménage n° 31), mais son cousin issu de germain.</p>
         <div class="branch-links">
           <button type="button" class="btn-link" data-jump-doc="16">Voir Tilh 1921 (ménage 50) dans la liseuse</button>
           <a class="btn-link secondary" href="registres.html#6M176-1921">Ouvrir le registre 6 M 176</a>
@@ -1244,17 +1345,17 @@
   </div>
 </section>
 
-<!-- LISEUSE (18 DOCUMENTS CONSERVÉS + FILTRES + SÉLECTEUR RAPIDE) -->
+<!-- LISEUSE (22 DOCUMENTS CONSERVÉS + FILTRES + SÉLECTEUR RAPIDE) -->
 <section class="wrap" id="liseuse">
   <h2>La liseuse</h2>
-  <p class="sub">Dix-huit documents d'archives, dans l'ordre de l'enquête. Flèches du clavier pour feuilleter ; un clic sur la vue l'agrandit en plein écran.</p>
+  <p class="sub">Vingt-deux documents d'archives, dans l'ordre de l'enquête. Flèches du clavier pour feuilleter ; un clic sur la vue l'agrandit en plein écran.</p>
 
   <div class="reader">
     <div class="reader-filters" role="group" aria-label="Filtrer les documents par lieu">
       <div class="filter-pills" id="doc-filters">
-        <button type="button" class="filter-btn is-active" data-doc-filter="all" aria-pressed="true">Tous (18)</button>
+        <button type="button" class="filter-btn is-active" data-doc-filter="all" aria-pressed="true">Tous (22)</button>
         <button type="button" class="filter-btn" data-doc-filter="bearn" aria-pressed="false">Béarn (5)</button>
-        <button type="button" class="filter-btn" data-doc-filter="tilh" aria-pressed="false">Tilh (12)</button>
+        <button type="button" class="filter-btn" data-doc-filter="tilh" aria-pressed="false">Tilh (16)</button>
         <button type="button" class="filter-btn" data-doc-filter="riviere" aria-pressed="false">Rivière (1)</button>
       </div>
     </div>
@@ -1284,7 +1385,7 @@
     <div class="reader-foot">
       <p class="reader-cap" id="cap"><b>GG 1, vue 7</b> — <b>Saint-Girons-en-Béarn, 1729.</b> Registre paroissial : sépultures et baptêmes Desarps.</p>
       <p class="reader-side">
-        <span class="reader-count" id="count" aria-live="polite">1 / 18</span>
+        <span class="reader-count" id="count" aria-live="polite">1 / 22</span>
         <a class="reader-src" id="src" href="https://earchives.le64.fr/archives-en-ligne/ark:/81221/r27274z08rqhpk/f7"
            target="_blank" rel="noopener">Voir à la source</a>
         <a class="reader-src" id="reg" href="registres.html" hidden>Ouvrir le registre</a>
@@ -1296,7 +1397,7 @@
     <div class="thumb-strip" id="thumb-strip" role="list" aria-label="Sélecteur rapide des documents"></div>
 
     <div class="reader-inventory" id="inventory" aria-hidden="true"></div>
-    <p class="more"><a href="registres.html">Feuilleter les registres complets (6 collections, 628 vues)</a></p>
+    <p class="more"><a href="registres.html">Feuilleter les registres complets (8 collections, 837 vues)</a></p>
   </div>
 </section>
 
@@ -1307,32 +1408,24 @@
   <div class="cards">
     <div class="miss">
       <div class="miss-head">
-        <h3>Les origines à Ossages et le mariage Dussarps × Victor</h3>
-        <span class="badge inconnu">Non numérisé</span>
+        <h3>Jeanne Victor et Maslacq</h3>
+        <span class="badge inconnu">AD64 / AD40</span>
       </div>
-      <p><code>4 E 214/6</code>, naissances d'Ossages 1832–1869 (naissance de Marguerite Dessarps le
-      22 juillet 1853, indexée au Bas Adour sous la mère Jeanne Victor), et <code>4 E 214/8</code>,
-      mariages d'Ossages 1832–1869 ; à défaut, <code>4 E 316/10</code>, mariages de Tilh 1850–1869.
-      Ces registres antérieurs à 1870 ne sont pas en ligne aux AD40 (consultation en salle de
-      lecture ou demande par correspondance).</p>
+      <p>Son décès est désormais établi à Tilh le 8 novembre 1915 à 92 ans (<code>4 E 316/23</code>, vue 36, acte n° 30), la situant née vers 1822–1823 à <b>Maslacq (Basses-Pyrénées)</b>, fille de feu Pierre Victor et feue Marie Rey. Restent à relever son acte de naissance (~1822) et le mariage <i>Pierre Victor × Marie Rey</i> à Maslacq (AD64), ainsi que son mariage avec Jean Dussarps avant juillet 1853 (<code>4 E 214/8</code> à Ossages ou <code>4 E 316/10</code> à Tilh, non numérisés aux AD40).</p>
     </div>
     <div class="miss">
       <div class="miss-head">
         <h3>Les parents de Jeanne Gaits</h3>
-        <span class="badge inconnu">Mairie</span>
+        <span class="badge inconnu">Mairie / AD40</span>
       </div>
-      <p>Acte de mariage de Georges Dussarps à Saint-Girons-en-Béarn, le 1<sup>er</sup> mai 1950,
-      librement communicable depuis 2025 (délai de 75 ans) : mairie de Saint-Girons-en-Béarn ou
-      registre d'état civil déposé aux AD64 ; complément sur l'acte de naissance de Jeanne Gaits à Tilh (27 septembre 1905, <code>4 E 316/17</code>).</p>
+      <p>Acte de mariage de Georges Dussarps à Saint-Girons-en-Béarn le 1<sup>er</sup> mai 1950 (librement communicable depuis 2025, mairie de Saint-Girons-en-Béarn ou AD64), ou mariage de Jean Dussarps et Jeanne Gaits à Tilh dans <code>4 E 316/24</code> (1922–1927), complété par l'acte de naissance de Jeanne Gaits du 27 septembre 1905 (<code>4 E 316/17</code>).</p>
     </div>
     <div class="miss">
       <div class="miss-head">
-        <h3>La forme « de Sarps » et le lien Béarn–Landes</h3>
-        <span class="badge hypothese">Non relié</span>
+        <h3>Jonction avant 1752 à Ossages et lien avec Arracq</h3>
+        <span class="badge hypothese">Non tranché</span>
       </div>
-      <p>À Tilh, un même acte de 1690 est indexé « SARPS (de) Jeanne » et « DESARPS Jeanne » ; un
-      foyer est attesté à Bonnut de 1693 à 1990, et un mariage <i>Desarps Pierre × Sousleis Catherine</i>
-      figure à Tilh en 1780. Aucun acte ne relie encore ces branches à la lignée de 1853–1858.</p>
+      <p>Deux actes paroissiaux d'Ossages (AD40, <code>1 MiEC 214</code>) trancheraient la 10<sup>e</sup> génération : le mariage du 12 février 1752 (<i>Bernard Dessarps × Françoise Guichemerre</i>, non filiatif dans l'index) et la sépulture du 4 décembre 1725 (<i>Bernard Desarps</i>, seize jours après le baptême du fils de Pierre de Sarps × Jeanne Labaste). En parallèle, le contrat de mariage parisien <code>AN MC/LXV/172</code> (22 novembre 1710) reste à consulter pour la branche d'Arracq.</p>
     </div>
   </div>
 </section>
@@ -1346,6 +1439,8 @@
     <dt>4 E 316/10</dt><dd>Mariages de Tilh, 1850–1869 — Archives départementales des Landes (non numérisé aux AD40)</dd>
     <dt>4 E 316/17</dt><dd>Naissances de Tilh, 1890–1909 — Archives départementales des Landes</dd>
     <dt>4 E 316/19</dt><dd>Mariages de Tilh, 1890–1909 — Archives départementales des Landes</dd>
+    <dt>4 E 316/20</dt><dd>Décès de Tilh, 1890–1909 — Archives départementales des Landes (dépouillé intégralement, 133 vues)</dd>
+    <dt>4 E 316/23</dt><dd>Décès de Tilh, 1910–1921 — Archives départementales des Landes (dépouillé intégralement, 76 vues)</dd>
     <dt>4 E 316/24</dt><dd>Registre d'état civil de Tilh, 1922–1927 — Archives départementales des Landes</dd>
     <dt>6 M 86</dt><dd>Recensement de population de Rivière-Saas-et-Gourby, 1807 — Archives départementales des Landes</dd>
     <dt>6 M 102</dt><dd>Recensement de population de Dax, 1819 — Archives départementales des Landes</dd>
@@ -1368,7 +1463,7 @@
   'use strict';
 
   /* =========================================================================
-     1. LES DIX-HUIT DOCUMENTS DE LA LISEUSE (source de vérité unique)
+     1. LES VINGT-DEUX DOCUMENTS DE LA LISEUSE (source de vérité unique)
      ========================================================================= */
   const DOCS = [
     {
@@ -1568,158 +1663,332 @@
       legende: "<b>Rivière-Saas-et-Gourby, 1807.</b> Ménage n° 205 : <b>Bernard Dussarps</b>, 44 ans, laboureur, « vigneron métayer de Jean Darricau », <b>entré dans la commune deux ans plus tôt</b>. Avec Jeanne, 30 ans, et trois enfants : Iroise (8), Fabien (3), Jeanne (1).",
       registre: '6M86-1807',
       lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
+    },
+    {
+      src: 'archives/4E316-20/f041.jpg',
+      thumb: 'archives/4E316-20/thumb/t041.jpg',
+      groupe: 'tilh',
+      titreCourt: '1895 · Décès Jean',
+      registre: '4E316-20',
+      alt: "Acte n° 12, décès de Jean Dussarps, 23 juillet 1895, Tilh",
+      cote: '4 E 316/20, vue 41',
+      legende: "<b>Tilh, 23 juillet 1895.</b> Acte n° 12 — décès de Jean Dussarps, 75 ans, natif d'Ossages, époux de Jeanne Victor, fils de feu Jean Dussarps et feue Françoise Bergès.",
+      lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
+    },
+    {
+      src: 'archives/4E316-20/f061.jpg',
+      thumb: 'archives/4E316-20/thumb/t061.jpg',
+      groupe: 'tilh',
+      titreCourt: '1898 · Décès Louis',
+      registre: '4E316-20',
+      alt: "Acte n° 9, décès de Louis Dussarps, 6 septembre 1898, Tilh",
+      cote: '4 E 316/20, vue 61',
+      legende: "<b>Tilh, 6 septembre 1898.</b> Acte n° 9 — décès de Louis Dussarps, 1 an et 13 jours (maison Andelucq-du-haut), fils de Jean Dussarps et Marie Sousleys.",
+      lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
+    },
+    {
+      src: 'archives/4E316-20/f092.jpg',
+      thumb: 'archives/4E316-20/thumb/t092.jpg',
+      groupe: 'tilh',
+      titreCourt: '1903 · J.-B. Sousleys',
+      registre: '4E316-20',
+      alt: "Acte n° 2, décès de Jean-Baptiste Sousleys, 12 janvier 1903, Tilh",
+      cote: '4 E 316/20, vue 92',
+      legende: "<b>Tilh, 12 janvier 1903.</b> Acte n° 2 — décès de Jean-Baptiste Sousleys, 77 ans, natif de Poyartin, veuf d'Anne Duboy, fils de feu Jean Sousleys et feue Jeanne Lapeyre.",
+      lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
+    },
+    {
+      src: 'archives/4E316-23/f036.jpg',
+      thumb: 'archives/4E316-23/thumb/t036.jpg',
+      groupe: 'tilh',
+      titreCourt: '1915 · Jeanne Victor',
+      registre: '4E316-23',
+      alt: "Acte n° 30, décès de Jeanne Victor, 8 novembre 1915, Tilh",
+      cote: '4 E 316/23, vue 36',
+      legende: "<b>Tilh, 8 novembre 1915.</b> Acte n° 30 — décès de Jeanne Victor, 92 ans, née à Maslacq (Basses-Pyrénées), veuve de Jean-Pierre Dussarps, fille de feu Pierre Victor et feue Marie Rey.",
+      lien: 'https://archives.landes.fr/faire-une-recherche/archives-numerisees/etat-civil'
     }
   ];
 
   const plain = s => s.replace(/<\/?[bi]>/g, '');
 
   /* =========================================================================
-     2. FICHES DÉTAILLÉES DE L'ARBRE (6 niveaux, faits strictement vérifiés)
+     2. FICHES DÉTAILLÉES DE L'ARBRE (9 générations, 1752-2014)
      ========================================================================= */
   const BADGE_LABELS = {
     acte: 'Acte lu',
     indexe: 'Indexé',
     presse: 'Presse / Chancellerie',
     hypothese: 'Hypothèse',
+    'indexe-hypothese': 'Indexé / Hypothèse',
     inconnu: 'Non identifié'
   };
 
   const PERSONS = {
-    'unk-dussarps': {
-      gen: 'Niveau I · Ascendance Dussarps',
-      status: 'inconnu',
-      name: 'Parents de Jean Dussarps',
-      dates: 'Non identifiés',
+    'bernard-1752': {
+      gen: 'G9 · 1752 · Ossages (Landes)',
+      status: 'indexe',
+      name: 'Bernard Dessarps × Françoise Guichemerre',
+      dates: 'Mariés le 12 février 1752 à Ossages',
       rows: [
-        { k: 'Fils attesté', v: 'Jean Dussarps, laboureur domicilié à Tilh, vivant en 1892.', s: 'acte' },
-        { k: 'Piste géographique', v: 'Ossages (naissance de Marguerite Dessarps en 1853) et Tilh (naissance de Jean en 1858).', s: 'indexe' }
+        { k: 'Mariage', v: 'Ossages, 12 février 1752 (index Généalogie du Bas Adour, xid=252517 ; acte non filiatif dans la table).', s: 'indexe' },
+        { k: 'Enfants indexés à Ossages', v: 'Jean Pierre (baptisé le 10 août 1753, lignée directe), enfant anonyme (7 août 1755) et Jean (30 août 1758).', s: 'indexe' },
+        { k: 'Origine probable (épouse)', v: 'Françoise de Guichemerre, baptisée le 23 décembre 1728 à Ossages (xid=1000634), fille de Bernard Guichemerre.', s: 'hypothese' },
+        { k: 'Hypothèse G10 (non tranchée)', v: 'Dans la table des baptêmes d\'Ossages (1717–1745), le seul Bernard relevé est « SARPS (DE) Bernard » le 18 novembre 1725 (fils de Pierre de Sarps et Jeanne Labaste). Toutefois, une sépulture « DESARPS Bernard » a lieu le 4 décembre 1725 (seize jours plus tard) et l\'année 1723 manque aux registres paroissiaux : le lien ne peut être tranché sans l\'acte de mariage de 1752.', s: 'hypothese' }
       ],
-      note: "Les registres d'Ossages et de Tilh antérieurs à 1870 ne sont pas numérisés aux Archives départementales des Landes.",
-      missing: "L'acte de mariage Dussarps × Victor (4 E 214/8 à Ossages ou 4 E 316/10 à Tilh) et l'acte de naissance de Marguerite (4 E 214/6) donneraient leurs noms.",
+      note: "Plus ancienne génération atteinte sur la lignée paternelle par croisement des tables de Généalogie du Bas Adour ; non encore vérifiée sur registre original.",
+      missing: "L'acte de mariage du 12 février 1752 et la sépulture du 4 décembre 1725 à Ossages (AD40, registres paroissiaux 1 MiEC 214) pour vérifier les parents de Bernard.",
       docs: [],
       regs: []
     },
-    'unk-sousleys': {
-      gen: 'Niveau I · Ascendance Sousleys',
-      status: 'inconnu',
-      name: 'Parents de Jean Sousleys',
-      dates: 'Non identifiés',
+    'jean-pierre-1753': {
+      gen: 'G8 · 1753–1825 · Branche Dussarps (Ossages)',
+      status: 'indexe',
+      name: 'Jean Pierre Desarps × Marie Dutilh',
+      dates: 'b. 10 août 1753, Ossages — † prob. 2 juin 1825, Ossages',
       rows: [
-        { k: 'Fils attesté', v: 'Jean Sousleys, laboureur domicilié à Tilh, vivant en 1892.', s: 'acte' },
-        { k: 'Ancienneté locale', v: 'Famille Sousleys / Sousleis relevée à Tilh dès 1628 (22 actes dans l\'index du Bas Adour).', s: 'indexe' }
+        { k: 'Baptême & filiation', v: 'Jean Pierre Dessarps, baptisé le 10 août 1753 à Ossages (xid=965926), fils de Bernard Dessarps et Françoise Guichemerre.', s: 'indexe' },
+        { k: 'Mariage', v: 'Février 1781 à Ossages (xid=250949), avec Marie Dutilh, fille d\'Arnaud Dutilh (probablement baptisée à Habas le 22 février 1761, fille d\'Arnaud Dutilh × Catherine Cazenave).', s: 'indexe' },
+        { k: 'Recensement 1819', v: 'Colon au domaine du Petit Lahitte à Ossages (6 M 105, 62 ans déclarés), avec Marie Dutilh (56 ans) et leurs enfants.', s: 'indexe' },
+        { k: 'Décès probable', v: '2 juin 1825 à Ossages (xid=639298, non filiatif dans l\'index ; attribué au grand-père puisque son petit-fils Jean Pierre né en 1818 vit à Habas jusqu\'en 1904).', s: 'hypothese' },
+        { k: 'Descendance & cousinage germain', v: 'Six enfants nés à Ossages, dont Jean (né le 8 février 1782, lignée directe au Tolou) et son frère cadet Jean (né le 27 avril 1786, époux de Marguerite Guichemerre au Petit Lahitte, décédé en 1855) — ce second fils est l\'ancêtre de Jean Dessarps × Catherine Tastet et de Pierre Dessarps (~1850, recensé à Tilh en 1921), établissant un cousinage germain entre les deux rameaux.', s: 'indexe' }
       ],
-      note: "La branche Sousleys circule entre Tilh et Pomarez (lieu de naissance de Marie en 1864).",
-      missing: "Le mariage de Jean Sousleys avec Anne Duboy (avant 1864, Pomarez ou Tilh) reste à consulter sur registre.",
+      note: "Filiation établie par requêtes croisées sur les tables du mariage de 1806 et des baptêmes d'Ossages ; à confirmer sur l'acte de 1781.",
+      missing: "L'acte de mariage de février 1781 à Ossages (AD40) pour confirmer sur original les parents des deux époux.",
+      docs: [{ idx: 16, label: 'Tilh 1921 (rameau cousin)' }],
+      regs: [{ href: 'registres.html#6M176-1921', label: 'Registre 6 M 176' }]
+    },
+    'pierre-berges-1773': {
+      gen: 'G8 · 1773 · Branche Bergès (Ossages)',
+      status: 'indexe',
+      name: 'Pierre Bergès × Marie Daubagna',
+      dates: 'Mariés le 23 février 1773 à Ossages',
+      rows: [
+        { k: 'Mariage', v: '23 février 1773 à Ossages (xid=250898) : Pierre Bergès (fils de Pierre Bergès) et Marie Daubagna.', s: 'indexe' },
+        { k: 'Enfants indexés à Ossages', v: 'Jean Baptiste (26 février 1778), Françoise (25 avril 1784, lignée directe) et Jean (14 août 1788 – † 18 septembre 1855 à Bayonne).', s: 'indexe' },
+        { k: 'Piste G9 côté Daubagna', v: 'Marie Daubagna correspond à la baptisée du 14 octobre 1748 à Ossages (xid=965750), fille de François Daubagna et Catherine Bertière (mariés le 2 mars 1745 à Ossages).', s: 'hypothese' }
+      ],
+      note: "Parents de Françoise Bergès, identifiés par croisement des tables de Généalogie du Bas Adour sur le mariage de 1806.",
+      missing: "L'acte de mariage du 23 février 1773 à Ossages (AD40) pour distinguer Pierre Bergès parmi quatre homonymes baptisés entre 1735 et 1749.",
       docs: [],
       regs: []
+    },
+    'bertrand-sousleys-1777': {
+      gen: 'G8 · 1777 · Branche Sousleys (Bonnut, 64)',
+      status: 'indexe',
+      name: 'Bertrand Sousleys × Marthe Dandrèbe',
+      dates: 'Mariés en 1777 à Bonnut (Pyrénées-Atlantiques)',
+      rows: [
+        { k: 'Mariage', v: '1777 à Bonnut (base Gen&O), sous la graphie « Danduebe » [Dandrèbe].', s: 'indexe' },
+        { k: 'Filiation G8 → G7', v: 'Nommés comme parents sur l\'acte de décès de leur fils Jean Sousleys le 31 juillet 1846 à Pomarez (index Bas Adour, xid=874033).', s: 'indexe' },
+        { k: 'Fratrie à Bonnut (1778–1797)', v: 'Neuf enfants relevés à Bonnut, dont Pascal (1780, marié en 1810 sous le nom de maison « Sousleys Arnautou ») et trois fils prénommés Jean (1782, 1789 et 1792).', s: 'indexe' },
+        { k: 'Piste G9 à Bonnut', v: 'Mariage en 1752 de Pierre Sousleinx Arnauton et Jeanne Ducasse (naissance d\'un Bertrand Sousleis en 1754), appuyé par le maintien du nom de maison béarnais Arnauton / Arnautou.', s: 'hypothese' }
+      ],
+      note: "Rattache l'ascendance maternelle Sousleys à la commune béarnaise de Bonnut, à dix kilomètres de Tilh.",
+      missing: "L'acte de mariage de 1777 à Bonnut (AD64) et l'acte de décès de 1846 à Pomarez (AD40) pour trancher l'année de naissance exacte de leur fils Jean.",
+      docs: [],
+      regs: []
+    },
+    'jean-desarps-1782': {
+      gen: 'G7 · 1782–ap. 1819 · Branche Dussarps (Ossages)',
+      status: 'acte',
+      name: 'Jean Desarps / Dessarps',
+      dates: 'Né le 8 février 1782 à Ossages · colon au Tolou en 1819',
+      rows: [
+        { k: 'Filiation prouvée (G7 → G6)', v: 'Nommé comme père défunt (« feu Dussarps Jean ») sur l\'acte de décès de son fils Jean Dussarps le 23 juillet 1895 à Tilh (4 E 316/20, vue 41, acte n° 12).', s: 'acte' },
+        { k: 'Naissance & mariage', v: 'Né le 8 février 1782 à Ossages (xid=956744, fils de Jean Pierre Desarps et Marie Dutilh ; réserve sur l\'année 1783 manquante aux registres) ; marié le 28 juin 1806 à Ossages avec Françoise Bergès (xid=247568).', s: 'indexe' },
+        { k: 'Profession & domicile', v: 'Colon au domaine du Tolou à Ossages au recensement de 1819 (6 M 105, 36 ans déclarés).', s: 'indexe' },
+        { k: 'Fratrie de ses 6 enfants (Ossages)', v: 'Pierre (15 août – 3 septembre 1807), Marie (30 juin 1809), Françoise (11 décembre 1810), Catherine (4 mars 1813), Jean (19 octobre 1815, lignée directe) et Jean Pierre (17 octobre 1818 – marié à Habas en 1864 avec Jeanne Barère, décédé à Habas le 16 mars 1904).', s: 'indexe' }
+      ],
+      note: "Son décès n'apparaît pas dans les communes couvertes par Généalogie du Bas Adour après 1819 : le couple a probablement quitté Ossages pour une commune limitrophe.",
+      missing: "L'acte de mariage du 28 juin 1806 à Ossages (date de naissance exacte) et son décès (à vérifier via le mariage de son fils Jean Pierre à Habas en 1864).",
+      docs: [{ idx: 18, label: 'Décès Jean Dussarps 1895' }],
+      regs: [{ href: 'registres.html#4E316-20', label: 'Registre 4 E 316/20' }]
+    },
+    'francoise-berges-1784': {
+      gen: 'G7 · 1784–ap. 1819 · Branche Bergès (Ossages)',
+      status: 'acte',
+      name: 'Françoise Bergès / Bergé',
+      dates: 'Baptisée le 25 avril 1784 à Ossages · recensée au Tolou en 1819',
+      rows: [
+        { k: 'Filiation prouvée (G7 → G6)', v: 'Nommée comme mère défunte (« feue Bergès Françoise ») sur l\'acte de décès de son fils Jean Dussarps le 23 juillet 1895 à Tilh (4 E 316/20, vue 41, acte n° 12).', s: 'acte' },
+        { k: 'Baptême & parents', v: 'Baptisée le 25 avril 1784 à Ossages (xid=956793), fille de Pierre Bergès et Marie Daubagna.', s: 'indexe' },
+        { k: 'Union & descendance', v: 'Mariée le 28 juin 1806 à Ossages avec Jean Desarps (xid=247568) ; mère de six enfants nés à Ossages entre 1807 et 1818.', s: 'indexe' }
+      ],
+      note: "Recensée au Tolou à Ossages en 1819 (6 M 105) ; ses deux frères relevés à Ossages sont Jean Baptiste (1778) et Jean (1788 – † 1855 à Bayonne).",
+      missing: "Son acte de mariage du 28 juin 1806 à Ossages et sa date et commune de décès après 1819.",
+      docs: [{ idx: 18, label: 'Décès Jean Dussarps 1895' }],
+      regs: [{ href: 'registres.html#4E316-20', label: 'Registre 4 E 316/20' }]
+    },
+    'pierre-victor-g7': {
+      gen: 'G7 · Branche Victor (Maslacq, 64)',
+      status: 'acte',
+      name: 'Pierre Victor × Marie Rey',
+      dates: 'Décédés avant le 8 novembre 1915 · origine Maslacq (Basses-Pyrénées)',
+      rows: [
+        { k: 'Filiation prouvée (G7 → G6)', v: 'Nommés comme parents défunts (« fille de feu Pierre Victor et de feue Marie Rey ») sur l\'acte de décès de leur fille Jeanne Victor le 8 novembre 1915 à Tilh (4 E 316/23, vue 36, acte n° 30).', s: 'acte' },
+        { k: 'Localisation', v: 'Leur fille Jeanne est déclarée née à Maslacq (Basses-Pyrénées, canton de Lagor, arrondissement d\'Orthez) vers 1822–1823.', s: 'acte' }
+      ],
+      note: "Filiation révélée par le dépouillement intégral du registre des décès de Tilh 1910–1921 (4 E 316/23, vue 36), qui lève le mystère sur l'origine du patronyme Victor.",
+      missing: "Leur acte de mariage, leurs dates de naissance et de décès, ainsi que l'acte de naissance de Jeanne Victor (~1822) dans les registres de Maslacq (AD64).",
+      docs: [{ idx: 21, label: 'Décès Jeanne Victor 1915' }],
+      regs: [{ href: 'registres.html#4E316-23', label: 'Registre 4 E 316/23' }]
+    },
+    'jean-sousleys-g7': {
+      gen: 'G7 · † 1846 / † 1858 · Branche Sousleys (Pomarez)',
+      status: 'acte',
+      name: 'Jean Sousleys × Jeanne Lapeyre',
+      dates: 'Jean † 31 juillet 1846 · Jeanne † 4 novembre 1858 (Pomarez)',
+      rows: [
+        { k: 'Filiation prouvée (G7 → G6)', v: 'Nommés comme parents défunts (« fils de feu Sousleys Jean et de feue Lapeyre Jeanne ») sur l\'acte de décès de Jean-Baptiste Sousleys le 12 janvier 1903 à Tilh (4 E 316/20, vue 92, acte n° 2).', s: 'acte' },
+        { k: 'Décès à Pomarez', v: 'Jean Sousleys décède le 31 juillet 1846 à Pomarez (xid=874033, fils de Bertrand Sousleys et Marthe Dandrèbe) ; Jeanne Lapeyre décède le 4 novembre 1858 à Pomarez (xid=887758).', s: 'indexe' },
+        { k: 'Parcours & descendance', v: 'Jean est l\'un des trois fils prénommés Jean nés à Bonnut (1782, 1789 ou 1792). Le couple réside à Poyartin vers 1825 (naissance de Jean-Baptiste) puis s\'établit à Pomarez avant 1846 (où sont aussi relevées leurs filles Marie et Jeanne).', s: 'indexe' }
+      ],
+      note: "Le croisement entre l'acte de décès de 1903 à Tilh et les tables de Pomarez établit à la fois la 7e génération sur acte lu et l'ouverture vers Bonnut en 1777.",
+      missing: "Les actes de décès de 1846 et 1858 à Pomarez (âge exact de Jean et parents de Jeanne Lapeyre) ainsi que leur mariage avant ~1825 (Poyartin, absent des index libres).",
+      docs: [{ idx: 20, label: 'Décès J.-B. Sousleys 1903' }],
+      regs: [{ href: 'registres.html#4E316-20', label: 'Registre 4 E 316/20' }]
     },
     'jean-dussarps-sr': {
-      gen: 'Niveau II · Lignée paternelle',
+      gen: 'G6 · 1815–1895 · Lignée paternelle',
       status: 'acte',
       name: 'Jean Dussarps',
-      dates: 'Vivant le 5 août 1892 · domicilié à Tilh',
+      dates: '19 octobre 1815, Ossages — 23 juillet 1895, Tilh',
       rows: [
-        { k: 'Profession & domicile', v: 'Laboureur, domicilié à Tilh, présent et consentant au mariage de son fils en 1892.', s: 'acte' },
-        { k: 'Union', v: 'Époux de Jeanne Victor, laboureuse à Tilh.', s: 'acte' },
-        { k: 'Enfants attestés', v: 'Marguerite Dessarps (née à Ossages le 22 juillet 1853, index Bas Adour) et Jean Dussarps (né à Tilh le 19 juin 1858).', s: 'indexe' }
+        { k: 'Décès (acte lu)', v: 'Décédé le 23 juillet 1895 à 4 h à Tilh, maison « Andeluc-du-bec », 75 ans déclarés, laboureur, natif d\'Ossages, époux de Jeanne Victor, fils de feu Jean Dussarps et de feue Françoise Bergès (4 E 316/20, vue 41, acte n° 12).', s: 'acte' },
+        { k: 'Naissance identifiée', v: '19 octobre 1815 à Ossages (xid=941833, recensé à 3 ans au Tolou en 1819). Son frère cadet Jean Pierre (né le 17 octobre 1818) s\'est marié à Habas en 1864 et y est décédé en 1904, ce qui l\'écarte.', s: 'indexe' },
+        { k: 'Union & présence à Tilh', v: 'Époux de Jeanne Victor (vivante en 1895) ; laboureur présent et consentant au mariage de son fils Jean le 5 août 1892 à Tilh (4 E 316/19, vue 30).', s: 'acte' },
+        { k: 'Enfants attestés', v: 'Marguerite Dessarps (née à Ossages le 22 juillet 1853, index Bas Adour ; mariée à Tilh en 1879) et Jean Dussarps (né à Tilh le 19 juin 1858).', s: 'indexe' }
       ],
-      note: "Premier des trois « Jean Dussarps » successifs de la lignée (père, fils de 1858 et petit-fils de 1900). En 1853, le couple résidait à Ossages sous la graphie Dessarps avant de s'établir à Tilh.",
-      missing: "Ses dates et lieux de naissance et de décès, ainsi que les noms de ses parents (registres antérieurs à 1870 non en ligne aux AD40).",
-      docs: [{ idx: 6, label: 'Acte de mariage 1892' }],
-      regs: [{ href: 'registres.html#4E316-19', label: 'Registre 4 E 316/19' }]
+      note: "Premier des trois « Jean Dussarps » successifs (1815, 1858, 1900). L'âge de « 75 ans » déclaré en 1895 par deux voisins (Pierre Galin et Jean Lagelouze) correspond à un arrondissement courant de quatre ans par rapport à 1815 (79 ans et 9 mois).",
+      missing: "L'acte de naissance de Marguerite (22 juillet 1853, Ossages, 4 E 214/6) pour vérifier son âge exact (37 ans) et son mariage avec Jeanne Victor (antérieur à juillet 1853).",
+      docs: [
+        { idx: 18, label: 'Décès 1895 (vue 41)' },
+        { idx: 6, label: 'Mariage du fils 1892' }
+      ],
+      regs: [
+        { href: 'registres.html#4E316-20', label: 'Registre 4 E 316/20' },
+        { href: 'registres.html#4E316-19', label: 'Registre 4 E 316/19' }
+      ]
     },
     'jeanne-victor': {
-      gen: 'Niveau II · Lignée paternelle',
-      status: 'indexe',
+      gen: 'G6 · ~1822–1915 · Lignée paternelle',
+      status: 'acte',
       name: 'Jeanne Victor',
-      dates: 'Vivante le 5 août 1892 · domiciliée à Tilh',
+      dates: '~1822–1823, Maslacq (64) — 8 novembre 1915, Tilh (92 ans)',
       rows: [
-        { k: 'Profession & domicile', v: 'Laboureuse, domiciliée à Tilh, présente et consentante au mariage de 1892.', s: 'acte' },
-        { k: 'Orthographe du nom', v: 'Confirmée « Victor » par deux index indépendants : FamilySearch (naissances 1858, mariage 1879) et Généalogie du Bas Adour (naissance 1853, mariage 1892).', s: 'indexe' },
-        { k: 'Enfants attestés', v: 'Marguerite (Ossages, 1853) et Jean (Tilh, 1858).', s: 'indexe' }
+        { k: 'Décès (acte lu)', v: 'Décédée le 8 novembre 1915 à 20 h à Tilh, maison « Grand-Guzé », ménagère, 92 ans, née à Maslacq (Basses-Pyrénées), veuve de Jean-Pierre Dussarps, fille de feu Pierre Victor et de feue Marie Rey (4 E 316/23, vue 36, acte n° 30).', s: 'acte' },
+        { k: 'Présence antérieure à Tilh', v: 'Laboureuse domiciliée à Tilh, présente et consentante au mariage de son fils en 1892 (4 E 316/19, vue 30) ; attestée vivante le 23 juillet 1895 lors du décès de son mari (4 E 316/20, vue 41).', s: 'acte' },
+        { k: 'Orthographe & concordance', v: 'Graphie « Victor » confirmée par quatre index indépendants et par l\'acte de 1915 (corrigeant la première lecture « Bistor »). Décédée à Grand-Guzé (= Grand-Gaüzé), maison du ménage de son fils et où Jean-Baptiste Sousleys est mort en 1903, déclaré par le même voisin Jean Persillon.', s: 'acte' },
+        { k: 'Enfants attestés', v: 'Marguerite (Ossages, 22 juillet 1853) et Jean (Tilh, 19 juin 1858).', s: 'indexe' }
       ],
-      note: "Erratum de lecture : le patronyme avait été initialement déchiffré « Bistor » sur l'acte manuscrit du 5 août 1892 avant recoupement avec les quatre relevés indépendants qui lisent tous « Victor ».",
-      missing: "Son lieu et sa date de naissance (le dépouillement du Pays de Nay sur 1820–1840 n'a donné aucune piste concluante).",
-      docs: [{ idx: 6, label: 'Acte de mariage 1892' }],
-      regs: [{ href: 'registres.html#4E316-19', label: 'Registre 4 E 316/19' }]
+      note: "Son décès en 1915 dans 4 E 316/23 révèle son origine béarnaise (Maslacq, arrondissement d'Orthez) et ses deux parents (Pierre Victor et Marie Rey). L'écart de prénom du mari défunt (« Jean-Pierre Dussarps » déclaré par des voisins vingt ans après le veuvage) est banal dans l'état civil landais.",
+      missing: "Son acte de naissance (~1822) à Maslacq (AD64) et son acte de mariage avec Jean Dussarps (antérieur à juillet 1853, Ossages ou Tilh).",
+      docs: [
+        { idx: 21, label: 'Décès 1915 (vue 36)' },
+        { idx: 18, label: 'Décès du mari 1895' },
+        { idx: 6, label: 'Mariage du fils 1892' }
+      ],
+      regs: [
+        { href: 'registres.html#4E316-23', label: 'Registre 4 E 316/23' },
+        { href: 'registres.html#4E316-20', label: 'Registre 4 E 316/20' }
+      ]
     },
     'jean-sousleys': {
-      gen: 'Niveau II · Lignée maternelle',
+      gen: 'G6 · ~1825–1903 · Lignée maternelle',
       status: 'acte',
-      name: 'Jean Sousleys',
-      dates: 'Vivant le 5 août 1892 · domicilié à Tilh',
+      name: 'Jean-Baptiste Sousleys',
+      dates: '~1825–1826, Poyartin — 12 janvier 1903, Tilh (77 ans)',
       rows: [
-        { k: 'Profession & domicile', v: 'Laboureur, domicilié à Tilh, présent et consentant au mariage de sa fille Marie en 1892.', s: 'acte' },
-        { k: 'Union', v: 'Veuf d\'Anne Duboy, décédée à Saint-Girons le 27 juin 1870.', s: 'acte' },
-        { k: 'Enfant attesté', v: 'Marie Sousleys, née à Pomarez le 31 juillet 1864.', s: 'acte' }
+        { k: 'Décès (acte lu)', v: 'Décédé le 12 janvier 1903 à 13 h à Tilh, maison « Grand Gaüzé », 77 ans, cultivateur, natif de Poyartin, veuf d\'Anne Duboy, fils de feu Jean Sousleys et de feue Jeanne Lapeyre (4 E 316/20, vue 92, acte n° 2).', s: 'acte' },
+        { k: 'Mariage', v: 'Marié le 16 janvier 1856 à Pomarez avec Anne Duboy (index Bas Adour, xid=328098, confirmant les parents).', s: 'indexe' },
+        { k: 'Fratrie de ses 6 enfants (Pomarez)', v: 'Jean (1856), Marguerite (1858–1858), Jeanne (1860–1862), Pierre (1861, marié à Tilh en 1894 avec Marie Minjuzan), Marie (31 juillet / 1er août 1864, lignée directe) et Jean (1866).', s: 'indexe' },
+        { k: 'Présence à Tilh', v: 'Laboureur domicilié à Tilh, présent et consentant au mariage de sa fille Marie le 5 août 1892 (4 E 316/19, vue 30, nommé « Jean Sousleys »).', s: 'acte' }
       ],
-      note: "Nom attesté à Tilh depuis 1628 (« Sousleis (de) Abraham », index Bas Adour).",
-      missing: "Sa date de naissance, son acte de mariage avec Anne Duboy et sa date de décès.",
-      docs: [{ idx: 6, label: 'Acte de mariage 1892' }],
-      regs: [{ href: 'registres.html#4E316-19', label: 'Registre 4 E 316/19' }]
+      note: "L'acte de 1903 livre son prénom complet (Jean-Baptiste), sa commune natale (Poyartin) et les noms de ses parents, ouvrant la remontée vers Pomarez et Bonnut.",
+      missing: "Son acte de naissance à Poyartin (~1825–1826, commune absente des index libres) et l'acte original de son mariage de 1856 à Pomarez.",
+      docs: [
+        { idx: 20, label: 'Décès 1903 (vue 92)' },
+        { idx: 6, label: 'Mariage de Marie 1892' }
+      ],
+      regs: [
+        { href: 'registres.html#4E316-20', label: 'Registre 4 E 316/20' },
+        { href: 'registres.html#4E316-19', label: 'Registre 4 E 316/19' }
+      ]
     },
     'anne-duboy': {
-      gen: 'Niveau II · Lignée maternelle',
+      gen: 'G6 · † 1870 · Lignée maternelle',
       status: 'acte',
       name: 'Anne Duboy',
-      dates: 'Décédée le 27 juin 1870 · Saint-Girons (Basses-Pyrénées)',
+      dates: 'Mariée le 16 janvier 1856 à Pomarez — † 27 juin 1870, Saint-Girons',
       rows: [
-        { k: 'Mention de décès', v: 'Déclarée décédée à Saint-Girons (Basses-Pyrénées) le 27 juin 1870 dans l\'acte de mariage de sa fille en 1892.', s: 'acte' },
+        { k: 'Mariage & père', v: 'Épouse Jean-Baptiste Sousleys le 16 janvier 1856 à Pomarez (xid=328098) ; fille de Jean Duboy.', s: 'indexe' },
+        { k: 'Mention de décès', v: 'Déclarée décédée à Saint-Girons (Basses-Pyrénées) le 27 juin 1870 dans l\'acte de mariage de sa fille en 1892 (4 E 316/19, vue 30) et citée comme épouse défunte en 1903 (4 E 316/20, vue 92).', s: 'acte' },
         { k: 'Vérification AD64', v: 'Absente des six actes du registre des décès de Saint-Girons pour l\'année 1870 (5Mi479/1, vues 879–881).', s: 'acte' },
-        { k: 'Union', v: 'Épouse de Jean Sousleys ; mère de Marie Sousleys (née à Pomarez en 1864).', s: 'acte' }
+        { k: 'Descendance', v: 'Mère de six enfants nés à Pomarez entre 1856 et 1866, dont Marie Sousleys (1864).', s: 'indexe' }
       ],
       note: "Premier point d'attache documenté de la lignée avec Saint-Girons-en-Béarn, vingt-deux ans avant le mariage de 1892.",
-      missing: "L'acte de décès effectif (erreur de commune, d'année ou lacune de registre à vérifier autour de 1870).",
-      docs: [{ idx: 6, label: 'Acte de mariage 1892' }],
-      regs: [{ href: 'registres.html#4E316-19', label: 'Registre 4 E 316/19' }]
+      missing: "Son acte de mariage original de 1856 à Pomarez (nom complet de sa mère et lieu de naissance) et l'acte de décès effectif autour de 1870.",
+      docs: [
+        { idx: 6, label: 'Mariage de Marie 1892' },
+        { idx: 20, label: 'Décès du mari 1903' }
+      ],
+      regs: [
+        { href: 'registres.html#4E316-19', label: 'Registre 4 E 316/19' },
+        { href: 'registres.html#4E316-20', label: 'Registre 4 E 316/20' }
+      ]
     },
     'jean-1858': {
-      gen: 'Niveau III · Arrière-arrière-grand-père',
+      gen: 'G5 · Arrière-arrière-grand-père',
       status: 'acte',
       name: 'Jean Dussarps',
-      dates: 'Né à Tilh le 19 juin 1858 · recensé en 1921',
+      dates: 'Né à Tilh le 19 juin 1858 · attesté vivant en décembre 1921',
       rows: [
         { k: 'Naissance', v: 'Tilh, 19 juin 1858 (date donnée par l\'acte de mariage de 1892 et confirmée par l\'index FamilySearch).', s: 'acte' },
-        { k: 'Profession & domicile', v: 'Laboureur, domicilié à Tilh. Recensé en 1921 à 62 ans, quartier Grand-Gave / Grand Gary, ménage n° 31.', s: 'acte' },
-        { k: 'Mariage', v: 'Épouse Marie Sousleys à Tilh le 5 août 1892 (acte n° 9).', s: 'acte' },
-        { k: 'Fratrie attestée', v: 'Marguerite Dessarps, née le 22 juillet 1853 à Ossages (index Bas Adour), mariée à Jean Dupiot à Tilh le 24 janvier 1879 (index FamilySearch).', s: 'indexe' }
+        { k: 'Profession & domicile', v: 'Laboureur, domicilié à Tilh. Recensé en 1921 à 62 ans, ménage n° 31 (6 M 176), et déclarant signataire « Dussarps » sur deux décès voisins en janvier et décembre 1921 (4 E 316/23, vues 69 et 75).', s: 'acte' },
+        { k: 'Mariage & enfants', v: 'Épouse Marie Sousleys à Tilh le 5 août 1892 (acte n° 9). Père d\'Irma (1893–1975), Louise (1895), Louis (né le 24 août 1897, décédé le 6 septembre 1898 à Tilh, maison Andelucq-du-haut, 1 an et 13 jours, 4 E 316/20 vue 61, acte n° 9) et Jean (1900).', s: 'acte' },
+        { k: 'Sœur attestée', v: 'Marguerite Dessarps, née le 22 juillet 1853 à Ossages (index Bas Adour), mariée à Jean Dupiot à Tilh le 24 janvier 1879 (index FamilySearch).', s: 'indexe' }
       ],
       note: "Au recensement de 1921 (6 M 176, p. 34–35), il vit avec son épouse Marie et deux de leurs enfants, Louise (25 ans) et Jean (20 ans), établissant directement la filiation 1858 → 1900.",
-      missing: "L'acte de naissance original du 19 juin 1858 (cote 4 E 316/6, non numérisée) et sa date de décès après 1921.",
+      missing: "L'acte de naissance original du 19 juin 1858 (cote 4 E 316/6, non numérisée) et sa date de décès après décembre 1921.",
       docs: [
         { idx: 6, label: 'Mariage 1892' },
         { idx: 8, label: 'Acte Irma 1893' },
+        { idx: 19, label: 'Décès Louis 1898' },
         { idx: 15, label: 'Recensement 1921' }
       ],
       regs: [
         { href: 'registres.html#4E316-19', label: 'Registre 4 E 316/19' },
+        { href: 'registres.html#4E316-20', label: 'Registre 4 E 316/20' },
         { href: 'registres.html#6M176-1921', label: 'Registre 6 M 176' }
       ]
     },
     'marie-sousleys': {
-      gen: 'Niveau III · Arrière-arrière-grand-mère',
+      gen: 'G5 · Arrière-arrière-grand-mère',
       status: 'acte',
       name: 'Marie Sousleys',
       dates: 'Née à Pomarez le 31 juillet 1864 · recensée en 1921',
       rows: [
-        { k: 'Naissance', v: 'Pomarez, 31 juillet 1864 (acte de mariage de 1892 ; 29 ans en 1893).', s: 'acte' },
+        { k: 'Naissance', v: 'Pomarez, 31 juillet 1864 (acte de mariage de 1892 ; 1er août dans la table du Bas Adour ; 29 ans en 1893).', s: 'acte' },
         { k: 'Profession & domicile', v: 'Cultivatrice, domiciliée à Tilh. Recensée en 1921 à 57 ans sous la graphie « Sousluys » (ménage n° 31).', s: 'acte' },
-        { k: 'Union & enfants', v: 'Mariée à Jean Dussarps le 5 août 1892 à Tilh ; mère d\'Irma (1893), Louise (1895), Louis (1897) et Jean (1900).', s: 'acte' },
-        { k: 'Souche familiale', v: 'Famille Sousleys / Sousleis attestée à Tilh dès 1628 (index Bas Adour).', s: 'indexe' }
+        { k: 'Union & enfants', v: 'Mariée à Jean Dussarps le 5 août 1892 à Tilh ; mère d\'Irma (1893–1975), Louise (1895), Louis (1897 – † 6 septembre 1898 à Tilh, maison Andelucq-du-haut, 4 E 316/20 vue 61) et Jean (1900).', s: 'acte' },
+        { k: 'Parents', v: 'Fille de Jean-Baptiste Sousleys (~1825–1903) et d\'Anne Duboy († 1870) ; fratrie de six enfants à Pomarez.', s: 'acte' }
       ],
-      note: "Fille de Jean Sousleys (laboureur à Tilh) et d'Anne Duboy (morte à Saint-Girons en 1870).",
-      missing: "Son acte de naissance à Pomarez (1864, antérieur à 1870) et sa date de décès après 1921.",
+      note: "Absente des décès de Tilh 1910–1921 (4 E 316/23) ; décédée après le recensement de 1921.",
+      missing: "Son acte de naissance original à Pomarez (1864, antérieur à 1870) et sa date de décès après 1921.",
       docs: [
         { idx: 6, label: 'Mariage 1892' },
+        { idx: 19, label: 'Décès Louis 1898' },
         { idx: 15, label: 'Recensement 1921' }
       ],
       regs: [
         { href: 'registres.html#4E316-19', label: 'Registre 4 E 316/19' },
+        { href: 'registres.html#4E316-20', label: 'Registre 4 E 316/20' },
         { href: 'registres.html#6M176-1921', label: 'Registre 6 M 176' }
       ]
     },
     'jean-1900': {
-      gen: 'Niveau IV · Arrière-grand-père',
+      gen: 'G4 · Arrière-grand-père',
       status: 'acte',
       name: 'Jean Dussarps',
       dates: 'Né à Tilh le 1er décembre 1900',
@@ -1727,22 +1996,24 @@
         { k: 'Naissance', v: 'Tilh, 1er décembre 1900 (index Bas Adour : 2 décembre 1900 ; année omise par le greffier sur l\'acte de 1926).', s: 'acte' },
         { k: 'Profession & écriture', v: 'Cultivateur, domicilié à Tilh. Déclare la naissance de Georges et signe « Dussarps » en 1926.', s: 'acte' },
         { k: 'Recensement 1921', v: 'Recensé à 20 ans au foyer de ses parents à Tilh (6 M 176, ménage n° 31).', s: 'acte' },
-        { k: 'Fratrie attestée à Tilh', v: 'Irma (14 octobre 1893 – † 16 juin 1975 à Baigts-de-Béarn), Louise (12 mai 1895, 25 ans au foyer en 1921), Louis (24 août 1897).', s: 'acte' }
+        { k: 'Fratrie attestée à Tilh', v: 'Irma (14 octobre 1893 – † 16 juin 1975 à Baigts-de-Béarn), Louise (12 mai 1895, 25 ans au foyer en 1921), Louis (24 août 1897 – † 6 septembre 1898 à Tilh, 1 an et 13 jours, 4 E 316/20 vue 61).', s: 'acte' }
       ],
       note: "L'acte de naissance de 1926 porte « né à Tilh le premier décembre mil neuf cent » sans le dernier chiffre, la ligne s'achevant en bord de page. Le recensement de 1921 et l'index du Bas Adour fixent l'année 1900.",
-      missing: "Son acte de mariage avec Jeanne Gaits (avant juin 1926) et sa date de décès.",
+      missing: "Son acte de mariage avec Jeanne Gaits (avant juin 1926, à vérifier dans 4 E 316/24) et sa date de décès.",
       docs: [
         { idx: 15, label: 'Recensement 1921' },
         { idx: 11, label: 'Acte Georges 1926' },
+        { idx: 19, label: 'Décès Louis 1898' },
         { idx: 7, label: 'Acte Irma 1893' }
       ],
       regs: [
         { href: 'registres.html#4E316-17', label: 'Registre 4 E 316/17' },
+        { href: 'registres.html#4E316-20', label: 'Registre 4 E 316/20' },
         { href: 'registres.html#6M176-1921', label: 'Registre 6 M 176' }
       ]
     },
     'jeanne-gaits': {
-      gen: 'Niveau IV · Arrière-grand-mère',
+      gen: 'G4 · Arrière-grand-mère',
       status: 'acte',
       name: 'Jeanne Gaits',
       dates: 'Née à Tilh le 27 septembre 1905',
@@ -1752,7 +2023,7 @@
         { k: 'Union', v: 'Épouse de Jean Dussarps ; mère de Georges Dussarps.', s: 'acte' }
       ],
       note: "Parfois lue « Gaitz » ; l'acte de 1926 permet de localiser son propre acte de naissance dans le registre 4 E 316/17 de Tilh.",
-      missing: "L'identité de ses parents, à relever dans son acte de naissance (Tilh, 1905) et dans l'acte de mariage de Georges du 1er mai 1950 à Saint-Girons.",
+      missing: "L'identité de ses parents, à relever dans son acte de naissance (Tilh, 1905, 4 E 316/17), dans son mariage (4 E 316/24) et dans le mariage de Georges le 1er mai 1950 à Saint-Girons.",
       docs: [{ idx: 12, label: 'Acte Georges 1926 (détail)' }],
       regs: [
         { href: 'registres.html#4E316-24', label: 'Registre 4 E 316/24' },
@@ -1760,7 +2031,7 @@
       ]
     },
     'georges-1926': {
-      gen: 'Niveau V · Point de départ de l\'enquête',
+      gen: 'G3 · Point de départ de l\'enquête',
       status: 'acte',
       name: 'Georges Dussarps',
       dates: '26 juin 1926, Tilh — 12 juillet 2014, Sauveterre-de-Béarn (88 ans)',
@@ -1768,6 +2039,7 @@
         { k: 'Naissance', v: 'Tilh, 26 juin 1926 à 3 h, maison « Guye » (registre 4 E 316/24, vue 30, acte n° 10).', s: 'acte' },
         { k: 'Mariage', v: 'Saint-Girons-en-Béarn, 1er mai 1950 (mention marginale transcrite au tribunal de Dax le 4 mai 1950).', s: 'acte' },
         { k: 'Décès', v: 'Sauveterre-de-Béarn, 12 juillet 2014, à 88 ans (acte n° 19, fichier INSEE).', s: 'indexe' },
+        { k: 'Fratrie probable (décédée)', v: 'Marcel Dussarps (né le 8 février 1928 à Tilh – décédé le 18 octobre 1990 à Bonnut, 62 ans) et Robert Dussarps (né le 6 juillet 1931 à Tilh – décédé le 6 janvier 2007 à Orthez, 75 ans). Fratrie probable d\'après la concordance de nom, de commune et de dates (fichier INSEE des décès) ; filiation exacte non encore vérifiée sur les actes de naissance de 1928 et 1931.', s: 'indexe-hypothese' },
         { k: 'Parcours militaire', v: 'Maquis à 17 ans ; 15 ans d\'armée (Corée, Indochine, Algérie, adjudant). Médaille militaire (1960) ; chevalier de l\'ordre national du Mérite (décret du 14 mai 2013, fiche Grande Chancellerie 710295).', s: 'presse' },
         { k: 'Vie locale', v: '43 ans président de l\'AAPPMA de la Gaule puyolaise ; trois fois conseiller municipal de Saint-Girons-en-Béarn.', s: 'presse' }
       ],
@@ -1780,7 +2052,7 @@
       regs: [{ href: 'registres.html#4E316-24', label: 'Registre 4 E 316/24' }]
     },
     'gen-suivante': {
-      gen: 'Niveau VI · Règle de confidentialité',
+      gen: 'G2 · Règle de confidentialité',
       status: 'inconnu',
       name: 'Génération suivante',
       dates: 'Non publiée',
@@ -1796,26 +2068,17 @@
   };
 
   /* =========================================================================
-     3. JALONS CHRONOLOGIQUES (10 jalons interactifs)
+     3. JALONS CHRONOLOGIQUES (12 jalons interactifs)
      ========================================================================= */
   const CHRONO = [
     {
       yr: '1633',
       shortPlace: 'Castelnau-Chalosse',
-      shortDesc: 'première attestation',
-      place: 'Castelnau-Chalosse (Landes)',
+      shortDesc: 'premières attestations',
+      place: 'Castelnau-Chalosse et Tilh (Landes)',
       status: 'indexe',
-      text: "Première attestation datée du patronyme dans les relevés du Bas Adour, le 21 décembre 1633. Trois ans plus tard, le 6 décembre 1636, la forme en « u » apparaît déjà à Dax (« DUSARP Martin »).",
+      text: "Première attestation datée du patronyme dans les relevés du Bas Adour le 21 décembre 1633 à Castelnau-Chalosse ; forme en « u » dès le 6 décembre 1636 à Dax (« DUSARP Martin »), et présence continue à Tilh dès le 25 février 1681 (« Desarps Bernard », puis double indexation « SARPS (de) » / « DESARPS » en 1690).",
       src: 'Index Généalogie du Bas Adour (1 826 lignes analysées).'
-    },
-    {
-      yr: '1681',
-      shortPlace: 'Tilh',
-      shortDesc: '« Desarps Bernard »',
-      place: 'Tilh (Landes)',
-      status: 'indexe',
-      text: "Première mention datée du nom à Tilh le 25 février 1681 (« Desarps Bernard »), début d'un noyau continu au village (93 actes relevés, avec un trou d'indexation entre 1803 et 1891). En 1690, un même acte y est indexé « SARPS (de) » et « DESARPS ».",
-      src: 'Index Généalogie du Bas Adour.'
     },
     {
       yr: '1729',
@@ -1826,6 +2089,24 @@
       text: "Baptême en avril puis sépulture le 9 mai 1729 d'Estienne Desarps, fils de Daniel Desarps « du plas » et de Marie de Rotter. Pièce de départ initiale de l'enquête, sur un microfilm de 1991 ; cette lignée béarnaise n'est pas reliée à la lignée directe.",
       src: 'AD64, registre paroissial GG 1, microfilm 5Mi479/1, vue 7.',
       docIdx: 0
+    },
+    {
+      yr: '1752',
+      shortPlace: 'Ossages',
+      shortDesc: 'mariage Dessarps × Guichemerre',
+      place: 'Ossages (Landes)',
+      status: 'indexe',
+      text: "Le 12 février 1752, mariage à Ossages de Bernard Dessarps et Françoise Guichemerre (9e génération paternelle), parents de Jean Pierre Desarps (baptisé le 10 août 1753, marié à Marie Dutilh en février 1781). Plus ancien jalon atteint sur la lignée directe ; acte original à vérifier aux AD40.",
+      src: 'Index Généalogie du Bas Adour (Ossages, xid=252517 ; 1 MiEC 214).'
+    },
+    {
+      yr: '1806',
+      shortPlace: 'Ossages',
+      shortDesc: 'mariage Desarps × Bergès',
+      place: 'Ossages (Landes)',
+      status: 'indexe',
+      text: "Le 28 juin 1806 à Ossages, Jean Desarps (né le 8 février 1782, fils de Jean Pierre Desarps × Marie Dutilh) épouse Françoise Bergès (baptisée le 25 avril 1784, fille de Pierre Bergès × Marie Daubagna). Le couple a six enfants à Ossages entre 1807 et 1818, dont Jean (né le 19 octobre 1815).",
+      src: 'Index Généalogie du Bas Adour (Ossages, xid=247568) ; parents prouvés par AD40 4 E 316/20, vue 41.'
     },
     {
       yr: '1807',
@@ -1844,29 +2125,10 @@
       shortDesc: '42 colons ; 10 mentions',
       place: 'Ossages et Tilh (Landes)',
       status: 'acte',
-      text: "L'index AD40 relève 42 Dessarps à Ossages en 1819 (six chefs de ménage colons sur six domaines ; 52 recensés sur 1819–1936). Pour Tilh, absent de l'index, la lecture directe du registre 6 M 105 révèle dix mentions du nom dans huit ménages.",
+      text: "L'index AD40 relève 42 Dessarps à Ossages en 1819 sur six domaines, dont Jean Pierre Desarps (G8) au Petit Lahitte et son fils Jean Desarps (G7) au Tolou avec son fils Jean (3 ans). Pour Tilh, absent de l'index, la lecture directe du registre 6 M 105 révèle dix mentions du nom dans huit ménages.",
       src: 'AD40, recensement 1819, cote 6 M 105.',
       docIdx: 4,
       regHref: 'registres.html#6M105-1819'
-    },
-    {
-      yr: '1853',
-      shortPlace: 'Ossages',
-      shortDesc: 'Marguerite Dessarps',
-      place: 'Ossages (Landes)',
-      status: 'indexe',
-      text: "Naissance le 22 juillet 1853 de Marguerite Dessarps, fille de Jeanne Victor (mariée à Tilh en 1879 sous le nom Dussarps). Atteste la présence du couple Jean Dussarps × Jeanne Victor à Ossages cinq ans avant la naissance de Jean à Tilh (1858).",
-      src: 'Index Généalogie du Bas Adour et FamilySearch (registre 4 E 214/6 non numérisé).'
-    },
-    {
-      yr: '1870',
-      shortPlace: 'Saint-Girons',
-      shortDesc: "décès d'Anne Duboy",
-      place: 'Saint-Girons-en-Béarn (Basses-Pyrénées)',
-      status: 'acte',
-      text: "Date de décès d'Anne Duboy, épouse de Jean Sousleys et mère de Marie Sousleys, telle que mentionnée dans l'acte de mariage de 1892 (27 juin 1870). La vérification sur le registre 5Mi479/1 (vues 879–881) ne comporte pas son nom parmi les six décès de l'année.",
-      src: 'Mention sur AD40, 4 E 316/19, vue 30 ; vérification négative AD64, 5Mi479/1, vues 879–881.',
-      docIdx: 6
     },
     {
       yr: '1892',
@@ -1874,10 +2136,43 @@
       shortDesc: 'mariage Dussarps × Sousleys',
       place: 'Tilh (Landes)',
       status: 'acte',
-      text: "Le 5 août 1892 (acte n° 9), Jean Dussarps (né à Tilh le 19 juin 1858) épouse Marie Sousleys (née à Pomarez le 31 juillet 1864). Le couple a quatre enfants à Tilh : Irma (14 octobre 1893), Louise (1895), Louis (1897) et Jean (1er décembre 1900).",
-      src: 'AD40, mariages de Tilh 4 E 316/19, vue 30 ; naissances 4 E 316/17, vue 32.',
+      text: "Le 5 août 1892 (acte n° 9), Jean Dussarps (né à Tilh le 19 juin 1858) épouse Marie Sousleys (née à Pomarez le 31 juillet 1864). Le couple a quatre enfants à Tilh : Irma (1893–1975), Louise (1895), Louis (1897 – † 6 septembre 1898, maison Andelucq-du-haut) et Jean (1er décembre 1900).",
+      src: 'AD40, mariages de Tilh 4 E 316/19, vue 30 ; décès 4 E 316/20, vue 61.',
       docIdx: 6,
       regHref: 'registres.html#4E316-19'
+    },
+    {
+      yr: '1895',
+      shortPlace: 'Tilh',
+      shortDesc: 'décès de Jean Dussarps',
+      place: 'Tilh (Landes)',
+      status: 'acte',
+      text: "Le 23 juillet 1895 (acte n° 12, maison Andeluc-du-bec), décès de Jean Dussarps, 75 ans déclarés, laboureur, natif d'Ossages, époux de Jeanne Victor, fils de feu Jean Dussarps et de feue Françoise Bergès. Cet acte établit sur original la 7e génération paternelle et ouvre la remontée à Ossages jusqu'en 1752.",
+      src: 'AD40, décès de Tilh 4 E 316/20, vue 41, acte n° 12.',
+      docIdx: 18,
+      regHref: 'registres.html#4E316-20'
+    },
+    {
+      yr: '1903',
+      shortPlace: 'Tilh',
+      shortDesc: 'décès de J.-B. Sousleys',
+      place: 'Tilh (Landes)',
+      status: 'acte',
+      text: "Le 12 janvier 1903 (acte n° 2, maison Grand Gaüzé), décès de Jean-Baptiste Sousleys, 77 ans, cultivateur, natif de Poyartin, veuf d'Anne Duboy, fils de feu Jean Sousleys et de feue Jeanne Lapeyre. Établit la 7e génération maternelle à Pomarez († 1846 / † 1858) et la 8e génération à Bonnut (1777).",
+      src: 'AD40, décès de Tilh 4 E 316/20, vue 92, acte n° 2.',
+      docIdx: 20,
+      regHref: 'registres.html#4E316-20'
+    },
+    {
+      yr: '1915',
+      shortPlace: 'Tilh',
+      shortDesc: 'décès de Jeanne Victor',
+      place: 'Tilh (Landes)',
+      status: 'acte',
+      text: "Le 8 novembre 1915 (acte n° 30, maison Grand-Guzé), décès de Jeanne Victor, 92 ans, née vers 1822–1823 à Maslacq (Basses-Pyrénées), veuve de Jean-Pierre Dussarps, fille de feu Pierre Victor et de feue Marie Rey. Livre sur acte original l'origine béarnaise et la 7e génération maternelle côté Victor.",
+      src: 'AD40, décès de Tilh 4 E 316/23, vue 36, acte n° 30.',
+      docIdx: 21,
+      regHref: 'registres.html#4E316-23'
     },
     {
       yr: '1926',
@@ -2110,7 +2405,7 @@
 
   setDocFilter('all', 0);
 
-  /* inventaire imprimé : les dix-huit documents en liste */
+  /* inventaire imprimé : les vingt-deux documents en liste */
   const ol = document.createElement('ol');
   DOCS.forEach(d => {
     const li = document.createElement('li');
@@ -2214,7 +2509,7 @@
      ========================================================================= */
   const chronoTrack = document.getElementById('chrono-track');
   const chronoDetail = document.getElementById('chrono-detail');
-  let activeChronoIdx = 7; /* 1892 présélectionné par défaut */
+  let activeChronoIdx = 7; /* 1895 présélectionné par défaut */
 
   function renderChrono() {
     chronoTrack.innerHTML = '';
