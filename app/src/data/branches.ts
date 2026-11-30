@@ -1,0 +1,318 @@
+import type { BadgeStatus, BranchLink, OpenQuestion } from "./types.ts"
+
+export type BranchBlock =
+  | { readonly type: "p"; readonly html: string }
+  | { readonly type: "ul"; readonly items: ReadonlyArray<string> }
+  | { readonly type: "ol"; readonly items: ReadonlyArray<string> }
+
+export interface BranchItem {
+  readonly id: string
+  readonly titleHtml: string
+  readonly period: string
+  readonly badges: ReadonlyArray<{ readonly status: BadgeStatus; readonly label: string }>
+  readonly defaultOpen: boolean
+  readonly blocks: ReadonlyArray<BranchBlock>
+  readonly hypothesisBox?: ReadonlyArray<string>
+  readonly links: ReadonlyArray<BranchLink>
+}
+
+export const BRANCHES: ReadonlyArray<BranchItem> = [
+  {
+    "id": "branch-1",
+    "titleHtml": "Saint-Girons-en-Béarn",
+    "period": "1729–1891",
+    "badges": [
+      {
+        "status": "acte",
+        "label": "Acte lu"
+      },
+      {
+        "status": "indexe",
+        "label": "Tables décennales"
+      }
+    ],
+    "defaultOpen": true,
+    "blocks": [
+      {
+        "type": "p",
+        "html": "Dans le registre paroissial de Saint-Girons-en-Béarn (<code>GG 1</code>, microfilm <code>5Mi479/1</code> vue 7), le foyer de <b>Daniel Desarps « du plas » × Marie de Rotter</b> est attesté dès 1729 par le baptême puis la sépulture de leur fils Estienne. Entre 1738 et 1750, un <b>Desarps prêtre</b> (« Desarps pbre ») signe régulièrement dans le même registre."
+      },
+      {
+        "type": "p",
+        "html": "Après une lacune révolutionnaire, le nom reparaît à l'état civil le 9 novembre 1816 avec la naissance de <b>Catherine Dessarps</b> (<code>5Mi479/1</code> vue 318, acte n° 6), fille de <b>Jean Dessarps</b>, laboureur illettré de 46 ans, et de <b>Jeanne Guicheray</b>. Les tables décennales comptent <b>27 occurrences</b> jusqu'en 1891 (alternant <i>Dessarps</i> et <i>Desarps</i>, sans aucun <i>Dussarps</i>), dont <b>Dessarps Deyre Arnaud</b>, soldat mort au Mexique, acte transcrit en 1864."
+      }
+    ],
+    "links": [
+      {
+        "label": "Voir la vue 1729 dans la liseuse",
+        "docIdx": 0
+      },
+      {
+        "label": "Voir l'acte 1816 dans la liseuse",
+        "docIdx": 3
+      }
+    ]
+  },
+  {
+    "id": "branch-2",
+    "titleHtml": "La branche de cour <i>Desarps d'Arracq</i> et le poète « M. Desarps »",
+    "period": "1710–1824",
+    "badges": [
+      {
+        "status": "acte",
+        "label": "Établi"
+      },
+      {
+        "status": "presse",
+        "label": "BnF / AN"
+      },
+      {
+        "status": "indexe",
+        "label": "Indexé"
+      },
+      {
+        "status": "acte",
+        "label": "Établi"
+      },
+      {
+        "status": "acte",
+        "label": "Établi"
+      },
+      {
+        "status": "acte",
+        "label": "Établi"
+      }
+    ],
+    "defaultOpen": true,
+    "blocks": [
+      {
+        "type": "ul",
+        "items": [
+          "<b>Jean de Sarps</b> (~1685–1742) : banquier à Paris et pourvoyeur de la Reine, marié à Marie-Thérèse Chauchet (contrat du 22 novembre 1710, AN <code>MC/LXV/172</code>) ; achète en <b>1720</b> la <b>caverie d'Arracq</b>, située à <b>Tilh même</b> (ancien canton d'Amou, actuels lieux-dits <i>Arracq</i> et <i>Moulin d'Arracq</i>, route d'Ossages).",
+          "<b>Jean-François Desarps d'Arracq</b> (~1720/21 – mort à <b>Tilh</b> le 17 juin 1784) : leur fils, marié à Charlotte de La Balle (1752), valet de chambre ordinaire du roi, correspondant de Condorcet et de l'Académie des sciences en 1783 pour un mémoire sur les écluses (Inventaire Condorcet, notice ID 306).",
+          "<b>Jean-Louis de Sarps / Desarps</b> (né le <b>5 février 1769 à Versailles</b>, paroisse Notre-Dame — mort le <b>19 octobre 1824 à Melun</b>) : son fils. Il vend la caverie d'Arracq en <b>1803</b> pour 55 000 F, figure dans un dossier d'émigré aux Archives nationales (<code>F/7/5196/2</code>), puis est recensé à Dax en 1819 (<code>6 M 102</code>, 50 ans, directeur des contributions indirectes, épouse Marie Hippolyte Castellan, enfants Clémence, Anne Judith dite <b>Nancy</b> — mal indexée « Narcisse » en 1807 — et Auguste, officier). <span class=\"badge acte\">Établi</span> Il est formellement identifié comme le <b>poète « M. Desarps »</b> (1810–1820), auteur de <i>Mon retour à Versailles, lieu de ma naissance</i> (<code>ark:/12148/bpt6k63714135</code>) et de l'<i>Épître en vers sur les emplois de finance</i> (<code>ark:/12148/bpt6k6371407f</code>) (abbé A. Degert, <i>Bulletin de la Société de Borda</i>, 1897, p. 1–16 ; BnF Catalogue général t. 38 ; AN <code>Y5126A</code>)."
+        ]
+      },
+      {
+        "type": "p",
+        "html": "<span class=\"badge acte\">Établi</span> <b>Statut nobiliaire réel (aucune noblesse héréditaire prouvée) :</b> la lignée relève de la <b>bourgeoisie de robe chalossaise</b> — d'Arnaud Dessarps (~1600–† 1694 à Ossages, notaire royal à Castelnau-Chalosse) à Jean Dessarps, praticien — enrichie à Paris dans la <b>banque et les marchés de pourvoierie</b> des Maisons de la Reine et de la Dauphine (Arrêts du Conseil d'État de <a href=\"https://gallica.bnf.fr/ark:/12148/btv1b86122998\" target=\"_blank\" rel=\"noopener\">1752</a>, Gallica <code>ark:/12148/btv1b86122998</code>, et de 1755 — activité dérogeante), puis agrégée socialement à la noblesse sans anoblissement héréditaire. Trois preuves convergent :"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "<b>Terre noble sans anoblissement :</b> l'achat en <b>1720</b> de la caverie d'Arracq à Tilh (au sieur de Lalanne, baron de Castelnau-Chalosse) n'anoblit pas un roturier (Ordonnance de Blois, 1579, art. 258 ; Tilh relève de la sénéchaussée des Lannes en Guyenne, et non des États de Béarn).",
+          "<b>Office commensal viager :</b> la charge de valet de chambre ordinaire du Roi exercée par Jean-François — premier de la lignée qualifié d'<i>écuyer</i> (<code>AN Y5126A</code>) — ne confère, depuis l'<b>arrêt du Conseil du 5 mai 1699</b>, qu'une <b>noblesse personnelle et viagère, non transmissible</b> (M. Da Vinha, 2003–2004).",
+          "<b>Absence des répertoires et assemblées :</b> la famille est absente du <a href=\"https://archive.org/details/cahieretpouvoir00lann\" target=\"_blank\" rel=\"noopener\"><i>Cahier de la Noblesse de la sénéchaussée des Lannes</i></a> (31 mars 1789, exigeant la « noblesse acquise & transmissible »), de d'Hozier (1696), O'Gilvy, Chaix d'Est-Ange et Rietstap ; aucune armoirie ni maintenue n'a été trouvée."
+        ]
+      },
+      {
+        "type": "p",
+        "html": "<span class=\"badge acte\">Établi</span> <b>Retour à la signature « Desarps » après 1792 :</b> l'abbé Degert relève sur les papiers familiaux (<i>Bulletin de la Société de Borda</i>, 1897, p. 2 n. 2) : <i>« Jusqu'en 1792, notre poète signera lui aussi \"de Sarps d'Arracq écuyer\". Depuis la Révolution, il ne signe plus que \"Desarps\". »</i> Après août 1792 (menace d'inscription sur la liste des émigrés, <code>AN F/7/5196/2</code>), il abandonne particule, nom de terre et qualité d'écuyer, et conserve ce nom simple <b><code>Desarps</code></b> jusque sous la Restauration (publications de 1814–1820 et recensement de Dax de 1819, <code>6 M 102</code>), ce qui confirme l'absence de titre héréditaire revendicable."
+      }
+    ],
+    "hypothesisBox": [
+      "<span class=\"badge hypothese\">Hypothèse</span> <b>Lien éventuel avec la lignée directe (non démontré) :</b>",
+      "<i>Indices favorables à une origine commune lointaine (XVII<sup>e</sup> siècle) :</i> la caverie d'Arracq est située à Tilh même, route d'Ossages — sur l'axe exact des deux villages de la lignée directe (Ossages 1752–1853, puis Tilh 1858–1926) ; le patronyme est concentré dans un rayon de 15 km ; l'achat d'Arracq en 1720 intervient alors que des <i>Desarps</i> sont attestés à Tilh dès 1681.",
+      "<i>Limites :</i> le dépouillement complet des 58 fiches de la généalogie descendante d'Arnaud Dessarps (1600–1694) établie par Cyril Delmas-Marsalet (CGL, 2016) n'établit aucun lien avec les métayers d'Ossages ; un nom de maison (<code>de Sarps</code>) peut aussi être porté par des foyers distincts ; le contrat de mariage parisien du 22 novembre 1710 (<code>AN MC/LXV/172</code>) reste à consulter."
+    ],
+    "links": [
+      {
+        "label": "Inventaire Condorcet (ID 306)",
+        "href": "https://www.inventaire-condorcet.com/Inventaire/Personnes_institutions?ID=306",
+        "external": true
+      },
+      {
+        "label": "Gallica — Arrêt du Conseil d'État (1752)",
+        "href": "https://gallica.bnf.fr/ark:/12148/btv1b86122998",
+        "external": true
+      },
+      {
+        "label": "Archive.org — Cahier de la Noblesse des Lannes (1789)",
+        "href": "https://archive.org/details/cahieretpouvoir00lann",
+        "external": true
+      },
+      {
+        "label": "Gallica — Mon retour à Versailles",
+        "href": "https://gallica.bnf.fr/ark:/12148/bpt6k63714135",
+        "external": true
+      },
+      {
+        "label": "Gallica — Épître sur les emplois de finance",
+        "href": "https://gallica.bnf.fr/ark:/12148/bpt6k6371407f",
+        "external": true
+      }
+    ]
+  },
+  {
+    "id": "branch-3",
+    "titleHtml": "Les métayers d'Ossages et le foyer Pierre Dessarps",
+    "period": "1781–1921",
+    "badges": [
+      {
+        "status": "acte",
+        "label": "Acte lu"
+      },
+      {
+        "status": "indexe",
+        "label": "Cousinage établi (index)"
+      }
+    ],
+    "defaultOpen": false,
+    "blocks": [
+      {
+        "type": "p",
+        "html": "Ossages constitue le premier réservoir rural du nom dans l'index des recensements des Landes : <b>42 Dessarps</b> en 1819 (<code>6 M 105</code>, répartis comme <i>colons</i> sur six domaines : le Guinlé, le Tolou, le Petit Lahitte, Lescloupé, Saint-Alaudy et le Cammas) et <b>52 individus au total</b> de 1819 à 1936, tous orthographiés <i>Dessarps</i>."
+      },
+      {
+        "type": "p",
+        "html": "<b>Cousinage germain établi (indexation croisée) :</b> la remontée à Ossages rattache directement le foyer de Pierre Dessarps à la lignée directe via le couple <b>Jean Pierre Desarps (1753) × Marie Dutilh</b> (mariés en février 1781 à Ossages, colons au Petit Lahitte en 1819). Leur fils <b>Jean (né en 1782)</b>, colon au Tolou et époux de Françoise Bergès, est l'ancêtre direct de Jean Dussarps (1815–1895) × Jeanne Victor ; leur autre fils <b>Jean (né en 1786)</b>, colon au Petit Lahitte et époux de Marguerite Guichemerre, est le père de <b>Jean Dessarps × Catherine Tastet</b> (mariés en 1842) et le grand-père de <b>Pierre Dessarps</b> (né en 1850 à Ossages)."
+      },
+      {
+        "type": "p",
+        "html": "Un siècle plus tard, au recensement de Tilh de 1921 (<code>6 M 176</code>, pages 36–37, ménage n° 50), ce même <b>Pierre Dessarps</b> (71 ans, né à Ossages) vit au village avec son fils Jean-Léon (35 ans, né à Ossages) et sa belle-fille née à <b>Bonnut</b> : il n'était pas le frère de Jean Dussarps (né en 1858, ménage n° 31), mais son cousin issu de germain."
+      }
+    ],
+    "links": [
+      {
+        "label": "Voir Tilh 1921 (ménage 50) dans la liseuse",
+        "docIdx": 16
+      },
+      {
+        "label": "Ouvrir le registre 6 M 176",
+        "href": "registres.html#6M176-1921",
+        "external": false
+      }
+    ]
+  },
+  {
+    "id": "branch-4",
+    "titleHtml": "Rivière-Saas-et-Gourby",
+    "period": "1807–1936",
+    "badges": [
+      {
+        "status": "acte",
+        "label": "Acte lu"
+      },
+      {
+        "status": "indexe",
+        "label": "Indexé"
+      }
+    ],
+    "defaultOpen": false,
+    "blocks": [
+      {
+        "type": "p",
+        "html": "En 1807 (<code>6 M 86</code>, ménage n° 205), <b>Bernard Dussarps</b>, 44 ans, est recensé comme laboureur, « vigneron métayer de Jean Darricau », entré dans la commune deux ans plus tôt (vers 1805), avec Jeanne (30 ans) et trois enfants : Iroise (8 ans), Fabien (3 ans) et Jeanne (1 an)."
+      },
+      {
+        "type": "p",
+        "html": "Dans la même commune s'établit ensuite une lignée de <b>meuniers</b> (Bertrand en 1819, Jean Baptiste en 1911) et de <b>boulangers</b> (Victor, Marcel, Jean, Jeanne et Lucie entre 1911 et 1936) : 25 individus recensés au total, tous porteurs de la graphie <i>Dussarps</i>."
+      }
+    ],
+    "links": [
+      {
+        "label": "Voir Rivière 1807 (6 M 86) dans la liseuse",
+        "docIdx": 17
+      },
+      {
+        "label": "Ouvrir le registre 6 M 86",
+        "href": "registres.html#6M86-1807",
+        "external": false
+      }
+    ]
+  },
+  {
+    "id": "branch-5",
+    "titleHtml": "La particule <code>de Sarps</code> et le foyer de Bonnut",
+    "period": "1690–1990",
+    "badges": [
+      {
+        "status": "acte",
+        "label": "Acte lu"
+      },
+      {
+        "status": "indexe",
+        "label": "Indexé"
+      }
+    ],
+    "defaultOpen": false,
+    "blocks": [
+      {
+        "type": "p",
+        "html": "À Tilh, un même acte de <b>1690</b> est doublement indexé dans Généalogie du Bas Adour sous <i>SARPS (de) Jeanne</i> et <i>DESARPS Jeanne</i> (on retrouve aussi « jeanne de sarps » à Saint-Jean-de-Lier en 1735 et « margueritte de sarps » à Téthieu en 1769). En Gascogne et en Béarn au XVII<sup>e</sup> siècle, la préposition « de » désigne la maison (<i>ostau</i>) ou le lieu-dit d'origine, non un titre de noblesse ; elle se soude ensuite au nom pour donner <i>Desarps</i>, <i>Dessarps</i> ou <i>Dussarps</i>."
+      },
+      {
+        "type": "p",
+        "html": "Côté béarnais, les registres paroissiaux de <b>Bonnut</b> (AD64 <code>5Mi135/1</code>) attestent un témoin <i>Pierre Desarp</i> dès le <b>18 avril 1690</b> (<code>v1510</code>), puis un foyer venu de <b>Saint-Boès en Béarn</b> (<i>Jean de Sarps dit Peiré</i> × <i>Marguerite de Vergés</i>, 27 décembre 1692, <code>v1531</code>) et une alliance <b>Sousleis × de Sarps</b> le <b>5 février 1698</b> (<code>v1568</code> : <i>Pierre de Sousleis dit Duthen</i> — parrain de Pierre de Sousleis d'Arnauton en 1692 — épouse <i>Catherine de Sarps dite du Peiré</i> ; baptême de leur fils Jean le 15 octobre 1698, <code>v1572</code>). Le foyer de Bonnut perdure jusqu'en 1990 (avec <i>DUSARPS</i> dès 1704, puis essaimage vers Puyoô, Ramous, Orthez et Baigts-de-Béarn), sans lien filiatif prouvé avec la lignée directe d'Ossages–Tilh."
+      }
+    ],
+    "links": []
+  },
+  {
+    "id": "branch-6",
+    "titleHtml": "L'horizon médiéval : le Béarn de Gaston Fébus (1385)",
+    "period": "1385",
+    "badges": [
+      {
+        "status": "presse",
+        "label": "Source imprimée"
+      }
+    ],
+    "defaultOpen": false,
+    "blocks": [
+      {
+        "type": "p",
+        "html": "Le <i>Dénombrement général des maisons de la vicomté de Béarn en 1385</i> (manuscrit <code>AD64 306 E</code>, publié par Paul Raymond en 1873/1874) recense maison par maison <b>407 communautés béarnaises</b> sur 176 pages de relevés (181 pages avec la table des noms de lieu)."
+      },
+      {
+        "type": "p",
+        "html": "<b>Résultat du dépouillement complet (176 p.) :</b> <b>0 occurrence</b> de <i>Sarps / Desarps</i>, <i>Sousleys / Sosleys</i>, <i>Lavignotte</i> ou <i>Victor</i> dans tout le Béarn de 1385 (les seules occurrences de la chaîne <i>sarp</i> renvoient au village de <i>Sarpourenx</i>, pp. 3–4, 11, 67 et 72)."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "<b>Maslacq</b> (<i>Maslac</i>, pp. 2–3, vues 120–121 ; 1<sup>er</sup> village recensé le 3 octobre 1385, <b>64 <i>foecs vius</i> / 88 entrées</b>) : aucun de ces patronymes n'y apparaît.",
+          "<b>Saint-Boès</b> (<i>Somboeys</i>, pp. 16–17, vues 134–135 ; <b>37 <i>foecs vius</i></b> et 7 <i>ostaus</i> sans feu) et <b>Baigts-de-Béarn</b> (<i>Bags</i>, p. 17, vue 135 ; <b>45 <i>foecs vius</i></b> et 14 sans feu) : aucun de ces patronymes n'y figure (l'<i>ostau de La Peyre</i> cité p. 16 appartient à la commune voisine de Salles-Mongiscard, non à Saint-Boès).",
+          "<b>Bonnut</b> (alors en Chalosse, hors Béarn ; absente de la table p. 178, l'unique <i>Arnautolo de Bonut</i> des pp. 40–41 étant à Arette en Barétous) et <b>Saint-Girons-en-Béarn</b> (absente de la table p. 181 ; l'<i>abat de Sent-Girontz</i> des pp. 70–71 relève du fief homonyme d'Abos) sont absents du registre."
+        ]
+      },
+      {
+        "type": "p",
+        "html": "<b>Interprétation :</b> ce silence confirme l'ancrage médiéval <b>chalossais</b> (Landes, duché d'Aquitaine au XIV<sup>e</sup> siècle) des patronymes <i>de Sarps</i> et <i>Sousleys</i>. Par méthode, même un nom d'<i>ostau</i> attesté en 1385 documenterait l'ancienneté de la maison, non une filiation biologique continue jusqu'en 1690."
+      }
+    ],
+    "links": [
+      {
+        "label": "ÖNB Digital — Visionneuse (vues 119–299 = pp. 1–181)",
+        "href": "https://viewer.onb.ac.at/ABO_+Z283249501",
+        "external": true
+      },
+      {
+        "label": "ÖNB Digital — Permalien (+Z283249501)",
+        "href": "https://data.onb.ac.at/ABO/+Z283249501",
+        "external": true
+      }
+    ]
+  }
+]
+
+export const OPEN_QUESTIONS: ReadonlyArray<OpenQuestion> = [
+  {
+    "title": "Trancher les deux pistes de Baigts-de-Béarn (Victor × Rey)",
+    "badgeStatus": "hypothese",
+    "badgeLabel": "AD40 / AD64",
+    "bodyHtml": "La naissance de Jeanne Victor est désormais prouvée sur acte original le 12 janvier 1823 à Maslacq (<code>5Mi367/1</code>, vue 1402), avec deux sœurs cadettes (Catherine en 1827, Marie en 1832) et une mère nommée « Marie de Rey de Baigts ». À Baigts-de-Béarn (AD64), deux pistes documentées coexistent : <b>Piste A</b> (mariage du 29 novembre 1819, <code>5Mi87/1</code> vue 1455 : <i>Pierre</i>, enfant trouvé d'Orthez × <i>Marie Lavigne dite Durey</i>) et <b>Piste B</b> (décès de <i>Victor Meilhet</i> en 1845 et de sa veuve <i>Marie Rey</i> en 1857, <code>5Mi87/2</code> vues 265 et 328). Les mariages de Jeanne Victor (× Jean Dussarps, avant juillet 1853) et de sa sœur Catherine Victor (× Jacques Beyrière, avant 1900) à Tilh (<code>4 E 316/10</code> et <code>4 E 316/9</code>, non en ligne aux AD40) trancheraient entre ces deux pistes."
+  },
+  {
+    "title": "Branche Gaïts × Dubroca (Chalosse) et mariage de 1950",
+    "badgeStatus": "inconnu",
+    "badgeLabel": "AD40 / Mairie",
+    "bodyHtml": "Les actes locaux de Tilh (mariage <b>Alexis Gaïts × Jeanne Dubroca</b> le 18 février 1897, <code>4 E 316/19</code> vues 81–82 ; naissance de Jeanne Gaïts le 27 septembre 1905, <code>4 E 316/17</code> vue 144 ; décès de Jeanne Siberchicot le 4 février 1910, <code>4 E 316/23</code> vue 2) écartent la piste homonyme de Baigts-de-Béarn et ancrent les quatre lignes en Chalosse. Restent à relever aux AD40 : la naissance (~1847–1848) et le mariage (~1871–1874) de <b>Pierre Dubroca</b> à Tilh (<code>4 E 316</code>), les registres non indexés de <b>Mouscardès</b> et d'<b>Estibeaux</b> (G7–G8 Gaïts × Destizons), les recensements et décès à <b>Arsague</b> après 1925, le contrat du 10 février 1925 (Me Gascouin, Orthez) et surtout l'<b>acte de mariage du 1<sup>er</sup> mai 1950</b> entre Georges Dussarps et <b>Yvonne Bernadicou</b> (mairie de Saint-Girons-en-Béarn, librement communicable depuis mai 2025), indispensable pour trancher la filiation exacte d'Yvonne (candidat Jean-Baptiste Bernadicou × Marie-Louise Gambade à Maslacq face au second nouveau-né Fernand Bernadicou, né à Maslacq 49 jours plus tard)."
+  },
+  {
+    "title": "Avant 1752 à Ossages et lien avec Arracq",
+    "badgeStatus": "hypothese",
+    "badgeLabel": "Non tranché",
+    "bodyHtml": "Deux actes paroissiaux d'Ossages (AD40, <code>1 MiEC 214</code>) trancheraient la 10<sup>e</sup> génération : le mariage du 12 février 1752 (<i>Bernard Dessarps × Françoise Guichemerre</i>, non filiatif dans l'index) et la sépulture du 4 décembre 1725 (<i>Bernard Desarps</i>, seize jours après le baptême du fils de Pierre de Sarps × Jeanne Labaste). En parallèle, le contrat de mariage parisien <code>AN MC/LXV/172</code> (22 novembre 1710) reste à consulter pour la branche d'Arracq."
+  }
+]
