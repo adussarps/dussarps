@@ -107,6 +107,7 @@ main#contenu {
 .key-notes > *,
 .chrono-detail > *,
 .bib-groups > *,
+.social-grid > *,
 .docs-grid > * {
   min-width: 0;
 }
@@ -2433,19 +2434,235 @@ code {
 }
 
 /* =========================================================================
-   VUE 4 — ENQUÊTES, QUESTIONS OUVERTES, BIBLIOGRAPHIE & COTES
+   VUE 4 — ENQUÊTES, ANALYSE SOCIALE, QUESTIONS OUVERTES, BIBLIOGRAPHIE & COTES
    ========================================================================= */
+.social-section,
 .inquiries-section,
 .questions-section,
 .bib-section {
   padding-bottom: 40px;
 }
 
+.inquiries-section,
 .questions-section,
 .bib-section,
 .cotes-footer {
   padding-top: 36px;
   border-top: 1px solid var(--line);
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.social-card {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  overflow-wrap: break-word;
+}
+
+.social-card.social-wide {
+  grid-column: 1 / -1;
+}
+
+.social-card-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.social-card-head h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.32;
+}
+
+.social-num {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--paper-tint);
+  border: 1px solid var(--line-strong);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.social-lead {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--ink-soft);
+}
+
+.social-strata {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.social-stratum {
+  padding: 10px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+}
+
+.social-stratum.is-highlight {
+  background: var(--accent-soft);
+  border-color: rgba(140, 58, 43, 0.28);
+  border-left: 3px solid var(--accent);
+}
+
+.social-stratum-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.social-stratum-rank {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.social-stratum.is-highlight .social-stratum-rank {
+  color: var(--accent);
+}
+
+.social-stratum-detail {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.56;
+  color: var(--ink-soft);
+}
+
+.social-sources {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  line-height: 1.56;
+  color: var(--muted);
+}
+
+.social-card a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(140, 58, 43, 0.35);
+}
+
+.social-card a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.social-card code {
+  overflow-wrap: anywhere;
+}
+
+.social-terms {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.social-term-dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin-bottom: 3px;
+}
+
+.social-term-word {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.social-term-cote {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.social-term-dd {
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.56;
+  color: var(--ink-soft);
+}
+
+.social-term-dd:last-of-type {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.social-trajectory {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.social-step {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.social-step:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.social-step-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin-bottom: 4px;
+}
+
+.social-step-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.social-step-detail {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.56;
+  color: var(--ink-soft);
 }
 
 .separation-notice {
@@ -2997,6 +3214,7 @@ code {
 
   .viz-grid-2,
   .key-notes,
+  .social-grid,
   .bib-groups,
   .bars {
     grid-template-columns: 1fr;
@@ -3115,6 +3333,10 @@ code {
     font-size: 11px;
     padding: 5px 8px;
   }
+
+  .social-card {
+    padding: 14px;
+  }
 }
 
 /* =========================================================================
@@ -3166,6 +3388,7 @@ code {
   .tree-frame,
   .dossier-block,
   .viz-card,
+  .social-card,
   .branch-card,
   .bib-card,
   .miss {

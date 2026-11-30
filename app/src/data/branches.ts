@@ -316,3 +316,127 @@ export const OPEN_QUESTIONS: ReadonlyArray<OpenQuestion> = [
     "bodyHtml": "Deux actes paroissiaux d'Ossages (AD40, <code>1 MiEC 214</code>) trancheraient la 10<sup>e</sup> génération : le mariage du 12 février 1752 (<i>Bernard Dessarps × Françoise Guichemerre</i>, non filiatif dans l'index) et la sépulture du 4 décembre 1725 (<i>Bernard Desarps</i>, seize jours après le baptême du fils de Pierre de Sarps × Jeanne Labaste). En parallèle, le contrat de mariage parisien <code>AN MC/LXV/172</code> (22 novembre 1710) reste à consulter pour la branche d'Arracq."
   }
 ]
+
+export interface SocialStratum {
+  readonly rank: number
+  readonly labelHtml: string
+  readonly detailHtml: string
+  readonly highlight?: boolean
+}
+
+export interface SocialTermEntry {
+  readonly termHtml: string
+  readonly coteHtml: string
+  readonly detailHtml: string
+}
+
+export interface SocialStepEntry {
+  readonly headingHtml: string
+  readonly badgeStatus: BadgeStatus
+  readonly badgeLabel: string
+  readonly detailHtml: string
+}
+
+export interface SocialAnalysisData {
+  readonly strataIntroHtml: string
+  readonly strata: ReadonlyArray<SocialStratum>
+  readonly strataSourcesHtml: string
+  readonly termsIntroHtml: string
+  readonly terms: ReadonlyArray<SocialTermEntry>
+  readonly trajectoryIntroHtml: string
+  readonly trajectory: ReadonlyArray<SocialStepEntry>
+}
+
+export const SOCIAL_ANALYSIS: SocialAnalysisData = {
+  strataIntroHtml:
+    "Dans les pays de l'Adour (Chalosse et Béarn, XVIII<sup>e</sup>–début XX<sup>e</sup> siècle), le métayage ne se confond ni avec le salariat journalier ni avec l'artisanat rural : il constitue la strate centrale du village gascon.",
+  strata: [
+    {
+      rank: 1,
+      labelHtml: "<b>Propriétaires rentiers / maîtres</b> (<i>lou mèstre</i>)",
+      detailHtml:
+        "Nobles, robins ou bourgeois possédant plusieurs métairies (par exemple la branche <i>Desarps d'Arracq</i> à Tilh, 1720–1803)."
+    },
+    {
+      rank: 2,
+      labelHtml: "<b>Propriétaires-cultivateurs / maîtres de maison</b> (<i>ostau</i>)",
+      detailHtml:
+        "Exploitants propriétaires de leur maison et de leurs terres, inscrits dans la continuité d'un <i>ostau</i>."
+    },
+    {
+      rank: 3,
+      highlight: true,
+      labelHtml: "<b>Métayers / <i>colons partiaires</i></b>",
+      detailHtml:
+        "Groupe social majoritaire dans les Landes — encore <b>80 % de la surface agricole utile</b> du département en 1921, et <b>74 % en 1945</b>. Chefs d'exploitation sans terre, logés avec leur famille dans une métairie entière et disposant d'un attelage de bœufs en polyculture, mais tenus par un bail de partage des récoltes (moitié ou cinquièmes) et révocables en fin de bail — d'où la mobilité de métairie en métairie (<i>Petit Lahitte</i> → <i>Tolou</i> → <i>Tilh</i>)."
+    },
+    {
+      rank: 4,
+      labelHtml: "<b>Artisans ruraux</b>",
+      detailHtml:
+        "Forgerons, sabotiers, charpentiers, meuniers, boulangers (par exemple la branche <i>Dussarps</i> de Rivière-Saas-et-Gourby aux XIX<sup>e</sup>–XX<sup>e</sup> siècles)."
+    },
+    {
+      rank: 5,
+      labelHtml: "<b>Journaliers et domestiques</b>",
+      detailHtml:
+        "Salariés agricoles sans bail ni attelage, couche la plus précaire de la société villageoise."
+    }
+  ],
+  strataSourcesHtml:
+    "<b>Sources :</b> <b>Hélène Bahus-Lescourret</b>, <a href=\"https://www.persee.fr/doc/anami_0003-4398_1999_num_111_225_2612\" target=\"_blank\" rel=\"noopener\">« La révolte des métayers du Bas-Adour dans les années vingt »</a>, <i>Annales du Midi</i>, n° 225, 1999, p. 47–63 (Persée — 80 % de la SAU landaise en métayage en 1921, 74 % en 1945) ; <b>Anne Zink</b>, <i>L'héritier de la maison</i> (EHESS, 1993 — <a href=\"https://www.persee.fr/doc/anami_0003-4398_1994_num_106_205_2402_t1_0103_0000_4\" target=\"_blank\" rel=\"noopener\">compte rendu <i>Annales du Midi</i>, 1994, Persée</a>) et <i>Clochers et troupeaux</i> (1997) ; <b>Fabien Conord</b>, <i>La terre des autres. Le métayage en France depuis 1889</i> (2018 — <a href=\"https://www.persee.fr/doc/anami_0003-4398_2019_num_131_305_8990_t13_0230_0000_2\" target=\"_blank\" rel=\"noopener\">compte rendu <i>Annales du Midi</i>, 2019, Persée</a>) ; <a href=\"https://www.museedelachalosse.fr/\" target=\"_blank\" rel=\"noopener\"><b>Musée de la Chalosse</b></a> (domaine de Carcher, Montfort-en-Chalosse).",
+  termsIntroHtml:
+    "Les qualificatifs professionnels relevés dans les registres d'Ossages et de Tilh doivent être lus selon les usages administratifs chalossais et non d'après leur sens dans d'autres régions.",
+  terms: [
+    {
+      termHtml: "<code>Colon</code>",
+      coteHtml: "Ossages 1819 · <code>AD40 6 M 105</code>",
+      detailHtml:
+        "Terme administratif exact du métayer (<i>colon partiaire</i>), appliqué à <i>Jean Pierre Desarps</i> au <i>Petit Lahitte</i> et à <i>Jean Desarps</i> au <i>Tolou</i>."
+    },
+    {
+      termHtml: "<code>Laboureur</code> / <code>cultivateur</code>",
+      coteHtml: "Tilh 1858–1925 · <code>4 E 316/17, /19, /20, /24</code>",
+      detailHtml:
+        "Terme générique chalossais désignant tout exploitant travaillant la terre avec un attelage (métayer comme petit propriétaire), contrairement au gros fermier de grande culture de Beauce."
+    },
+    {
+      termHtml: "<code>Cultivateur — Patron</code>",
+      coteHtml: "Tilh 1921 · <code>6 M 176</code>, p. 34, ménage n° 31",
+      detailHtml:
+        "Indique pour <i>Jean Dussarps</i> (né en 1858) le statut de chef d'exploitation non salarié ; seule la matrice cadastrale de Tilh permettrait de trancher entre propriété et métayage à <i>Grand-Gaüzé</i>."
+    }
+  ],
+  trajectoryIntroHtml:
+    "D'une branche à l'autre, les actes lus révèlent une gradation nette entre aisance paysanne d'<i>ostau</i>, métayage doté, salariat journalier et sortie de la terre au XX<sup>e</sup> siècle.",
+  trajectory: [
+    {
+      headingHtml: "Bonnut, maison <i>Arnauton</i> (<code>Sousleys</code>, 1690–1824)",
+      badgeStatus: "acte",
+      badgeLabel: "AD64 5Mi135/1",
+      detailHtml:
+        "Quatre générations continues sur le même <i>ostau</i> béarnais et signatures autographes dès <b>1752</b> (<i>de Sousleis</i>) et <b>1777</b> (<i>B Sousleys</i>), marqueurs d'une petite aisance paysanne établie."
+    },
+    {
+      headingHtml: "Ossages → Tilh (<code>Dussarps</code>, <code>Gaïts</code>, <code>Dubroca</code>)",
+      badgeStatus: "acte",
+      badgeLabel: "AD40 4 E 316",
+      detailHtml:
+        "Chefs de métairie (<i>colons</i> en 1819), puis signatures masculines fin XIX<sup>e</sup>–début XX<sup>e</sup> siècle et <b>trois contrats de mariage notariés</b> — <b>1897</b> (Me Paul Borie à Dax, <code>4 E 316/19</code> <code>f081–82</code>), <b>1920</b> (Me Gaston Lolom à Amou, <code>4 E 316/24</code> <code>f103–104</code>) et <b>1925</b> (Me Gascouin à Orthez, <code>4 E 316/24</code> <code>f153–154</code>) — signe d'un petit patrimoine mobilier et dotal à encadrer."
+    },
+    {
+      headingHtml: "Maslacq (<code>Victor</code>, 1823)",
+      badgeStatus: "acte",
+      badgeLabel: "AD64 5Mi367/1",
+      detailHtml:
+        "Père inscrit <b>journalier</b> et <b>illettré</b> à la naissance de Jeanne Victor (<code>AD64 5Mi367/1</code>, v. 1402) — et, si la Piste A de Baigts-de-Béarn se confirme, <i>enfant trouvé à l'hospice d'Orthez</i> (<code>5Mi87/1</code>, v. 1455). L'alliance <i>Jean Dussarps × Jeanne Victor</i> relie deux échelons voisins du monde rural sans terre."
+    },
+    {
+      headingHtml: "XX<sup>e</sup> siècle (<code>Georges Dussarps</code>, 1926–2014)",
+      badgeStatus: "officiel",
+      badgeLabel: "1926–2014",
+      detailHtml:
+        "Sortie de la terre par la carrière militaire (15 ans, <i>maréchal des logis-major</i>, Médaille militaire en 1960, <a href=\"https://www.unabcc.org/app/download/19762011/BULLETIN+n%C2%B0+9.pdf\" target=\"_blank\" rel=\"noopener\"><i>Bulletin n° 9</i> du 6<sup>e</sup> RCA</a>), puis salariat industriel au <b>complexe de Lacq</b>, syndicalisme, trois mandats municipaux à Saint-Girons-en-Béarn et ordre national du Mérite en 2013 (<a href=\"https://www.sudouest.fr/pyrenees-atlantiques/sauveterre-de-bearn/le-deces-du-truculent-georges-dussarps-8505762.php\" target=\"_blank\" rel=\"noopener\"><i>Sud-Ouest</i>, 14/07/2014</a> ; <a href=\"https://archives.legiondhonneur.fr/rechercher/liste-unique-des-decores-publique?detail=710295\" target=\"_blank\" rel=\"noopener\">Grande Chancellerie, fiche <code>710295</code></a>)."
+    }
+  ]
+}

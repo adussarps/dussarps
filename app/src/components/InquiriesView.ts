@@ -2,7 +2,7 @@ import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { ARCHIVE_COTES, BIB_GROUPS } from "../data/bibliography.ts"
-import { BRANCHES, OPEN_QUESTIONS } from "../data/branches.ts"
+import { BRANCHES, OPEN_QUESTIONS, SOCIAL_ANALYSIS } from "../data/branches.ts"
 import { DOCS } from "../data/docs.ts"
 import { Badge, RichText } from "./RichText.ts"
 
@@ -44,13 +44,103 @@ export const InquiriesView = InquiriesViewDef.make({
   },
   view: (h, model) =>
     h.div.class("view-inquiries").children(
-      h.section.class("wrap", "inquiries-section").children(
+      h.section.class("wrap", "social-section").children(
         h.div.class("view-intro").children(
-          h.div.class("kicker").children("Dossiers thématiques · Archives & bibliographie"),
-          h.h2.children("Branches parallèles et figures documentées"),
+          h.div.class("kicker").children("Histoire sociale · Dossiers thématiques · Archives & bibliographie"),
+          h.h2.children("Analyse sociale : métayers, laboureurs et trajectoires (1690–2014)"),
           h.p.class("sub").children(
-            "Foyers et individus repérés au cours de l'enquête, présentés à part de l'arbre direct."
+            "Position du métayage dans les Landes et le Béarn, lecture critique du vocabulaire des registres et gradation sociale observée dans l'arbre."
           )
+        ),
+        h.div.class("social-grid").children(
+          h.article.class("social-card", "social-wide").children(
+            h.div.class("social-card-head").children(
+              h.span.class("social-num").children("1"),
+              h.h3.children(
+                "Un groupe social à part entière dans les Landes (ni journaliers, ni artisans)"
+              )
+            ),
+            h.p.class("social-lead").children(
+              RichText(h, SOCIAL_ANALYSIS.strataIntroHtml)
+            ),
+            h.ol.class("social-strata").children(
+              ...SOCIAL_ANALYSIS.strata.map((st) =>
+                h.li
+                  .class("social-stratum", st.highlight === true && "is-highlight")
+                  .children(
+                    h.div.class("social-stratum-label").children(
+                      h.span.class("social-stratum-rank").children(`${st.rank}.`),
+                      h.span.children(RichText(h, st.labelHtml))
+                    ),
+                    h.p.class("social-stratum-detail").children(
+                      RichText(h, st.detailHtml)
+                    )
+                  )
+              )
+            ),
+            h.p.class("social-sources").children(
+              RichText(h, SOCIAL_ANALYSIS.strataSourcesHtml)
+            )
+          ),
+          h.article.class("social-card").children(
+            h.div.class("social-card-head").children(
+              h.span.class("social-num").children("2"),
+              h.h3.children(
+                RichText(
+                  h,
+                  "Critique du vocabulaire des archives (<code>colon</code>, <code>laboureur</code>, <code>cultivateur</code>, <code>patron</code>)"
+                )
+              )
+            ),
+            h.p.class("social-lead").children(
+              RichText(h, SOCIAL_ANALYSIS.termsIntroHtml)
+            ),
+            h.dl.class("social-terms").children(
+              ...SOCIAL_ANALYSIS.terms.flatMap((entry) => [
+                h.dt.class("social-term-dt").children(
+                  h.span.class("social-term-word").children(
+                    RichText(h, entry.termHtml)
+                  ),
+                  h.span.class("social-term-cote").children(
+                    RichText(h, entry.coteHtml)
+                  )
+                ),
+                h.dd.class("social-term-dd").children(
+                  RichText(h, entry.detailHtml)
+                )
+              ])
+            )
+          ),
+          h.article.class("social-card").children(
+            h.div.class("social-card-head").children(
+              h.span.class("social-num").children("3"),
+              h.h3.children("Gradation sociale observée dans l'arbre (1690–2014)")
+            ),
+            h.p.class("social-lead").children(
+              RichText(h, SOCIAL_ANALYSIS.trajectoryIntroHtml)
+            ),
+            h.ul.class("social-trajectory").children(
+              ...SOCIAL_ANALYSIS.trajectory.map((step) =>
+                h.li.class("social-step").children(
+                  h.div.class("social-step-head").children(
+                    h.span.class("social-step-title").children(
+                      RichText(h, step.headingHtml)
+                    ),
+                    Badge(h, step.badgeStatus, step.badgeLabel)
+                  ),
+                  h.p.class("social-step-detail").children(
+                    RichText(h, step.detailHtml)
+                  )
+                )
+              )
+            )
+          )
+        )
+      ),
+      h.section.class("wrap", "inquiries-section").children(
+        h.h2.children("Branches parallèles et figures documentées"),
+        h.p.class("sub").children(
+          "Foyers et individus repérés au cours de l'enquête, présentés à part de l'arbre direct."
         ),
         h.p.class("separation-notice").children(
           h.b.children("Séparation des dossiers : "),
