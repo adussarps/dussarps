@@ -10,7 +10,7 @@ En ligne : **https://adussarps.github.io/dussarps/**
 ```
 index.html          l'enquête (CSS et JS inclus)
 registres.html      les registres feuilletables (grilles générées, voir plus bas)
-assets/             images optimisées de l'enquête (5,8 Mo)
+assets/             images optimisées de l'enquête (5,9 Mo)
 archives/           registres entiers, page par page (225 Mo, 837 vues)
 tools/              import et génération des planches de vignettes
 .nojekyll           désactive la compilation Jekyll sur GitHub Pages
@@ -21,12 +21,12 @@ PUBLISH.md          état de la publication et procédure de mise à jour
 ## Sections
 
 1. **Le point de départ** — l'acte de naissance de Georges Dussarps, 26 juin 1926, Tilh (4 E 316/24), avec accès direct à la liseuse et au registre.
-2. **L'arbre et les fiches** — explorateur généalogique interactif sur neuf générations (G9 à G2, 1752-2014, 18 nœuds cliquables), distinguant visuellement les filiations prouvées sur actes lus (G3-G7), les générations établies par indexation croisée (G8-G9) et la génération suivante non publiée (G2). Cliquer ou activer au clavier un nœud ouvre sa fiche détaillée (dates, professions, fratrie, statut de preuve, pièce manquante et liens directs vers la liseuse et les registres).
-3. **La chronologie** — douze jalons cliquables de 1633 à 2014 (dont 1752, 1806, 1895, 1903 et 1915), avec source et accès direct à la pièce dans la liseuse lorsqu'elle est conservée sur le site.
+2. **L'arbre et les fiches** — explorateur généalogique interactif sur neuf générations (G9 à G2, 1752-2014, 19 nœuds cliquables, dont Alexis Gaïts × Jeanne Dubroca en G5), distinguant visuellement les filiations prouvées sur actes lus (G3-G7), les générations établies par indexation croisée (G8-G9) et la génération suivante non publiée (G2). Cliquer ou activer au clavier un nœud ouvre sa fiche détaillée (dates, professions, fratrie, statut de preuve, pièce manquante et liens directs vers la liseuse et les registres).
+3. **La chronologie** — douze jalons cliquables de 1633 à 2014 (dont 1752, 1806, 1895, 1903, 1915/1823 et 1925–1926), avec source et accès direct à la pièce dans la liseuse lorsqu'elle est conservée sur le site.
 4. **Cartographie et graphies** — 206 individus recensés dans l'index collaboratif des Landes (1807-1936, sur un fonds couvrant 1793-1936), répartis sur 22 communes (+ Tilh à zéro dans l'index, 10 mentions lues en 1819). Filtres interactifs (`Toutes 206`, `Dessarps 129`, `Dussarps 72`, `Desarps 5`), carte schématique SVG du bassin de l'Adour cliquable par commune, graphique comparatif empilé des six principaux foyers, barres par commune et répartition par année de recensement avec note méthodologique.
 5. **Branches parallèles et figures documentées** — cinq dossiers présentés à part de l'arbre direct : Saint-Girons-en-Béarn (1729-1891), la branche de cour *Desarps d'Arracq* et le poète « M. Desarps » (1710-1824, avec note d'hypothèse argumentée), les métayers d'Ossages et le foyer Pierre Dessarps (1781-1921, cousinage germain établi par indexation croisée), Rivière-Saas-et-Gourby (1807-1936), et la particule `de Sarps` (1690) avec le foyer de Bonnut.
-6. **La liseuse** — vingt-deux documents feuilletés un par un (dont les décès de Jean Dussarps en 1895, Louis Dussarps en 1898, Jean-Baptiste Sousleys en 1903 et Jeanne Victor en 1915), filtres par lieu (`Tous 22`, `Béarn 5`, `Tilh 16`, `Rivière 1`), bande de vignettes cliquables et agrandissement plein écran.
-7. **Questions ouvertes** — les trois points non tranchés (Jeanne Victor à Maslacq, parents de Jeanne Gaits, jonction avant 1752 à Ossages et contrat d'Arracq) et les cotes exactes qui permettraient de les vérifier.
+6. **La liseuse** — vingt-cinq documents feuilletés un par un (dont la naissance de Jeanne Victor à Maslacq en 1823, les décès de Jean Dussarps en 1895, Louis Dussarps en 1898, Jean-Baptiste Sousleys en 1903 et Jeanne Victor en 1915, et le mariage Jean Dussarps × Jeanne Gaïts à Tilh en 1925), filtres par lieu (`Tous 25`, `Béarn 6`, `Tilh 18`, `Rivière 1`), bande de vignettes cliquables et agrandissement plein écran.
+7. **Questions ouvertes** — les trois points non tranchés (pistes A et B de Baigts-de-Béarn pour Victor × Rey, branche Gaïts × Dubroca à Arsague et mariage de 1950, jonction avant 1752 à Ossages et contrat d'Arracq) et les cotes exactes qui permettraient de les vérifier.
 
 `assets/acte-1729.jpg` reste dans le dossier mais n'est plus référencé par la page : la liseuse
 affiche `bearn-1729-page.jpg` et `bearn-1729-zoom.jpg`, plus lisibles. Le fichier est conservé.
@@ -44,24 +44,26 @@ personne ajoutée au site doit avoir plus de 100 ans, ou être décédée et dé
 | 4 E 316/19 | Mariages de Tilh, 1890-1909 | AD Landes |
 | 4 E 316/20 | Décès de Tilh, 1890-1909 | AD Landes |
 | 4 E 316/23 | Décès de Tilh, 1910-1921 | AD Landes |
-| 4 E 316/24 | État civil de Tilh, 1922-1927 | AD Landes |
+| 4 E 316/24 | État civil de Tilh, 1922-1927 (mariages 1910-1927) | AD Landes |
 | 6 M 86 | Recensement de Rivière-Saas-et-Gourby, 1807 | AD Landes |
 | 6 M 102 | Recensement de Dax, 1819 | AD Landes |
 | 6 M 105 | Recensement de population (Ossages, Tilh, Habas), 1819 | AD Landes |
 | 6 M 176 | Recensement de Tilh, 1921 | AD Landes |
 | GG 1 / 5Mi479/1 | Registre paroissial de Saint-Girons-en-Béarn (1729), état civil (1816, 1870) | AD Pyrénées-Atlantiques |
+| 5Mi367/1, 5Mi367/2 | État civil de Maslacq (naissances Victor 1823, 1827, 1832 ; décès 1832) | AD Pyrénées-Atlantiques |
+| 5Mi87/1, 5Mi87/2 | État civil de Baigts-de-Béarn (mariage 1819 ; décès 1845 et 1857) | AD Pyrénées-Atlantiques |
 | F/7/5196/2 | Dossier d'émigré de Jean Louis Sarps (1791-1815) | Archives nationales |
 
-Trois cotes antérieures à 1870, non numérisées aux AD40, sont citées dans « Questions ouvertes » et au pied de page :
+Des cotes antérieures à 1870, non numérisées aux AD40, sont citées dans « Questions ouvertes » et au pied de page :
 `4 E 214/6` (naissances d'Ossages 1832-1869), `4 E 214/8` (mariages d'Ossages 1832-1869) et
-`4 E 316/10` (mariages de Tilh 1850-1869).
+`4 E 316/9–10` (mariages de Tilh 1832-1869).
 
 Tous les actes cités sont librement communicables (délai de 75 ans, code du patrimoine, art. L. 213-1
 et L. 213-2).
 
 ## Impression et partage
 
-La page a une feuille `@media print` : barre de navigation, filtres, vignettes, lightbox et flèches masqués, cartes de branches parallèles ouvertes automatiquement avant impression (`beforeprint`), sections fluides sans pages vides. La liseuse imprime le document affiché, suivi de l'inventaire des vingt-deux documents en liste sur deux colonnes. `Ctrl`/`Cmd` + `P` suffit.
+La page a une feuille `@media print` : barre de navigation, filtres, vignettes, lightbox et flèches masqués, cartes de branches parallèles ouvertes automatiquement avant impression (`beforeprint`), sections fluides sans pages vides. La liseuse imprime le document affiché, suivi de l'inventaire des vingt-cinq documents en liste sur deux colonnes. `Ctrl`/`Cmd` + `P` suffit.
 
 Les balises `og:` et `twitter:` pointent vers l'adresse publique. Elles sont absolues : à remettre à
 jour si le nom du dépôt ou le domaine changent (voir `PUBLISH.md`).
