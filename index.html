@@ -71,7 +71,7 @@
   .wrap{max-width:1160px; margin:0 auto; padding:0 28px}
   section{padding:76px 0; border-top:1px solid var(--line); scroll-margin-top:48px}
   section:first-of-type{border-top:none}
-  .tree-layout > *, .viz-grid > *, .viz-grid-2 > *, .hero > *, .cards > *, .key-notes > *, .chrono-detail > *{min-width:0}
+  .tree-layout > *, .viz-grid > *, .viz-grid-2 > *, .hero > *, .cards > *, .key-notes > *, .chrono-detail > *, .bib-groups > *{min-width:0}
 
   /* barre de navigation discrète et fixe */
   .topbar{
@@ -679,6 +679,40 @@
   .miss p{margin:0; font-size:14.5px; color:var(--muted); line-height:1.58}
   .miss code{font-family:var(--mono); font-size:12px; color:var(--ink); background:var(--paper-tint); padding:1px 5px; overflow-wrap:anywhere}
 
+  /* BIBLIOGRAPHIE ET CONTEXTE HISTORIQUE */
+  .bib-groups{display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start}
+  .bib-card{
+    background:var(--paper-card); border:1px solid var(--line); border-top:2px solid var(--gold);
+    padding:20px 22px 18px; border-radius:2px;
+  }
+  .bib-card.bib-wide{grid-column:1 / -1}
+  .bib-card h3{
+    font-family:var(--serif); font-size:18.5px; font-weight:600; margin:0 0 14px;
+    padding-bottom:10px; border-bottom:1px solid var(--line); color:var(--ink);
+  }
+  .bib-list{list-style:none; margin:0; padding:0}
+  .bib-list > li{
+    padding:10px 0; border-bottom:1px solid var(--line);
+    font-size:14.5px; line-height:1.58; color:var(--ink-soft);
+    overflow-wrap:break-word;
+  }
+  .bib-list > li:first-child{padding-top:0}
+  .bib-list > li:last-child{padding-bottom:0; border-bottom:none}
+  .bib-list b{color:var(--ink)}
+  .bib-list a{
+    color:var(--accent); text-decoration:none;
+    border-bottom:1px solid rgba(140,58,43,.35);
+    transition:color .16s ease, border-color .16s ease;
+  }
+  .bib-list a:hover{color:var(--ink); border-bottom-color:var(--ink)}
+  .bib-sublist{
+    list-style:none; margin:8px 0 0; padding:0 0 0 12px;
+    border-left:2px solid var(--line);
+    font-size:14px; line-height:1.52;
+  }
+  .bib-sublist li{margin-bottom:5px}
+  .bib-sublist li:last-child{margin-bottom:0}
+
   footer{
     border-top:1px solid var(--line); padding:48px 0 72px;
     font-family:var(--sans); font-size:12px; color:var(--muted); line-height:1.55;
@@ -717,6 +751,8 @@
     .hero{grid-template-columns:minmax(0,1fr); gap:28px}
     .cards{grid-template-columns:minmax(0,1fr)}
     .key-notes{grid-template-columns:minmax(0,1fr)}
+    .bib-groups{grid-template-columns:minmax(0,1fr)}
+    .bib-card.bib-wide{grid-column:auto}
   }
   @media(max-width:640px){
     .tree-scroll .tree{min-width:740px}
@@ -760,8 +796,8 @@
     section:first-of-type{border-top:none}
     footer{border-top:1px solid #d8d0c1; padding:12pt 14mm 10mm}
     h1{font-size:30pt; margin:.08em 0 .06em}
-    h2{font-size:14.5pt; break-after:avoid}
-    h3{font-size:12pt; break-after:avoid}
+    h2{font-size:14.5pt; break-after:avoid; break-inside:avoid}
+    h3{font-size:12pt; break-after:avoid; break-inside:avoid}
     .sub{margin-bottom:10pt; font-size:10pt}
     figure,.miss,.bar,.facts li,.dossier,.chrono-detail,.viz-card,.key-note,.branch-card{break-inside:avoid}
     .hero{grid-template-columns:1.1fr .9fr; gap:14pt}
@@ -774,6 +810,11 @@
     .viz-grid,.viz-grid-2{grid-template-columns:1fr 1fr; gap:12pt}
     .key-notes{grid-template-columns:1fr 1fr; gap:10pt}
     .cards{grid-template-columns:1fr 1fr 1fr; gap:10pt}
+    .bib-groups{grid-template-columns:1fr 1fr; gap:10pt}
+    .bib-card{padding:10pt 12pt; break-inside:auto}
+    .bib-card.bib-wide{grid-column:1 / -1; break-inside:avoid}
+    .bib-list > li{break-inside:avoid; padding:5pt 0}
+    .bib-list a{border-bottom:none}
     .stage{display:block; height:auto; min-height:0; background:none; border:0; overflow:visible}
     .stage .doc{height:auto; cursor:auto}
     .stage .doc img{height:auto; max-height:135mm}
@@ -798,6 +839,7 @@
       <a href="#branches">Branches parallèles</a>
       <a href="#liseuse">Liseuse</a>
       <a href="#manque">Questions ouvertes</a>
+      <a href="#bibliographie">Bibliographie</a>
       <a class="ext" href="registres.html">Registres complets</a>
     </div>
   </div>
@@ -1437,6 +1479,49 @@
         <span class="badge hypothese">Non tranché</span>
       </div>
       <p>Deux actes paroissiaux d'Ossages (AD40, <code>1 MiEC 214</code>) trancheraient la 10<sup>e</sup> génération : le mariage du 12 février 1752 (<i>Bernard Dessarps × Françoise Guichemerre</i>, non filiatif dans l'index) et la sépulture du 4 décembre 1725 (<i>Bernard Desarps</i>, seize jours après le baptême du fils de Pierre de Sarps × Jeanne Labaste). En parallèle, le contrat de mariage parisien <code>AN MC/LXV/172</code> (22 novembre 1710) reste à consulter pour la branche d'Arracq.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BIBLIOGRAPHIE ET CONTEXTE HISTORIQUE -->
+<section class="wrap" id="bibliographie">
+  <h2>Bibliographie et contexte historique</h2>
+  <p class="sub">Études d'histoire rurale et sources imprimées sur la Chalosse, le Bas-Adour et les Landes (XVII<sup>e</sup>–XX<sup>e</sup> siècles).</p>
+
+  <div class="bib-groups">
+    <div class="bib-card">
+      <h3>Revue historique des Landes et textes de Jean-Louis de Sarps (Gallica / BnF)</h3>
+      <ul class="bib-list">
+        <li><b><i>Bulletin de la Société de Borda</i></b> (Dax, depuis 1876 ; années 1876–1945 en accès libre sur <a href="https://gallica.bnf.fr/ark:/12148/cb34376184g/date" target="_blank" rel="noopener">Gallica</a> et <a href="https://www.societe-borda.com/" target="_blank" rel="noopener">site de la Société de Borda</a>). Revue de référence sur l'histoire des Landes (Tilh, Ossages, Chalosse, métayage).</li>
+        <li><b>Abbé Antoine Degert</b>, « Un poète dacquois [Jean-Louis de Sarps] », <i>Bulletin de la Société de Borda</i>, 22<sup>e</sup> année, <b>1897</b>, p. 1–16 (<a href="https://gallica.bnf.fr/ark:/12148/cb34376184g/date" target="_blank" rel="noopener">Gallica — année 1897, p. 1–16</a>). Identification de « M. Desarps » d'après les papiers familiaux d'Avezac de Moran.</li>
+        <li><b>Œuvres imprimées de Jean-Louis de Sarps (« M. Desarps »)</b> sur Gallica :
+          <ul class="bib-sublist">
+            <li><a href="https://gallica.bnf.fr/ark:/12148/bpt6k5440733v" target="_blank" rel="noopener"><i>Épître sur le danger et l'injustice de ne pas assez honorer les emplois de finance</i></a> (1812)</li>
+            <li><a href="https://gallica.bnf.fr/ark:/12148/bpt6k6234458b" target="_blank" rel="noopener"><i>La Censure</i></a> (1814)</li>
+            <li><a href="https://gallica.bnf.fr/ark:/12148/bpt6k6370041s" target="_blank" rel="noopener"><i>Épître en vers sur l'alliance des beaux-arts et des travaux plus sérieux</i></a> (1814)</li>
+            <li><a href="https://gallica.bnf.fr/ark:/12148/bpt6k63714135" target="_blank" rel="noopener"><i>Mon retour à Versailles, lieu de ma naissance</i></a> (1814)</li>
+            <li><a href="https://gallica.bnf.fr/ark:/12148/bpt6k6371407f" target="_blank" rel="noopener"><i>Le Ridicule et les poches… et une Épître en vers sur les emplois de finance</i></a> (1815)</li>
+          </ul>
+        </li>
+        <li><b>Inventaire Condorcet</b> — <a href="https://www.inventaire-condorcet.com/Inventaire/Personnes_institutions?ID=306" target="_blank" rel="noopener">notice de Jean-François Desarps d'Arracq (ID 306)</a> (~1720–1784, mort à Tilh, correspondant de l'Académie des sciences en 1783).</li>
+      </ul>
+    </div>
+
+    <div class="bib-card">
+      <h3>Histoire rurale : la maison, les coutumes et le métayage (Chalosse &amp; Béarn)</h3>
+      <ul class="bib-list">
+        <li><b>Anne Zink</b>, <i>L'héritier de la maison. Géographie coutumière du Sud-Ouest de la France sous l'Ancien Régime</i> (EHESS, 1993 — <a href="https://www.persee.fr/doc/anami_0003-4398_1994_num_106_205_2402_t1_0103_0000_4" target="_blank" rel="noopener">compte rendu <i>Annales du Midi</i>, 1994, Persée</a>) ; <i>Clochers et troupeaux</i> (1997) ; <a href="https://doi.org/10.4000/books.psorbonne.2635" target="_blank" rel="noopener"><i>Pays ou circonscriptions</i></a> (Publications de la Sorbonne, 2000). Étude de référence sur l'<i>ostau</i>, le droit d'aînesse et les confins Béarn–Chalosse–Landes.</li>
+        <li><b>Hélène Bahus-Lescourret</b>, <a href="https://www.persee.fr/doc/anami_0003-4398_1999_num_111_225_2612" target="_blank" rel="noopener">« La révolte des métayers du Bas-Adour dans les années vingt »</a>, <i>Annales du Midi</i>, t. 111, n° 225, <b>1999</b>, p. 47–63 (texte intégral sur Persée). Le système du métayage en Bas-Adour et Chalosse (80 % des terres landaises en 1921, baux, partage des récoltes, grèves de 1920).</li>
+        <li><b>Fabien Conord</b>, <i>La terre des autres. Le métayage en France depuis 1889</i> (Éditions du Bourg, 2018 — <a href="https://www.persee.fr/doc/anami_0003-4398_2019_num_131_305_8990_t13_0230_0000_2" target="_blank" rel="noopener">compte rendu <i>Annales du Midi</i>, 2019, Persée</a>).</li>
+        <li><b>Colonel Jean-François Massie</b>, <i>Les Massie, de Habas, en Chalosse, depuis 1580</i> (Pau, 1985 — <a href="https://www.persee.fr/doc/anami_0003-4398_1987_num_99_180_2167_t1_0516_0000_3" target="_blank" rel="noopener">compte rendu <i>Annales du Midi</i>, 1987, Persée</a>). Monographie sur la commune voisine de Habas.</li>
+      </ul>
+    </div>
+
+    <div class="bib-card bib-wide">
+      <h3>Patrimoine matériel</h3>
+      <ul class="bib-list">
+        <li><a href="https://www.museedelachalosse.fr/" target="_blank" rel="noopener"><b>Musée de la Chalosse</b></a> (domaine de Carcher, Montfort-en-Chalosse, à 20 km de Tilh) : domaine agricole du XIX<sup>e</sup> siècle conservant côte à côte une maison de maître et une maison de métayer en torchis et adobe (avec le <i>sòu</i> central, le chai et le four à pain).</li>
+      </ul>
     </div>
   </div>
 </section>
