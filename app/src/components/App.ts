@@ -1,10 +1,11 @@
 import { Command, Subscription, UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Effect, Schema } from "effect"
+import type { MapLayerId } from "../data/types.ts"
 import { DocumentsGallery } from "./DocumentsGallery.ts"
 import { InquiriesView } from "./InquiriesView.ts"
 import { Lightbox, LightboxMode } from "./Lightbox.ts"
-import { TerritoryView } from "./TerritoryView.ts"
+import { MapLayerIdSchema, TerritoryView } from "./TerritoryView.ts"
 import { TreeExplorer } from "./TreeExplorer.ts"
 
 export const TabId = Schema.Literals([
@@ -64,18 +65,13 @@ export const AppMessage = UiSchema.TaggedEnum({
   ChangedHash: { tab: TabId },
   SelectedTreePerson: { personId: Schema.String },
   JumpedTerritoryPerson: { personId: Schema.String },
+  JumpedTreePlaceToTerritory: {
+    placeId: Schema.String,
+    layerId: MapLayerIdSchema
+  },
   OpenedDocLightbox: {
     docIdx: Schema.Number,
     docList: Schema.Array(Schema.Number)
-  },
-  OpenedMapLightbox: {
-    layerId: Schema.Literals([
-      "etatmajor",
-      "cassini",
-      "ign1950",
-      "planign",
-      "zoom"
-    ])
   },
   ChangedLightboxDoc: { docIdx: Schema.Number },
   ClosedLightbox: {}
@@ -89,6 +85,9 @@ const AppDef = Html.component({
   model: Schema.Struct({
     tab: TabId,
     selectedPersonId: Schema.String,
+    territoryInitialPlaceId: Schema.String,
+    territoryInitialLayerId: MapLayerIdSchema,
+    territoryFocusPlace: Schema.Boolean,
     lightbox: Schema.NullOr(LightboxMode)
   }),
   message: AppMessage
@@ -109,13 +108,18 @@ export const App = AppDef.make({
   init: ($) => ({
     tab: $.props.initialTab,
     selectedPersonId: "georges-1926",
+    territoryInitialPlaceId: "Tilh",
+    territoryInitialLayerId: "etatmajor" as MapLayerId,
+    territoryFocusPlace: false,
     lightbox: null
   }),
   update: {
     ClickedTab: ($, { tab }) =>
-      $.evolve({ tab }).run(
-        SyncHash.make({ tab, scrollTop: true }).pipe(Command.asNoop)
-      ),
+      $.evolve({
+        tab,
+        territoryFocusPlace:
+          tab === "territoire" ? false : $.model.territoryFocusPlace
+      }).run(SyncHash.make({ tab, scrollTop: true }).pipe(Command.asNoop)),
     ChangedHash: ($, { tab }) =>
       tab === $.model.tab ? $.model : $.evolve({ tab }),
     SelectedTreePerson: ($, { personId }) =>
@@ -127,17 +131,24 @@ export const App = AppDef.make({
       }).run(
         SyncHash.make({ tab: "arbre", scrollTop: true }).pipe(Command.asNoop)
       ),
+    JumpedTreePlaceToTerritory: ($, { placeId, layerId }) =>
+      $.evolve({
+        tab: "territoire" as TabId,
+        territoryInitialPlaceId: placeId,
+        territoryInitialLayerId: layerId,
+        territoryFocusPlace: true
+      }).run(
+        SyncHash.make({ tab: "territoire", scrollTop: true }).pipe(
+          Command.asNoop
+        )
+      ),
     OpenedDocLightbox: ($, { docIdx, docList }) =>
       $.evolve({
         lightbox: { kind: "doc" as const, docIdx, docList }
       }).run(LockBodyScroll.make({ locked: true }).pipe(Command.asNoop)),
-    OpenedMapLightbox: ($, { layerId }) =>
-      $.evolve({
-        lightbox: { kind: "map" as const, layerId }
-      }).run(LockBodyScroll.make({ locked: true }).pipe(Command.asNoop)),
     ChangedLightboxDoc: ($, { docIdx }) => {
       const lb = $.model.lightbox
-      if (lb === null || lb.kind !== "doc") return $.model
+      if (lb === null) return $.model
       return $.evolve({
         lightbox: { kind: "doc" as const, docIdx, docList: lb.docList }
       })
@@ -214,7 +225,9 @@ export const App = AppDef.make({
               RequestedOpenDoc: ({ docIdx, docList }) =>
                 AppMessage.OpenedDocLightbox({ docIdx, docList }),
               RequestedOpenDocumentsTab: () =>
-                AppMessage.ClickedTab({ tab: "documents" })
+                AppMessage.ClickedTab({ tab: "documents" }),
+              RequestedOpenTerritoryPlace: ({ placeId, layerId }) =>
+                AppMessage.JumpedTreePlaceToTerritory({ placeId, layerId })
             }
           }),
         model.tab === "documents" &&
@@ -226,13 +239,16 @@ export const App = AppDef.make({
           }),
         model.tab === "territoire" &&
           TerritoryView(h, {
+            props: {
+              initialPlaceId: model.territoryInitialPlaceId,
+              initialLayerId: model.territoryInitialLayerId,
+              initialFocusPlace: model.territoryFocusPlace
+            },
             onEmit: {
               RequestedJumpPerson: ({ personId }) =>
                 AppMessage.JumpedTerritoryPerson({ personId }),
               RequestedOpenDoc: ({ docIdx, docList }) =>
-                AppMessage.OpenedDocLightbox({ docIdx, docList }),
-              RequestedOpenMap: ({ layerId }) =>
-                AppMessage.OpenedMapLightbox({ layerId })
+                AppMessage.OpenedDocLightbox({ docIdx, docList })
             }
           }),
         model.tab === "enquetes" &&

@@ -2,21 +2,13 @@ import { UiSchema } from "@effect/ui"
 import { Html, HtmlSubscription } from "@effect/ui/html"
 import { Schema } from "effect"
 import { DOCS } from "../data/docs.ts"
-import { MAP_LAYERS } from "../data/maps.ts"
-import type { MapLayerId } from "../data/types.ts"
 import { RichText } from "./RichText.ts"
 
-export const LightboxMode = Schema.Union([
-  Schema.Struct({
-    kind: Schema.Literal("doc"),
-    docIdx: Schema.Number,
-    docList: Schema.Array(Schema.Number)
-  }),
-  Schema.Struct({
-    kind: Schema.Literal("map"),
-    layerId: Schema.Literals(["etatmajor", "cassini", "ign1950", "planign", "zoom"])
-  })
-])
+export const LightboxMode = Schema.Struct({
+  kind: Schema.Literal("doc"),
+  docIdx: Schema.Number,
+  docList: Schema.Array(Schema.Number)
+})
 
 export type LightboxMode = typeof LightboxMode.Type
 
@@ -166,36 +158,28 @@ export const Lightbox = LightboxDef.make({
     let counterText = ""
     let canNavigate = false
 
-    if (mode.kind === "doc") {
-      const doc = DOCS[mode.docIdx] ?? DOCS[0]
-      if (doc) {
-        imgSrc = doc.src
-        imgAlt = doc.alt
-        titleCote = doc.cote
-        captionHtml = doc.legende
-        noteText = doc.note
-        sourceHref = doc.lien
-        regHref = doc.registre !== undefined ? `registres.html#${doc.registre}` : undefined
-        regLabel = doc.registre !== undefined ? "Ouvrir le registre" : undefined
-        reg2Href =
-          doc.autreRegistre !== undefined
-            ? `registres.html#${doc.autreRegistre}`
-            : undefined
-        reg2Label =
-          doc.autreRegistre !== undefined ? "Registre des mariages" : undefined
-      }
-      const pos = mode.docList.indexOf(mode.docIdx)
-      const displayPos = pos === -1 ? mode.docIdx + 1 : pos + 1
-      counterText = `${displayPos} / ${mode.docList.length}`
-      canNavigate = mode.docList.length > 1
-    } else {
-      const layer = MAP_LAYERS[mode.layerId as MapLayerId]
-      imgSrc = layer.src
-      imgAlt = layer.lightboxAlt
-      titleCote = "IGN Géoplateforme"
-      captionHtml = layer.caption
-      counterText = "Carte géoréférencée"
+    const doc = DOCS[mode.docIdx] ?? DOCS[0]
+    if (doc) {
+      imgSrc = doc.src
+      imgAlt = doc.alt
+      titleCote = doc.cote
+      captionHtml = doc.legende
+      noteText = doc.note
+      sourceHref = doc.lien
+      regHref =
+        doc.registre !== undefined ? `registres.html#${doc.registre}` : undefined
+      regLabel = doc.registre !== undefined ? "Ouvrir le registre" : undefined
+      reg2Href =
+        doc.autreRegistre !== undefined
+          ? `registres.html#${doc.autreRegistre}`
+          : undefined
+      reg2Label =
+        doc.autreRegistre !== undefined ? "Registre des mariages" : undefined
     }
+    const pos = mode.docList.indexOf(mode.docIdx)
+    const displayPos = pos === -1 ? mode.docIdx + 1 : pos + 1
+    counterText = `${displayPos} / ${mode.docList.length}`
+    canNavigate = mode.docList.length > 1
 
     return h.div
       .class("lb-overlay")

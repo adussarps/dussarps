@@ -2,7 +2,7 @@ import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { DOCS } from "../data/docs.ts"
-import { GEO_COORD_BY_ID } from "../data/maps.ts"
+import { GEO_COORD_BY_ID, MAP_LAYER_ORDER } from "../data/maps.ts"
 import {
   BADGE_LABELS,
   LINEAGE_FILTERS,
@@ -10,8 +10,15 @@ import {
   TREE_NODES,
   getPersonsByPlace
 } from "../data/tree.ts"
-import type { LineageKey, PersonData } from "../data/types.ts"
+import type { LineageKey, MapLayerId, PersonData } from "../data/types.ts"
+import {
+  IgnLeafletMap,
+  type LeafletMarkerSpec,
+  type LeafletPathSpec,
+  type LeafletViewTarget
+} from "./IgnLeafletMap.ts"
 import { Badge, RichText } from "./RichText.ts"
+import { MapLayerIdSchema } from "./TerritoryView.ts"
 
 const LineageSchema = Schema.Literals([
   "all",
@@ -27,6 +34,8 @@ export const TreeExplorerMessage = UiSchema.TaggedEnum({
   ClickedLineageFilter: { lineage: LineageSchema },
   ClickedPlaceFilter: { placeId: Schema.String },
   ClearedPlaceFilter: {},
+  ClickedMiniMapLayer: { layerId: MapLayerIdSchema },
+  ClickedOpenBigMap: { placeId: Schema.String },
   ClickedDocument: { docIdx: Schema.Number },
   ClickedAllDocuments: {}
 })
@@ -34,7 +43,11 @@ export const TreeExplorerMessage = UiSchema.TaggedEnum({
 export const TreeExplorerEvents = UiSchema.TaggedEnum({
   SelectedPerson: { personId: Schema.String },
   RequestedOpenDoc: { docIdx: Schema.Number, docList: Schema.Array(Schema.Number) },
-  RequestedOpenDocumentsTab: {}
+  RequestedOpenDocumentsTab: {},
+  RequestedOpenTerritoryPlace: {
+    placeId: Schema.String,
+    layerId: MapLayerIdSchema
+  }
 })
 
 const TreeExplorerDef = Html.component({
@@ -44,7 +57,8 @@ const TreeExplorerDef = Html.component({
   }),
   model: Schema.Struct({
     lineageFilter: LineageSchema,
-    placeFilter: Schema.NullOr(Schema.String)
+    placeFilter: Schema.NullOr(Schema.String),
+    miniMapLayer: MapLayerIdSchema
   }),
   message: TreeExplorerMessage,
   events: TreeExplorerEvents
@@ -108,276 +122,184 @@ interface MiniPoint {
   readonly placeId: string
   readonly label: string
   readonly detail: string
-  readonly x: number
-  readonly y: number
+  readonly lat: number
+  readonly lon: number
   readonly stepIndex: number
 }
 
-interface MiniMapModel {
-  readonly src: string
-  readonly imgW: number
-  readonly imgH: number
-  readonly vbX: number
-  readonly vbY: number
-  readonly vbW: number
-  readonly vbH: number
-  readonly isLocalZoom: boolean
-  readonly points: ReadonlyArray<MiniPoint>
-  readonly scaleLabel: string
-}
-
-const buildMiniMapModel = (person: PersonData): MiniMapModel => {
-  const coords = person.places
-    .map((pl, idx) => {
-      const geo = GEO_COORD_BY_ID.get(pl.placeId)
-      return geo ? { pl, geo, idx } : undefined
-    })
-    .filter((x): x is NonNullable<typeof x> => x !== undefined)
-
-  const useZoom =
-    coords.length > 0 &&
-    coords.every((c) => c.geo.inZoom && c.geo.zx !== undefined && c.geo.zy !== undefined)
-
-  const imgW = useZoom ? 1500 : 1400
-  const imgH = useZoom ? 1100 : 1000
-  const src = useZoom
-    ? "assets/carte-etatmajor-tilh-ossages.jpg"
-    : "assets/carte-etatmajor.jpg"
-
-  const points: Array<MiniPoint> = coords.map(({ pl, geo, idx }) => ({
-    placeId: pl.placeId,
-    label: pl.label,
-    detail: pl.detail,
-    x: useZoom ? (geo.zx ?? geo.x) : geo.x,
-    y: useZoom ? (geo.zy ?? geo.y) : geo.y,
-    stepIndex: idx + 1
-  }))
-
-  if (points.length === 0) {
-    return {
-      src,
-      imgW,
-      imgH,
-      vbX: 520,
-      vbY: 240,
-      vbW: 660,
-      vbH: 440,
-      isLocalZoom: useZoom,
-      points,
-      scaleLabel: "État-Major 1:40 000"
+const buildMiniMapData = (
+  person: PersonData,
+  activePlaceFilter: string | null
+): {
+  readonly markers: ReadonlyArray<LeafletMarkerSpec>
+  readonly paths: ReadonlyArray<LeafletPathSpec>
+  readonly viewTarget: LeafletViewTarget
+  readonly primaryPlaceId: string
+} => {
+  const points: Array<MiniPoint> = []
+  for (let i = 0; i < person.places.length; i++) {
+    const pl = person.places[i]!
+    const geo = GEO_COORD_BY_ID.get(pl.placeId)
+    if (geo !== undefined) {
+      points.push({
+        placeId: pl.placeId,
+        label: pl.label,
+        detail: pl.detail,
+        lat: geo.lat,
+        lon: geo.lon,
+        stepIndex: i + 1
+      })
     }
   }
 
-  let minX = points[0]!.x
-  let maxX = points[0]!.x
-  let minY = points[0]!.y
-  let maxY = points[0]!.y
-  for (const pt of points) {
-    if (pt.x < minX) minX = pt.x
-    if (pt.x > maxX) maxX = pt.x
-    if (pt.y < minY) minY = pt.y
-    if (pt.y > maxY) maxY = pt.y
-  }
+  const markers: Array<LeafletMarkerSpec> = points.map((pt, idx) => {
+    const isActive = activePlaceFilter === pt.placeId
+    const isLast = idx === points.length - 1
+    const base: LeafletMarkerSpec = {
+      key: pt.placeId,
+      lat: pt.lat,
+      lon: pt.lon,
+      label: pt.label,
+      shape: "pin",
+      radius: 8,
+      fillColor: isLast || points.length === 1 ? "#8c3a2b" : "#9a7b4f",
+      fillOpacity: 1,
+      strokeColor: "#fcf9f3",
+      strokeWeight: 2,
+      tooltip: `${pt.label} · ${pt.detail}`,
+      selected: isActive,
+      permanentLabel: true
+    }
+    return points.length > 1
+      ? { ...base, stepText: String(pt.stepIndex) }
+      : base
+  })
 
-  const padX = useZoom ? 280 : 150
-  const padY = useZoom ? 200 : 110
-  const minW = useZoom ? 860 : 480
-  const targetRatio = 1.52
+  const paths: Array<LeafletPathSpec> =
+    person.hasTrajectory && points.length > 1
+      ? points.slice(0, -1).map((from, i) => {
+          const to = points[i + 1]!
+          return {
+            fromLat: from.lat,
+            fromLon: from.lon,
+            toLat: to.lat,
+            toLon: to.lon,
+            curveSign: i % 2 === 0 ? 1 : -1
+          }
+        })
+      : []
 
-  let vbW = Math.max(maxX - minX + padX * 2, minW)
-  let vbH = Math.max(maxY - minY + padY * 2, minW / targetRatio)
-
-  if (vbW / vbH < targetRatio) {
-    vbW = vbH * targetRatio
+  let viewTarget: LeafletViewTarget
+  if (points.length === 0) {
+    viewTarget = {
+      id: `person:${person.id}`,
+      kind: "center",
+      lat: 43.5753,
+      lon: -0.836,
+      zoom: 12
+    }
+  } else if (points.length === 1) {
+    const pt = points[0]!
+    viewTarget = {
+      id: `person:${person.id}`,
+      kind: "center",
+      lat: pt.lat,
+      lon: pt.lon,
+      zoom: 13
+    }
   } else {
-    vbH = vbW / targetRatio
+    let minLat = points[0]!.lat
+    let maxLat = points[0]!.lat
+    let minLon = points[0]!.lon
+    let maxLon = points[0]!.lon
+    for (const pt of points) {
+      if (pt.lat < minLat) minLat = pt.lat
+      if (pt.lat > maxLat) maxLat = pt.lat
+      if (pt.lon < minLon) minLon = pt.lon
+      if (pt.lon > maxLon) maxLon = pt.lon
+    }
+    viewTarget = {
+      id: `person:${person.id}`,
+      kind: "bounds",
+      bounds: [
+        [minLat, minLon],
+        [maxLat, maxLon]
+      ],
+      padding: 40,
+      maxZoom: 13
+    }
   }
 
-  vbW = Math.min(vbW, imgW)
-  vbH = Math.min(vbH, imgH)
+  const primaryPlaceId =
+    activePlaceFilter ?? points[0]?.placeId ?? "Tilh"
 
-  const cx = (minX + maxX) / 2
-  const cy = (minY + maxY) / 2
-  const vbX = Math.max(0, Math.min(imgW - vbW, cx - vbW / 2))
-  const vbY = Math.max(0, Math.min(imgH - vbH, cy - vbH / 2))
-
-  return {
-    src,
-    imgW,
-    imgH,
-    vbX: Math.round(vbX),
-    vbY: Math.round(vbY),
-    vbW: Math.round(vbW),
-    vbH: Math.round(vbH),
-    isLocalZoom: useZoom,
-    points,
-    scaleLabel: useZoom
-      ? "Zoom État-Major · Tilh–Ossages–Arracq"
-      : "Carte d'État-Major · Landes & Béarn"
-  }
-}
-
-const curvedArrowPath = (
-  a: MiniPoint,
-  b: MiniPoint,
-  index: number
-): string => {
-  const dx = b.x - a.x
-  const dy = b.y - a.y
-  const dist = Math.hypot(dx, dy)
-  if (dist < 1) return ""
-  const nx = -dy / dist
-  const ny = dx / dist
-  const bend = Math.min(dist * 0.24, 52) * (index % 2 === 0 ? 1 : -1)
-  const mx = (a.x + b.x) / 2 + nx * bend
-  const my = (a.y + b.y) / 2 + ny * bend
-  return `M${a.x.toFixed(1)} ${a.y.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`
+  return { markers, paths, viewTarget, primaryPlaceId }
 }
 
 const renderMiniMap = TreeExplorerDef.fragment(
-  (h, person: PersonData, activePlaceFilter: string | null) => {
-    const mm = buildMiniMapModel(person)
-    const unit = mm.vbW / 440
-    const pinR = (9.5 * unit).toFixed(1)
-    const haloR = (14.5 * unit).toFixed(1)
-    const strokeW = (2.6 * unit).toFixed(1)
-    const labelSize = (12.5 * unit).toFixed(1)
-    const numSize = (9.5 * unit).toFixed(1)
-    const labelOffsetY = -(17 * unit)
-
-    const arrows =
-      person.hasTrajectory && mm.points.length > 1
-        ? mm.points.slice(0, -1).map((from, i) => {
-            const to = mm.points[i + 1]!
-            const d = curvedArrowPath(from, to, i)
-            return h.path.class("minimap-arrow").attrs({
-              d,
-              "stroke-width": (2.8 * unit).toFixed(1),
-              "stroke-dasharray": `${(6 * unit).toFixed(1)} ${(4 * unit).toFixed(1)}`,
-              "marker-end": "url(#minimap-arrowhead)"
-            })
-          })
-        : []
+  (
+    h,
+    person: PersonData,
+    activePlaceFilter: string | null,
+    miniMapLayer: MapLayerId
+  ) => {
+    const mm = buildMiniMapData(person, activePlaceFilter)
 
     return h.div.class("dossier-block", "minimap-block").children(
       h.div.class("dossier-block-head").children(
         h.h3.class("dossier-block-title").children("Où ils ont vécu"),
-        h.span.class("minimap-scale-tag").children(mm.scaleLabel)
-      ),
-      h.div.class("minimap-frame").children(
-        h.svg
-          .class("minimap-svg")
+        h.button
+          .class("minimap-expand-btn")
           .attrs({
-            viewBox: `${mm.vbX} ${mm.vbY} ${mm.vbW} ${mm.vbH}`,
-            role: "group",
-            "aria-label": `Carte IGN des lieux de vie de ${person.name}`
+            type: "button",
+            "aria-label": `Ouvrir ${mm.primaryPlaceId} sur la grande carte interactive`
           })
-          .children(
-            h.defs.children(
-              h.marker
-                .attrs({
-                  id: "minimap-arrowhead",
-                  viewBox: "0 0 10 10",
-                  refX: "8",
-                  refY: "5",
-                  markerWidth: "5",
-                  markerHeight: "5",
-                  orient: "auto-start-reverse"
-                })
-                .children(
-                  h.path.attrs({
-                    d: "M 0 1 L 10 5 L 0 9 z",
-                    fill: "#8c3a2b"
-                  })
-                )
-            ),
-            h.image.attrs({
-              href: mm.src,
-              x: "0",
-              y: "0",
-              width: String(mm.imgW),
-              height: String(mm.imgH),
-              preserveAspectRatio: "xMidYMid slice"
-            }),
-            h.rect.attrs({
-              x: String(mm.vbX),
-              y: String(mm.vbY),
-              width: String(mm.vbW),
-              height: String(mm.vbH),
-              fill: "rgba(246, 242, 233, 0.14)",
-              "pointer-events": "none"
-            }),
-            ...arrows,
-            ...mm.points.map((pt, idx) => {
-              const isActive = activePlaceFilter === pt.placeId
-              const isLast = idx === mm.points.length - 1
-              const preferBelow = pt.y - mm.vbY < mm.vbH * 0.24
-              const ly = preferBelow
-                ? pt.y + Math.abs(labelOffsetY) * 1.45
-                : pt.y + labelOffsetY
-              return h.g
-                .class("minimap-pin", isActive && "is-active")
-                .attrs({
-                  role: "button",
-                  tabindex: "0",
-                  "aria-label": `Surligner dans l'arbre les ancêtres passés par ${pt.label}`
-                })
-                .on(
-                  "click",
-                  TreeExplorerMessage.ClickedPlaceFilter({ placeId: pt.placeId })
-                )
-                .on(
-                  "keydown",
-                  ({ key }) =>
-                    key === "Enter" || key === " "
-                      ? TreeExplorerMessage.ClickedPlaceFilter({
-                          placeId: pt.placeId
-                        })
-                      : undefined,
-                  { preventDefault: true }
-                )
-                .children(
-                  h.circle.attrs({
-                    cx: pt.x.toFixed(1),
-                    cy: pt.y.toFixed(1),
-                    r: haloR,
-                    fill: isActive
-                      ? "rgba(140, 58, 43, 0.26)"
-                      : "rgba(252, 249, 243, 0.85)",
-                    stroke: isActive ? "#8c3a2b" : "rgba(140, 58, 43, 0.45)",
-                    "stroke-width": (1.5 * unit).toFixed(1)
-                  }),
-                  h.circle.attrs({
-                    cx: pt.x.toFixed(1),
-                    cy: pt.y.toFixed(1),
-                    r: pinR,
-                    fill: isLast || mm.points.length === 1 ? "#8c3a2b" : "#9a7b4f",
-                    stroke: "#fcf9f3",
-                    "stroke-width": strokeW
-                  }),
-                  mm.points.length > 1 &&
-                    h.svgText
-                      .attrs({
-                        x: pt.x.toFixed(1),
-                        y: (pt.y + 3.4 * unit).toFixed(1),
-                        "text-anchor": "middle",
-                        "font-size": numSize,
-                        "font-weight": "700",
-                        fill: "#fcf9f3"
-                      })
-                      .children(String(pt.stepIndex)),
-                  h.svgText
-                    .class("minimap-label")
-                    .attrs({
-                      x: pt.x.toFixed(1),
-                      y: ly.toFixed(1),
-                      "text-anchor": "middle",
-                      "font-size": labelSize,
-                      "stroke-width": (3.8 * unit).toFixed(1)
-                    })
-                    .children(pt.label)
-                )
+          .on(
+            "click",
+            TreeExplorerMessage.ClickedOpenBigMap({
+              placeId: mm.primaryPlaceId
             })
+          )
+          .children("Ouvrir en grand")
+      ),
+      h.div
+        .class("minimap-layers")
+        .attrs({
+          role: "group",
+          "aria-label": "Changer le fond de la mini-carte IGN"
+        })
+        .children(
+          ...MAP_LAYER_ORDER.map((layer) => {
+            const active = miniMapLayer === layer.id
+            return h.button
+              .class("minimap-layer-btn", active && "is-active")
+              .attrs({
+                type: "button",
+                "aria-pressed": active ? "true" : "false"
+              })
+              .on(
+                "click",
+                TreeExplorerMessage.ClickedMiniMapLayer({ layerId: layer.id })
+              )
+              .children(layer.shortLabel)
+          })
+        ),
+      h.div.class("minimap-frame").children(
+        IgnLeafletMap(h)
+          .class("ign-map-el", "ign-map-mini")
+          .attrs({
+            role: "region",
+            "aria-label": `Carte IGN navigable des lieux de vie de ${person.name}`
+          })
+          .layer(miniMapLayer)
+          .overlayLayer("")
+          .overlayOpacity(100)
+          .markersJson(JSON.stringify(mm.markers))
+          .pathsJson(JSON.stringify(mm.paths))
+          .viewTargetJson(JSON.stringify(mm.viewTarget))
+          .showScale(false)
+          .on("place-select", ({ key }) =>
+            TreeExplorerMessage.ClickedPlaceFilter({ placeId: key })
           )
       ),
       h.div.class("place-pills").children(
@@ -408,7 +330,7 @@ const renderMiniMap = TreeExplorerDef.fragment(
         })
       ),
       h.p.class("place-pills-hint").children(
-        "Cliquer une commune éclaire dans l'arbre tous les ancêtres qui y ont vécu."
+        "Glisser et zoomer la carte librement ; cliquer une commune éclaire dans l'arbre tous les ancêtres qui y ont vécu."
       )
     )
   }
@@ -481,7 +403,8 @@ const renderAssociatedDocs = TreeExplorerDef.fragment(
 export const TreeExplorer = TreeExplorerDef.make({
   init: () => ({
     lineageFilter: "all" as LineageKey,
-    placeFilter: null
+    placeFilter: null,
+    miniMapLayer: "etatmajor" as MapLayerId
   }),
   update: {
     ClickedPerson: ($, { personId }) =>
@@ -493,6 +416,15 @@ export const TreeExplorer = TreeExplorerDef.make({
         placeFilter: (current) => (current === placeId ? null : placeId)
       }),
     ClearedPlaceFilter: ($) => $.evolve({ placeFilter: null }),
+    ClickedMiniMapLayer: ($, { layerId }) =>
+      $.evolve({ miniMapLayer: layerId }),
+    ClickedOpenBigMap: ($, { placeId }) =>
+      $.emit(
+        TreeExplorerEvents.RequestedOpenTerritoryPlace({
+          placeId,
+          layerId: $.model.miniMapLayer
+        })
+      ),
     ClickedDocument: ($, { docIdx }) => {
       const person = PERSONS[$.props.selectedPersonId]
       const personDocs = person?.docs.map((d) => d.idx) ?? []
@@ -834,7 +766,7 @@ export const TreeExplorer = TreeExplorerDef.make({
                   RichText(h, person.missing)
                 )
               ),
-              renderMiniMap(h, person, activePlace),
+              renderMiniMap(h, person, activePlace, model.miniMapLayer),
               renderAssociatedDocs(h, person)
             )
         )

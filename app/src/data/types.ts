@@ -91,19 +91,22 @@ export interface TreeNodeGeom {
   readonly texts: ReadonlyArray<TreeNodeText>
 }
 
-export type MapLayerId = "etatmajor" | "cassini" | "ign1950" | "planign" | "zoom"
+export type MapLayerId =
+  | "etatmajor"
+  | "cassini"
+  | "ign1950"
+  | "planign"
+  | "satellite"
 
 export interface MapLayer {
   readonly id: MapLayerId
-  readonly view: "overview" | "zoom"
-  readonly src: string
-  readonly w: number
-  readonly h: number
-  readonly scalePx: number
-  readonly scaleLabel: string
+  readonly label: string
+  readonly shortLabel: string
+  readonly wmtsLayer: string
+  readonly format: "image/jpeg" | "image/png"
+  readonly maxNativeZoom: number
   readonly caption: string
   readonly ariaLabel: string
-  readonly lightboxAlt: string
 }
 
 export interface MapPlace {
@@ -111,18 +114,8 @@ export interface MapPlace {
   readonly label: string
   readonly dept: string
   readonly kind: "ad40" | "tilh" | "bearn" | "enquete" | "landmark"
-  readonly inOverview: boolean
-  readonly x: number
-  readonly y: number
-  readonly dx: number
-  readonly dy: number
-  readonly anchor: "start" | "middle" | "end"
-  readonly inZoom: boolean
-  readonly zx?: number
-  readonly zy?: number
-  readonly zdx?: number
-  readonly zdy?: number
-  readonly zanchor?: "start" | "middle" | "end"
+  readonly lat: number
+  readonly lon: number
   readonly specialNote?: string
 }
 
@@ -130,12 +123,26 @@ export interface GeoCoord {
   readonly id: string
   readonly label: string
   readonly dept: string
-  readonly x: number
-  readonly y: number
-  readonly inZoom: boolean
-  readonly zx?: number
-  readonly zy?: number
+  readonly lat: number
+  readonly lon: number
 }
+
+export type MapViewPreset =
+  | {
+      readonly id: string
+      readonly label: string
+      readonly kind: "bounds"
+      readonly bounds: readonly [readonly [number, number], readonly [number, number]]
+      readonly maxZoom: number
+    }
+  | {
+      readonly id: string
+      readonly label: string
+      readonly kind: "center"
+      readonly lat: number
+      readonly lon: number
+      readonly zoom: number
+    }
 
 export interface CommuneStats {
   readonly name: string

@@ -1011,8 +1011,61 @@ code {
   font-weight: 600;
 }
 
-/* Mini-carte IGN synchronisée */
+/* Mini-carte IGN navigable */
+.minimap-expand-btn {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(140, 58, 43, 0.28);
+  border-radius: var(--radius-sm);
+  padding: 3px 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.minimap-expand-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.minimap-layers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.minimap-layer-btn {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.minimap-layer-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.minimap-layer-btn.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
 .minimap-frame {
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   overflow: hidden;
@@ -1020,34 +1073,24 @@ code {
   margin-bottom: 10px;
 }
 
-.minimap-svg {
-  width: 100%;
-  height: auto;
+.ign-map-el {
   display: block;
+  width: 100%;
+  position: relative;
 }
 
-.minimap-arrow {
-  fill: none;
-  stroke: var(--accent);
-  stroke-linecap: round;
-  opacity: 0.9;
+.ign-map-canvas {
+  width: 100%;
+  height: 100%;
+  background: var(--paper-tint);
 }
 
-.minimap-pin {
-  cursor: pointer;
+.ign-map-mini {
+  height: 274px;
 }
 
-.minimap-label {
-  font-family: var(--sans);
-  font-weight: 700;
-  fill: var(--ink);
-  stroke: rgba(252, 249, 243, 0.94);
-  paint-order: stroke;
-  stroke-linejoin: round;
-}
-
-.minimap-pin.is-active .minimap-label {
-  fill: var(--accent);
+.ign-map-big {
+  height: 560px;
 }
 
 .place-pills {
@@ -1486,6 +1529,28 @@ code {
   line-height: 1.5;
 }
 
+.map-stage-wrap.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: var(--paper-card);
+  padding: 14px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.map-stage-wrap.is-fullscreen .map-leaflet-shell {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+}
+
+.map-stage-wrap.is-fullscreen .ign-map-big {
+  height: 100%;
+  flex: 1 1 auto;
+}
+
 .map-head {
   display: flex;
   flex-wrap: wrap;
@@ -1495,15 +1560,31 @@ code {
   margin-bottom: 10px;
 }
 
+.map-stage-wrap.is-fullscreen .map-head {
+  margin-bottom: 0;
+}
+
 .map-head h3 {
   margin: 0;
+}
+
+.map-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 8px;
+}
+
+.map-stage-wrap.is-fullscreen .map-controls-bar {
+  margin-bottom: 0;
 }
 
 .map-layers {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 10px;
 }
 
 .map-layer-btn {
@@ -1530,6 +1611,113 @@ code {
   color: var(--paper);
 }
 
+.map-compare-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.map-compare-toggle {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 6px 11px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.map-compare-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.map-compare-toggle.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.map-opacity-control {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  max-width: 100%;
+}
+
+.map-opacity-lbl {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.map-opacity-slider {
+  width: 120px;
+  max-width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+  margin: 0;
+}
+
+.map-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.map-stage-wrap.is-fullscreen .map-presets {
+  margin-bottom: 0;
+}
+
+.map-presets-lbl {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-right: 2px;
+}
+
+.map-preset-btn {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.map-preset-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #fdf6f2;
+}
+
+.map-preset-btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .map-layer-caption {
   font-family: var(--sans);
   font-size: 12.5px;
@@ -1538,51 +1726,135 @@ code {
   font-style: italic;
 }
 
-.map-svg {
-  width: 100%;
-  height: auto;
-  display: block;
+.map-leaflet-shell {
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
+  overflow: hidden;
   background: var(--paper-tint);
 }
 
-.map-zoom-frame {
-  fill: rgba(140, 58, 43, 0.06);
-  stroke: var(--accent);
-  stroke-width: 2.6;
-  stroke-dasharray: 10 6;
+/* Thème papier/encre pour Leaflet */
+.ign-map-canvas.leaflet-container {
+  font-family: var(--sans);
+  background: var(--paper-tint);
+  color: var(--ink);
+}
+
+.ign-map-canvas .leaflet-control-zoom.leaflet-bar {
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.ign-map-canvas .leaflet-control-zoom a {
+  background-color: var(--paper-card);
+  color: var(--ink);
+  border-bottom-color: var(--line);
+  width: 30px;
+  height: 30px;
+  line-height: 28px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.ign-map-canvas .leaflet-control-zoom a:hover {
+  background-color: var(--paper-tint);
+  color: var(--accent);
+}
+
+.ign-map-canvas .leaflet-control-zoom a.leaflet-disabled {
+  background-color: var(--paper);
+  color: var(--line-strong);
+}
+
+.ign-map-canvas .leaflet-control-scale-line {
+  background: rgba(252, 249, 243, 0.9);
+  border-color: var(--ink);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+}
+
+.ign-map-canvas .leaflet-control-attribution {
+  background: rgba(252, 249, 243, 0.86);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 10px;
+  padding: 1px 6px;
+}
+
+.ign-map-canvas .leaflet-control-attribution a {
+  color: var(--ink-soft);
+}
+
+.ign-map-canvas .leaflet-tooltip.ign-tooltip {
+  background: rgba(252, 249, 243, 0.96);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 8px;
+}
+
+.ign-map-canvas .leaflet-tooltip-top.ign-tooltip::before {
+  border-top-color: var(--line-strong);
+}
+
+.ign-map-canvas .leaflet-tooltip.ign-pin-label {
+  background: rgba(252, 249, 243, 0.92);
+  color: var(--ink);
+  border: 1px solid rgba(192, 180, 160, 0.9);
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(26, 23, 20, 0.1);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+}
+
+.ign-map-canvas .leaflet-tooltip.ign-pin-label.is-active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: #fdf6f2;
+}
+
+.ign-map-canvas .leaflet-tooltip-top.ign-pin-label::before {
+  border-top-color: rgba(192, 180, 160, 0.9);
+}
+
+.ign-map-canvas .ign-count-label {
+  background: transparent;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(26, 23, 20, 0.55);
 }
 
-.map-node {
-  cursor: pointer;
+.ign-map-canvas .ign-diamond-icon,
+.ign-map-canvas .ign-pin-icon,
+.ign-map-canvas .ign-arrow-head {
+  background: transparent;
+  border: 0;
 }
 
-.map-node.is-muted {
+.ign-map-canvas .ign-marker-muted {
   opacity: 0.45;
-}
-
-.map-count-txt {
-  font-family: var(--sans);
-  font-weight: 700;
-  fill: #fff;
-  pointer-events: none;
-}
-
-.map-place-lbl {
-  font-family: var(--sans);
-  font-weight: 700;
-  fill: var(--ink);
-  stroke: rgba(252, 249, 243, 0.94);
-  stroke-width: 5;
-  paint-order: stroke;
-  stroke-linejoin: round;
-  pointer-events: none;
-}
-
-.map-node.is-selected .map-place-lbl {
-  fill: var(--accent);
 }
 
 .map-legend {
@@ -1624,6 +1896,14 @@ code {
 .leg-dot.tilh {
   background: var(--paper-card);
   border: 2.5px solid var(--accent);
+}
+
+.leg-dot.enquete {
+  background: var(--gold);
+  border-radius: 1px;
+  transform: rotate(45deg);
+  width: 9px;
+  height: 9px;
 }
 
 .leg-dot.bearn {
@@ -2787,6 +3067,18 @@ code {
     height: 44px;
     font-size: 22px;
   }
+
+  .ign-map-big {
+    height: 380px;
+  }
+
+  .ign-map-mini {
+    height: 260px;
+  }
+
+  .map-stage-wrap.is-fullscreen {
+    padding: 10px;
+  }
 }
 
 @media (max-width: 340px) {
@@ -2812,6 +3104,17 @@ code {
     padding: 6px 8px;
     font-size: 11.5px;
   }
+
+  .ign-map-big {
+    height: 320px;
+  }
+
+  .map-layer-btn,
+  .map-compare-toggle,
+  .map-preset-btn {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
 }
 
 /* =========================================================================
@@ -2832,7 +3135,10 @@ code {
   .tree-toolbar,
   .docs-controls,
   .filter-bar,
-  .map-layers,
+  .map-controls-bar,
+  .map-presets,
+  .minimap-layers,
+  .minimap-expand-btn,
   .lb-overlay,
   .compact-footer,
   .btn-link,

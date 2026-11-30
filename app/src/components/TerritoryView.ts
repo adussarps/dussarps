@@ -1,6 +1,6 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
-import { Schema } from "effect"
+import { Command, UiSchema } from "@effect/ui"
+import { Html, HtmlSubscription } from "@effect/ui/html"
+import { Effect, Schema } from "effect"
 import {
   CHRONO,
   COMMUNES,
@@ -9,9 +9,20 @@ import {
   YEARS_DATA
 } from "../data/census.ts"
 import { DOCS } from "../data/docs.ts"
-import { MAP_LAYERS, MAP_LAYER_ORDER, MAP_PLACES } from "../data/maps.ts"
+import {
+  MAP_LAYERS,
+  MAP_LAYER_ORDER,
+  MAP_PLACES,
+  MAP_PLACE_BY_ID,
+  MAP_PRESETS
+} from "../data/maps.ts"
 import { BADGE_LABELS, getPersonsByPlace } from "../data/tree.ts"
 import type { CommuneStats, MapLayerId, MapPlace } from "../data/types.ts"
+import {
+  IgnLeafletMap,
+  type LeafletMarkerSpec,
+  type LeafletViewTarget
+} from "./IgnLeafletMap.ts"
 import { Badge, RichText } from "./RichText.ts"
 
 const GraphieFilterSchema = Schema.Literals([
@@ -23,19 +34,34 @@ const GraphieFilterSchema = Schema.Literals([
 
 type GraphieFilter = typeof GraphieFilterSchema.Type
 
-const MapLayerIdSchema = Schema.Literals([
+export const MapLayerIdSchema = Schema.Literals([
   "etatmajor",
   "cassini",
   "ign1950",
   "planign",
-  "zoom"
+  "satellite"
 ])
+
+const SetFullscreenBodyLock = Command.make(
+  "SetFullscreenBodyLock",
+  { args: { locked: Schema.Boolean } },
+  ({ locked }) =>
+    Effect.sync(() => {
+      if (typeof document === "undefined") return
+      document.body.style.overflow = locked ? "hidden" : ""
+    })
+)
 
 export const TerritoryViewMessage = UiSchema.TaggedEnum({
   ClickedGraphieFilter: { filter: GraphieFilterSchema },
   ClickedMapLayer: { layerId: MapLayerIdSchema },
-  ClickedMapPlace: { placeId: Schema.String },
-  ClickedExpandMap: {},
+  ToggledCompareSatellite: {},
+  UpdatedOverlayOpacity: { opacity: Schema.Number },
+  ClickedMapPreset: { presetId: Schema.String },
+  ClickedToggleFullscreen: {},
+  PressedEscape: {},
+  SelectedMapPlace: { placeId: Schema.String },
+  ClickedCommuneRow: { placeId: Schema.String },
   ClickedChronoStep: { index: Schema.Number },
   ClickedPersonJump: { personId: Schema.String },
   ClickedDocJump: { docIdx: Schema.Number }
@@ -43,16 +69,30 @@ export const TerritoryViewMessage = UiSchema.TaggedEnum({
 
 export const TerritoryViewEvents = UiSchema.TaggedEnum({
   RequestedJumpPerson: { personId: Schema.String },
-  RequestedOpenDoc: { docIdx: Schema.Number, docList: Schema.Array(Schema.Number) },
-  RequestedOpenMap: { layerId: MapLayerIdSchema }
+  RequestedOpenDoc: {
+    docIdx: Schema.Number,
+    docList: Schema.Array(Schema.Number)
+  }
 })
 
 const TerritoryViewDef = Html.component({
   name: "TerritoryView",
+  props: Schema.Struct({
+    initialPlaceId: Schema.String,
+    initialLayerId: MapLayerIdSchema,
+    initialFocusPlace: Schema.Boolean
+  }),
   model: Schema.Struct({
     graphie: GraphieFilterSchema,
     layerId: MapLayerIdSchema,
+    compareSatellite: Schema.Boolean,
+    overlayOpacity: Schema.Number,
     selectedPlaceId: Schema.String,
+    activePresetId: Schema.NullOr(Schema.String),
+    viewTargetKind: Schema.Literals(["preset", "place"]),
+    viewTargetKey: Schema.String,
+    viewSeq: Schema.Number,
+    isFullscreen: Schema.Boolean,
     chronoIndex: Schema.Number
   }),
   message: TerritoryViewMessage,
@@ -66,18 +106,154 @@ const dominantColor = (
   c: CommuneStats,
   filter: GraphieFilter
 ): { readonly fill: string; readonly stroke: string } => {
-  if (filter === "Dessarps") return { fill: "#9a7b4f", stroke: "#5c4524" }
-  if (filter === "Dussarps") return { fill: "#8c3a2b", stroke: "#571f15" }
-  if (filter === "Desarps") return { fill: "#495a63", stroke: "#263238" }
-  if (c.Dussarps > c.Dessarps) return { fill: "#8c3a2b", stroke: "#571f15" }
-  return { fill: "#9a7b4f", stroke: "#5c4524" }
+  if (filter === "Dessarps") return { fill: "#9a7b4f", stroke: "#fcf9f3" }
+  if (filter === "Dussarps") return { fill: "#8c3a2b", stroke: "#fcf9f3" }
+  if (filter === "Desarps") return { fill: "#495a63", stroke: "#fcf9f3" }
+  if (c.Dussarps > c.Dessarps) return { fill: "#8c3a2b", stroke: "#fcf9f3" }
+  return { fill: "#9a7b4f", stroke: "#fcf9f3" }
 }
 
-const mapRadius = (count: number, isZoom: boolean): number => {
-  const scale = isZoom ? 1.2 : 1
-  if (count <= 0) return 11 * scale
-  return Math.max(12, Math.min(36, 9 + Math.sqrt(count) * 3.7)) * scale
+const circleRadiusPx = (count: number): number => {
+  if (count <= 0) return 6
+  return Math.max(7, Math.min(24, 5.5 + Math.sqrt(count) * 2.55))
 }
+
+const zoomForPlace = (placeId: string): number =>
+  placeId === "Tilh" ||
+  placeId === "Ossages" ||
+  placeId === "Moulin d'Arracq" ||
+  placeId === "Mouscardès" ||
+  placeId === "Arsague"
+    ? 14
+    : 13
+
+const buildViewTarget = (
+  kind: "preset" | "place",
+  key: string,
+  seq: number
+): LeafletViewTarget => {
+  if (kind === "place") {
+    const place = MAP_PLACE_BY_ID.get(key)
+    if (place !== undefined) {
+      return {
+        id: `place:${place.id}:${seq}`,
+        kind: "center",
+        lat: place.lat,
+        lon: place.lon,
+        zoom: zoomForPlace(place.id)
+      }
+    }
+  }
+  const preset = MAP_PRESETS.find((p) => p.id === key) ?? MAP_PRESETS[0]!
+  if (preset.kind === "bounds") {
+    return {
+      id: `preset:${preset.id}:${seq}`,
+      kind: "bounds",
+      bounds: preset.bounds,
+      padding: 28,
+      maxZoom: preset.maxZoom
+    }
+  }
+  return {
+    id: `preset:${preset.id}:${seq}`,
+    kind: "center",
+    lat: preset.lat,
+    lon: preset.lon,
+    zoom: preset.zoom
+  }
+}
+
+const buildBigMapMarkers = (
+  graphie: GraphieFilter,
+  selectedPlaceId: string
+): ReadonlyArray<LeafletMarkerSpec> =>
+  MAP_PLACES.map((place): LeafletMarkerSpec => {
+    const stats = COMMUNE_BY_NAME.get(place.id)
+    const count = stats !== undefined ? countForFilter(stats, graphie) : 0
+    const isSelected = selectedPlaceId === place.id
+    const isMuted =
+      place.kind === "ad40" && count === 0 && graphie !== "all"
+
+    if (place.kind === "landmark") {
+      return {
+        key: place.id,
+        lat: place.lat,
+        lon: place.lon,
+        label: place.label,
+        shape: "diamond",
+        radius: 8,
+        fillColor: "#fcf9f3",
+        fillOpacity: 1,
+        strokeColor: "#8c3a2b",
+        strokeWeight: 2.4,
+        tooltip: "Moulin d'Arracq (Tilh) · Caverie d'Arracq (1720–1803)",
+        selected: isSelected
+      }
+    }
+
+    if (place.kind === "tilh") {
+      return {
+        key: place.id,
+        lat: place.lat,
+        lon: place.lon,
+        label: place.label,
+        shape: "ring",
+        radius: 9.5,
+        fillColor: "#fcf9f3",
+        fillOpacity: 0.94,
+        strokeColor: "#8c3a2b",
+        strokeWeight: 3,
+        tooltip: "Tilh · 0 index AD40 · 10 mentions lues en 1819",
+        selected: isSelected
+      }
+    }
+
+    if (place.kind === "bearn" || place.kind === "enquete") {
+      const ancestors = getPersonsByPlace(place.id)
+      const role =
+        ancestors.length > 0
+          ? `${ancestors.length} ${ancestors.length > 1 ? "ancêtres" : "ancêtre"} dans l'arbre`
+          : "foyer hors index AD40"
+      return {
+        key: place.id,
+        lat: place.lat,
+        lon: place.lon,
+        label: place.label,
+        shape: "diamond",
+        radius: 7,
+        fillColor: place.kind === "enquete" ? "#9a7b4f" : "#495a63",
+        fillOpacity: 0.94,
+        strokeColor: "#fcf9f3",
+        strokeWeight: 1.8,
+        tooltip: `${place.label} · ${role}`,
+        selected: isSelected
+      }
+    }
+
+    const col =
+      stats !== undefined
+        ? dominantColor(stats, graphie)
+        : { fill: "#9a7b4f", stroke: "#fcf9f3" }
+    const radius = circleRadiusPx(count)
+    const graphieLabel =
+      graphie === "all" ? "toutes graphies" : graphie
+    const spec: LeafletMarkerSpec = {
+      key: place.id,
+      lat: place.lat,
+      lon: place.lon,
+      label: place.label,
+      shape: "circle",
+      radius,
+      fillColor: col.fill,
+      fillOpacity: 0.86,
+      strokeColor: col.stroke,
+      strokeWeight: 2,
+      tooltip: `${place.label} · ${count} ${count > 1 ? "recensés" : "recensé"} (${graphieLabel})`,
+      muted: isMuted,
+      selected: isSelected
+    }
+    return count >= 6 ? { ...spec, countText: String(count) } : spec
+  })
 
 const renderMapPanel = TerritoryViewDef.fragment(
   (h, place: MapPlace, graphie: GraphieFilter) => {
@@ -168,39 +344,82 @@ const renderMapPanel = TerritoryViewDef.fragment(
 )
 
 export const TerritoryView = TerritoryViewDef.make({
-  init: () => ({
-    graphie: "all" as GraphieFilter,
-    layerId: "etatmajor" as MapLayerId,
-    selectedPlaceId: "Tilh",
-    chronoIndex: 0
-  }),
+  init: ($) => {
+    const validPlace = MAP_PLACE_BY_ID.has($.props.initialPlaceId)
+      ? $.props.initialPlaceId
+      : "Tilh"
+    const focusPlace = $.props.initialFocusPlace
+    return {
+      graphie: "all" as GraphieFilter,
+      layerId: $.props.initialLayerId,
+      compareSatellite: false,
+      overlayOpacity: 65,
+      selectedPlaceId: validPlace,
+      activePresetId: focusPlace ? null : "bassin",
+      viewTargetKind: (focusPlace ? "place" : "preset") as "preset" | "place",
+      viewTargetKey: focusPlace ? validPlace : "bassin",
+      viewSeq: 1,
+      isFullscreen: false,
+      chronoIndex: 0
+    }
+  },
   update: {
     ClickedGraphieFilter: ($, { filter }) => $.evolve({ graphie: filter }),
-    ClickedMapLayer: ($, { layerId }) => {
-      const nextLayer = MAP_LAYERS[layerId]
-      const currentPlace = MAP_PLACES.find(
-        (p) => p.id === $.model.selectedPlaceId
-      )
-      const keepSelected =
-        currentPlace !== undefined &&
-        (nextLayer.view === "zoom"
-          ? currentPlace.inZoom
-          : currentPlace.inOverview)
-      return $.evolve({
+    ClickedMapLayer: ($, { layerId }) =>
+      $.evolve({
         layerId,
-        selectedPlaceId: keepSelected
-          ? $.model.selectedPlaceId
-          : nextLayer.view === "zoom"
-            ? "Tilh"
-            : "Ossages"
+        compareSatellite: layerId === "satellite" ? false : $.model.compareSatellite
+      }),
+    ToggledCompareSatellite: ($) => {
+      const next = !$.model.compareSatellite
+      return $.evolve({
+        compareSatellite: next,
+        layerId:
+          next && $.model.layerId === "satellite"
+            ? ("etatmajor" as MapLayerId)
+            : $.model.layerId
       })
     },
-    ClickedMapPlace: ($, { placeId }) => $.evolve({ selectedPlaceId: placeId }),
-    ClickedExpandMap: ($) =>
-      $.emit(TerritoryViewEvents.RequestedOpenMap({ layerId: $.model.layerId })),
+    UpdatedOverlayOpacity: ($, { opacity }) =>
+      $.evolve({ overlayOpacity: Math.max(0, Math.min(100, opacity)) }),
+    ClickedMapPreset: ($, { presetId }) =>
+      $.evolve({
+        activePresetId: presetId,
+        viewTargetKind: "preset" as const,
+        viewTargetKey: presetId,
+        viewSeq: (n) => n + 1
+      }),
+    ClickedToggleFullscreen: ($) => {
+      const next = !$.model.isFullscreen
+      return $.evolve({ isFullscreen: next }).run(
+        SetFullscreenBodyLock.make({ locked: next }).pipe(Command.asNoop)
+      )
+    },
+    PressedEscape: ($) =>
+      $.model.isFullscreen
+        ? $.evolve({ isFullscreen: false }).run(
+            SetFullscreenBodyLock.make({ locked: false }).pipe(Command.asNoop)
+          )
+        : $.model,
+    SelectedMapPlace: ($, { placeId }) =>
+      MAP_PLACE_BY_ID.has(placeId)
+        ? $.evolve({ selectedPlaceId: placeId })
+        : $.model,
+    ClickedCommuneRow: ($, { placeId }) =>
+      MAP_PLACE_BY_ID.has(placeId)
+        ? $.evolve({
+            selectedPlaceId: placeId,
+            activePresetId: null,
+            viewTargetKind: "place" as const,
+            viewTargetKey: placeId,
+            viewSeq: (n) => n + 1
+          })
+        : $.model,
     ClickedChronoStep: ($, { index }) => $.evolve({ chronoIndex: index }),
     ClickedPersonJump: ($, { personId }) =>
-      $.emit(TerritoryViewEvents.RequestedJumpPerson({ personId })),
+      $.evolve({ isFullscreen: false })
+        .run(SetFullscreenBodyLock.make({ locked: false }).pipe(Command.asNoop))
+        .emit(TerritoryViewEvents.RequestedJumpPerson({ personId })),
     ClickedDocJump: ($, { docIdx }) =>
       $.emit(
         TerritoryViewEvents.RequestedOpenDoc({
@@ -209,14 +428,38 @@ export const TerritoryView = TerritoryViewDef.make({
         })
       )
   },
+  subscriptions: ($) =>
+    $.model.isFullscreen
+      ? [
+          HtmlSubscription.shortcuts([
+            {
+              key: "Escape",
+              message: TerritoryViewMessage.PressedEscape(),
+              whileTyping: true
+            }
+          ])
+        ]
+      : [],
   view: (h, model) => {
     const layer = MAP_LAYERS[model.layerId]
-    const isZoom = layer.view === "zoom"
-    const visiblePlaces = MAP_PLACES.filter((p) =>
-      isZoom ? p.inZoom : p.inOverview
-    )
     const selectedPlace =
-      MAP_PLACES.find((p) => p.id === model.selectedPlaceId) ?? MAP_PLACES[0]!
+      MAP_PLACE_BY_ID.get(model.selectedPlaceId) ?? MAP_PLACES[0]!
+
+    const baseLayerId: MapLayerId = model.compareSatellite
+      ? "satellite"
+      : model.layerId
+    const overlayLayerId: string = model.compareSatellite
+      ? model.layerId === "satellite"
+        ? "etatmajor"
+        : model.layerId
+      : ""
+
+    const markersJson = JSON.stringify(
+      buildBigMapMarkers(model.graphie, model.selectedPlaceId)
+    )
+    const viewTargetJson = JSON.stringify(
+      buildViewTarget(model.viewTargetKind, model.viewTargetKey, model.viewSeq)
+    )
 
     // Filtered census totals
     const totalAll = COMMUNES.reduce((acc, c) => acc + c.total, 0)
@@ -225,7 +468,10 @@ export const TerritoryView = TerritoryViewDef.make({
       count: countForFilter(c, model.graphie)
     }))
       .filter((item) => item.count > 0)
-      .sort((a, b) => b.count - a.count || a.commune.name.localeCompare(b.commune.name))
+      .sort(
+        (a, b) =>
+          b.count - a.count || a.commune.name.localeCompare(b.commune.name)
+      )
 
     const activeTotal = filteredList.reduce((acc, item) => acc + item.count, 0)
     const activePct = Math.round((activeTotal / totalAll) * 100)
@@ -244,7 +490,6 @@ export const TerritoryView = TerritoryViewDef.make({
       (c): c is CommuneStats => c !== undefined
     )
 
-    const mappedIds = new Set(MAP_PLACES.map((p) => p.id))
     const chronoStep = CHRONO[model.chronoIndex] ?? CHRONO[0]!
 
     const filterBtns: ReadonlyArray<{
@@ -261,9 +506,9 @@ export const TerritoryView = TerritoryViewDef.make({
       h.section.class("wrap", "territory-section").children(
         h.div.class("view-intro").children(
           h.div.class("kicker").children("Géographie & onomastique · Landes & Béarn"),
-          h.h2.children("Cartes géoréférencées et graphies"),
+          h.h2.children("Cartes interactives et graphies"),
           h.p.class("sub").children(
-            "206 individus relevés dans l'index collaboratif des recensements des Landes (1807–1936, sur un fonds couvrant 1793–1936), répartis sur 22 communes. Filtrer par graphie met en évidence le partage géographique entre Bas-Adour et Chalosse ; cliquer une commune affiche aussi les ancêtres de l'arbre qui y ont vécu."
+            "206 individus relevés dans l'index collaboratif des recensements des Landes (1807–1936, sur un fonds couvrant 1793–1936), répartis sur 22 communes. Déplacer et zoomer librement la carte jusqu'aux métairies, changer de fond historique IGN en direct ou superposer le XIXᵉ siècle sur la vue aérienne ; cliquer un repère affiche ses recensements et les ancêtres de l'arbre."
           )
         ),
         h.div
@@ -302,244 +547,137 @@ export const TerritoryView = TerritoryViewDef.make({
             )
           ),
         h.div.class("viz-card", "map-card-wide").children(
-          h.div.class("map-head").children(
-            h.h3.children("Bassin de l'Adour (Landes & Béarn)"),
-            h.button
-              .class("btn-link", "secondary", "btn-sm")
-              .attrs({
-                type: "button",
-                "aria-label": "Agrandir le fond de carte actif dans la visionneuse"
-              })
-              .on("click", TerritoryViewMessage.ClickedExpandMap())
-              .children("Agrandir la carte")
-          ),
           h.div
-            .class("map-layers")
-            .attrs({
-              role: "group",
-              "aria-label": "Choisir le fond de carte historique et l'échelle"
-            })
+            .class("map-stage-wrap", model.isFullscreen && "is-fullscreen")
             .children(
-              ...MAP_LAYER_ORDER.map((item) => {
-                const active = model.layerId === item.id
-                return h.button
-                  .class("map-layer-btn", active && "is-active")
+              h.div.class("map-head").children(
+                h.h3.children("Bassin de l'Adour (Landes & Béarn)"),
+                h.button
+                  .class("btn-link", "secondary", "btn-sm")
                   .attrs({
                     type: "button",
-                    "aria-pressed": active ? "true" : "false"
+                    "aria-pressed": model.isFullscreen ? "true" : "false",
+                    "aria-label": model.isFullscreen
+                      ? "Quitter le plein écran de la carte"
+                      : "Afficher la carte en plein écran"
                   })
-                  .on(
-                    "click",
-                    TerritoryViewMessage.ClickedMapLayer({ layerId: item.id })
+                  .on("click", TerritoryViewMessage.ClickedToggleFullscreen())
+                  .children(
+                    model.isFullscreen ? "Quitter (Échap)" : "Plein écran"
                   )
-                  .children(item.label)
-              })
-            ),
-          h.p.class("map-layer-caption").children(layer.caption),
-          h.svg
-            .class("map-svg")
-            .attrs({
-              viewBox: `0 0 ${layer.w} ${layer.h}`,
-              role: "group",
-              "aria-label": layer.ariaLabel
-            })
-            .children(
-              h.image.attrs({
-                href: layer.src,
-                x: "0",
-                y: "0",
-                width: String(layer.w),
-                height: String(layer.h),
-                preserveAspectRatio: "xMidYMid slice"
-              }),
-              !isZoom &&
-                h.rect.class("map-zoom-frame").attrs({
-                  x: "717.2",
-                  y: "270",
-                  width: "375",
-                  height: "275"
-                }),
-              h.g.children(
-                ...visiblePlaces.map((place) => {
-                  const px = isZoom ? (place.zx ?? place.x) : place.x
-                  const py = isZoom ? (place.zy ?? place.y) : place.y
-                  const dx = isZoom ? (place.zdx ?? place.dx) : place.dx
-                  const dy = isZoom ? (place.zdy ?? place.dy) : place.dy
-                  const anchor = isZoom
-                    ? (place.zanchor ?? place.anchor)
-                    : place.anchor
-                  const stats = COMMUNE_BY_NAME.get(place.id)
-                  const count = stats ? countForFilter(stats, model.graphie) : 0
-                  const isSelected = model.selectedPlaceId === place.id
-                  const isMuted =
-                    place.kind === "ad40" && count === 0 && model.graphie !== "all"
-
-                  const markerShape = (() => {
-                    if (place.kind === "landmark") {
-                      const s = 12
-                      return h.polygon.attrs({
-                        points: `${px},${py - s} ${px + s},${py} ${px},${py + s} ${px - s},${py}`,
-                        fill: "#fcf9f3",
-                        stroke: "#8c3a2b",
-                        "stroke-width": isSelected ? "4.5" : "3"
-                      })
-                    }
-                    if (place.kind === "bearn" || place.kind === "enquete") {
-                      const s = isZoom ? 13 : 10.5
-                      return h.polygon.attrs({
-                        points: `${px},${py - s} ${px + s},${py} ${px},${py + s} ${px - s},${py}`,
-                        fill: "#495a63",
-                        stroke: "#fcf9f3",
-                        "stroke-width": isSelected ? "4.5" : "2.6"
-                      })
-                    }
-                    if (place.kind === "tilh") {
-                      return h.circle.attrs({
-                        cx: String(px),
-                        cy: String(py),
-                        r: isZoom ? "15" : "12",
-                        fill: "#fcf9f3",
-                        stroke: "#8c3a2b",
-                        "stroke-width": isSelected ? "5" : "3.5"
-                      })
-                    }
-                    const col = stats
-                      ? dominantColor(stats, model.graphie)
-                      : { fill: "#9a7b4f", stroke: "#5c4524" }
-                    const r = mapRadius(count, isZoom)
-                    return h.circle.attrs({
-                      cx: String(px),
-                      cy: String(py),
-                      r: r.toFixed(1),
-                      fill: col.fill,
-                      "fill-opacity": isMuted ? "0.24" : "0.86",
-                      stroke: isSelected ? "#1a1714" : "#fcf9f3",
-                      "stroke-width": isSelected ? "4.2" : "2.6"
+              ),
+              h.div.class("map-controls-bar").children(
+                h.div
+                  .class("map-layers")
+                  .attrs({
+                    role: "group",
+                    "aria-label": "Choisir le fond de carte IGN"
+                  })
+                  .children(
+                    ...MAP_LAYER_ORDER.map((item) => {
+                      const active = model.layerId === item.id
+                      return h.button
+                        .class("map-layer-btn", active && "is-active")
+                        .attrs({
+                          type: "button",
+                          "aria-pressed": active ? "true" : "false"
+                        })
+                        .on(
+                          "click",
+                          TerritoryViewMessage.ClickedMapLayer({
+                            layerId: item.id
+                          })
+                        )
+                        .children(item.label)
                     })
-                  })()
-
-                  return h.g
+                  ),
+                h.div.class("map-compare-bar").children(
+                  h.button
                     .class(
-                      "map-node",
-                      isSelected && "is-selected",
-                      isMuted && "is-muted"
+                      "map-compare-toggle",
+                      model.compareSatellite && "is-active"
                     )
                     .attrs({
-                      role: "button",
-                      tabindex: "0",
-                      "aria-label": `${place.label} (${place.dept})${stats ? `, ${count} recensés` : ""}`
+                      type: "button",
+                      "aria-pressed": model.compareSatellite ? "true" : "false"
                     })
                     .on(
                       "click",
-                      TerritoryViewMessage.ClickedMapPlace({ placeId: place.id })
+                      TerritoryViewMessage.ToggledCompareSatellite()
                     )
-                    .on(
-                      "keydown",
-                      ({ key }) =>
-                        key === "Enter" || key === " "
-                          ? TerritoryViewMessage.ClickedMapPlace({
-                              placeId: place.id
-                            })
-                          : undefined,
-                      { preventDefault: true }
-                    )
-                    .children(
-                      isSelected &&
-                        h.circle.attrs({
-                          cx: String(px),
-                          cy: String(py),
-                          r: String(
-                            (place.kind === "ad40"
-                              ? mapRadius(count, isZoom)
-                              : isZoom
-                                ? 16
-                                : 13) + 8
-                          ),
-                          fill: "none",
-                          stroke: "#8c3a2b",
-                          "stroke-width": "3",
-                          "stroke-dasharray": "6 4"
-                        }),
-                      markerShape,
-                      place.kind === "ad40" &&
-                        count > 0 &&
-                        h.svgText
-                          .class("map-count-txt")
-                          .attrs({
-                            x: String(px),
-                            y: String(py + 5),
-                            "text-anchor": "middle",
-                            "font-size": isZoom ? "16" : "14"
-                          })
-                          .children(String(count)),
-                      h.svgText
-                        .class("map-place-lbl")
+                    .children("Superposer sur la vue aérienne"),
+                  model.compareSatellite &&
+                    h.div.class("map-opacity-control").children(
+                      h.label
+                        .class("map-opacity-lbl")
+                        .attrs({ for: "map-overlay-opacity" })
+                        .children(
+                          `Opacité ${layer.shortLabel} : ${model.overlayOpacity} %`
+                        ),
+                      h.input
+                        .class("map-opacity-slider")
                         .attrs({
-                          x: String(px + dx),
-                          y: String(py + dy),
-                          "text-anchor": anchor,
-                          "font-size": isZoom ? "21" : "18"
+                          id: "map-overlay-opacity",
+                          type: "range",
+                          min: "0",
+                          max: "100",
+                          step: "5",
+                          "aria-label": `Opacité du fond ${layer.label} sur la vue aérienne`
                         })
-                        .children(place.label)
+                        .value(String(model.overlayOpacity))
+                        .on("input", ({ value }) => {
+                          const parsed = Number.parseInt(value, 10)
+                          return TerritoryViewMessage.UpdatedOverlayOpacity({
+                            opacity: Number.isNaN(parsed) ? 65 : parsed
+                          })
+                        })
                     )
-                })
+                )
               ),
-              // Scale bar + North arrow
-              h.g.attrs({ "aria-hidden": "true" }).children(
-                h.rect.attrs({
-                  x: "24",
-                  y: String(layer.h - 68),
-                  width: String(layer.scalePx + 96),
-                  height: "46",
-                  rx: "4",
-                  fill: "rgba(252, 249, 243, 0.9)",
-                  stroke: "rgba(26, 23, 20, 0.25)",
-                  "stroke-width": "1.5"
-                }),
-                h.line.attrs({
-                  x1: "42",
-                  y1: String(layer.h - 38),
-                  x2: String(42 + layer.scalePx),
-                  y2: String(layer.h - 38),
-                  stroke: "#1a1714",
-                  "stroke-width": "3"
-                }),
-                h.line.attrs({
-                  x1: "42",
-                  y1: String(layer.h - 45),
-                  x2: "42",
-                  y2: String(layer.h - 31),
-                  stroke: "#1a1714",
-                  "stroke-width": "2.5"
-                }),
-                h.line.attrs({
-                  x1: String(42 + layer.scalePx),
-                  y1: String(layer.h - 45),
-                  x2: String(42 + layer.scalePx),
-                  y2: String(layer.h - 31),
-                  stroke: "#1a1714",
-                  "stroke-width": "2.5"
-                }),
-                h.svgText
-                  .attrs({
-                    x: String(42 + layer.scalePx / 2),
-                    y: String(layer.h - 47),
-                    "text-anchor": "middle",
-                    "font-size": "15",
-                    "font-weight": "700",
-                    fill: "#1a1714"
+              h.div
+                .class("map-presets")
+                .attrs({
+                  role: "group",
+                  "aria-label": "Raccourcis de cadrage géographique"
+                })
+                .children(
+                  h.span.class("map-presets-lbl").children("Cadrage :"),
+                  ...MAP_PRESETS.map((preset) => {
+                    const active = model.activePresetId === preset.id
+                    return h.button
+                      .class("map-preset-btn", active && "is-active")
+                      .attrs({
+                        type: "button",
+                        "aria-pressed": active ? "true" : "false"
+                      })
+                      .on(
+                        "click",
+                        TerritoryViewMessage.ClickedMapPreset({
+                          presetId: preset.id
+                        })
+                      )
+                      .children(preset.label)
                   })
-                  .children(layer.scaleLabel),
-                h.svgText
+                ),
+              !model.isFullscreen &&
+                h.p.class("map-layer-caption").children(layer.caption),
+              h.div.class("map-leaflet-shell").children(
+                IgnLeafletMap(h)
+                  .class("ign-map-el", "ign-map-big")
                   .attrs({
-                    x: String(42 + layer.scalePx + 42),
-                    y: String(layer.h - 36),
-                    "text-anchor": "middle",
-                    "font-size": "16",
-                    "font-weight": "700",
-                    fill: "#8c3a2b"
+                    role: "region",
+                    "aria-label": layer.ariaLabel
                   })
-                  .children("N ↑")
+                  .layer(baseLayerId)
+                  .overlayLayer(overlayLayerId)
+                  .overlayOpacity(model.overlayOpacity)
+                  .markersJson(markersJson)
+                  .pathsJson("[]")
+                  .viewTargetJson(viewTargetJson)
+                  .showScale(true)
+                  .on("place-select", ({ key }) =>
+                    TerritoryViewMessage.SelectedMapPlace({ placeId: key })
+                  )
               )
             ),
           h.div.class("map-legend").children(
@@ -551,16 +689,20 @@ export const TerritoryView = TerritoryViewDef.make({
               "Tilh (0 index AD40, 10 lues en 1819)"
             ),
             h.span.children(
+              h.i.class("leg-dot", "enquete"),
+              "Villages de l'arbre en Chalosse"
+            ),
+            h.span.children(
               h.i.class("leg-dot", "bearn"),
-              "Hors index AD40 (Béarn / Chalosse)"
+              "Foyers du Béarn (hors index AD40)"
             ),
             h.span.children(
               h.i.class("leg-dot", "landmark"),
-              "Caverie / Moulin d'Arracq (zoom)"
+              "Moulin / Caverie d'Arracq"
             )
           ),
           h.p.class("map-credit").children(
-            "Fonds cartographiques : IGN Géoplateforme / BnF (Carte de Cassini, État-Major 1820–1866, SCAN 50 1950, Plan IGN — Licence Ouverte)."
+            "Tuiles WMTS en direct : IGN Géoplateforme / BnF (État-Major 1820–1866, Cassini XVIIIᵉ s., SCAN 50 1950, Plan IGN, Orthophotos — Licence Ouverte). Glisser pour déplacer, molette ou boutons +/− pour zoomer jusqu'aux bâtiments."
           ),
           renderMapPanel(h, selectedPlace, model.graphie)
         ),
@@ -633,7 +775,9 @@ export const TerritoryView = TerritoryViewDef.make({
                         ? "var(--slate)"
                         : "var(--gold)"
                   return h.div.class("year-col").children(
-                    h.span.class("year-val").children(row.count > 0 ? String(row.count) : ""),
+                    h.span
+                      .class("year-val")
+                      .children(row.count > 0 ? String(row.count) : ""),
                     h.div.class("year-bar-wrap").children(
                       h.div.class("year-bar").style({
                         height: `${Math.max(row.count > 0 ? 4 : 0, pct)}%`,
@@ -661,14 +805,14 @@ export const TerritoryView = TerritoryViewDef.make({
             h.div.children(
               h.h3.children("Détail par commune"),
               h.p.class("viz-sub").children(
-                "Les 22 communes de l'index AD40, classées par effectif pour le filtre actif, plus Tilh (absent de l'index). Cliquer une commune cartographiée la sélectionne sur la carte."
+                "Les 22 communes de l'index AD40, classées par effectif pour le filtre actif, plus Tilh (absent de l'index). Cliquer une commune centre la carte dessus et ouvre sa fiche."
               )
             ),
             h.span.class("badge", "indexe").children(`${activeTotal} individus`)
           ),
           h.div.class("bars").children(
             ...filteredList.map(({ commune, count }) => {
-              const isMapped = mappedIds.has(commune.name)
+              const isMapped = MAP_PLACE_BY_ID.has(commune.name)
               const isSelected = model.selectedPlaceId === commune.name
               const pct = Math.round((count / maxCommuneCount) * 100)
               const fillClass =
@@ -695,7 +839,7 @@ export const TerritoryView = TerritoryViewDef.make({
                     .attrs({ type: "button" })
                     .on(
                       "click",
-                      TerritoryViewMessage.ClickedMapPlace({
+                      TerritoryViewMessage.ClickedCommuneRow({
                         placeId: commune.name
                       })
                     )
@@ -713,12 +857,14 @@ export const TerritoryView = TerritoryViewDef.make({
                 .attrs({ type: "button" })
                 .on(
                   "click",
-                  TerritoryViewMessage.ClickedMapPlace({ placeId: "Tilh" })
+                  TerritoryViewMessage.ClickedCommuneRow({ placeId: "Tilh" })
                 )
                 .children(
                   h.span.class("bar-name").children("Tilh (hors index AD40)"),
                   h.span.class("bar-track").children(
-                    h.span.class("bar-tilh-note").children("10 mentions lues en 1819 (6 M 105)")
+                    h.span
+                      .class("bar-tilh-note")
+                      .children("10 mentions lues en 1819 (6 M 105)")
                   ),
                   h.span.class("bar-num").children("0")
                 )

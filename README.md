@@ -1,16 +1,17 @@
 # Dussarps — une enquête de famille
 
-Page statique, sans dépendance ni build : `index.html`, `registres.html` et leurs images. Elle
-s'ouvre en double-cliquant le fichier, ou se publie telle quelle sur GitHub Pages.
+Application web statique compilée avec Effect UI (`@effect/ui`) et Vite (`app/` → `app-dist/`), accompagnée des registres feuilletables (`registres.html`) et de leurs images, publiée sur GitHub Pages.
 
 En ligne : **https://adussarps.github.io/dussarps/**
 
 ## Structure
 
 ```
-index.html          l'enquête (CSS et JS inclus)
+index.html          point d'entrée de l'application (charge app-dist/main.js et app-dist/style.css)
+app/                code source Effect UI + Leaflet (cartes IGN WMTS en direct)
+app-dist/           bundle compilé (JS et CSS Leaflet inclus localement, aucun CDN tiers)
 registres.html      les registres feuilletables (grilles générées, voir plus bas)
-assets/             images optimisées de l'enquête et 5 cartes IGN historiques (7,9 Mo)
+assets/             images optimisées de l'enquête et 5 cartes IGN statiques conservées en archive
 archives/           registres entiers, page par page (225 Mo, 837 vues)
 tools/              import et génération des planches de vignettes
 .nojekyll           désactive la compilation Jekyll sur GitHub Pages
@@ -23,7 +24,7 @@ PUBLISH.md          état de la publication et procédure de mise à jour
 1. **En-tête et point de départ** — encart sur l'origine du nom (`de Sarps` / `Desarps` / `Dessarps` / `Dussarps`), puis l'acte de naissance de Georges Dussarps, 26 juin 1926, Tilh (4 E 316/24), avec accès direct à la liseuse et au registre.
 2. **L'arbre et les fiches** — explorateur généalogique interactif sur onze générations (G11 à G2, 1690-2022, 30 nœuds cliquables, incluant Yvonne Bernadicou, 1927–2022, aux côtés de Georges Dussarps en G3, et l'ascendance Bernadicou de G4 à G8 : `? Jean-Baptiste Bernadicou × Marie-Louise Gambade` reliés par un lien pointillé d'hypothèse avec `?` à confirmer sur l'acte de 1950, puis la souche Bernadicou vérifiée sur actes AD64 jusqu'au XVIIIᵉ siècle à Lanneplaà avec les professions relevées), distinguant visuellement les filiations prouvées sur actes lus ou sources officielles (G3-G7, G8-G11 à Bonnut côté Sousleys maison *Arnauton*, G6 côté Gaïts × Destizons et Dubroca × Siberchicot, et G5-G8 souche Bernadicou dans un cadre dédié), les générations établies par indexation croisée (G8-G9 à Ossages), le chaînon hypothétique Bernadicou (G4) et la génération suivante non publiée (G2), suivi d'une note factuelle sur l'endogamie de voisinage et l'homogamie sociale. Cliquer ou activer au clavier un nœud ouvre sa fiche détaillée (dates, professions, fratrie, statut de preuve, pièce manquante et liens directs vers la liseuse et les registres).
 3. **La chronologie** — douze jalons cliquables de 1633 à 2014 (dont 1690 à Bonnut maison *Arnauton*, 1752/1806 à Ossages, 1895, 1903, 1915/1823 et 1897–1926 à Tilh), avec source et accès direct à la pièce dans la liseuse lorsqu'elle est conservée sur le site.
-4. **Cartographie et graphies** — 206 individus recensés dans l'index collaboratif des Landes (1807-1936, sur un fonds couvrant 1793-1936), répartis sur 22 communes (+ Tilh à zéro dans l'index, 10 mentions lues en 1819). Filtres interactifs (`Toutes 206`, `Dessarps 129`, `Dussarps 72`, `Desarps 5`), carte historique interactive géoréférencée avec cinq fonds IGN Géoplateforme / BnF (`État-Major 1820–1866` par défaut, `Cassini XVIIIᵉ s.`, `IGN 1950`, `Plan actuel` et `Zoom Tilh – Ossages – Arracq` intégrant le Moulin d'Arracq), ouverture plein écran dans la visionneuse, graphique comparatif empilé des six principaux foyers, barres par commune et répartition par année de recensement avec note méthodologique.
+4. **Cartographie et graphies** — 206 individus recensés dans l'index collaboratif des Landes (1807-1936, sur un fonds couvrant 1793-1936), répartis sur 22 communes (+ Tilh à zéro dans l'index, 10 mentions lues en 1819). Filtres interactifs (`Toutes 206`, `Dessarps 129`, `Dussarps 72`, `Desarps 5`), cartes navigables Leaflet alimentées en direct par les tuiles WMTS de l'IGN Géoplateforme / BnF (`État-Major 1820–1866` par défaut, `Cassini XVIIIᵉ s.`, `IGN 1950`, `Plan IGN`, `Vue aérienne` zoomable jusqu'au niveau 18), superposition historique sur la vue aérienne avec curseur d'opacité, raccourcis de cadrage (`Tout le bassin`, `Tilh · Ossages · Arracq`, `Bonnut · Saint-Girons · Maslacq`, `Dax · Rivière`), plein écran (`Échap` pour quitter), mini-carte navigable synchronisée dans l'arbre avec parcours fléchés, graphique comparatif empilé des six principaux foyers, barres par commune et répartition par année de recensement avec note méthodologique. Les fichiers statiques `assets/carte-*.jpg` sont conservés dans le dépôt en archive.
 5. **Branches parallèles et figures documentées** — six dossiers présentés à part de l'arbre direct : Saint-Girons-en-Béarn (1729-1891), la branche de cour *Desarps d'Arracq* et le poète « M. Desarps » (1710-1824, avec note d'hypothèse argumentée), les métayers d'Ossages et le foyer Pierre Dessarps (1781-1921, cousinage germain établi par indexation croisée), Rivière-Saas-et-Gourby (1807-1936), la particule `de Sarps` (1690) avec le foyer de Bonnut (dont l'alliance `Sousleis × de Sarps` du 5 février 1698), et le test médiéval du *Dénombrement général des maisons de la vicomté de Béarn en 1385* sous Gaston Fébus (`AD64 306 E`, éd. Paul Raymond 1873/1874, ÖNB Digital).
 6. **La liseuse** — vingt-neuf documents feuilletés un par un (dont la naissance de Jeanne Victor à Maslacq en 1823, les décès de Jean Dussarps en 1895, Louis Dussarps en 1898, Jean-Baptiste Sousleys en 1903, Jeanne Siberchicot en 1910 et Jeanne Victor en 1915, le mariage Alexis Gaïts × Jeanne Dubroca en 1897, la naissance de Jeanne Gaïts en 1905 et le mariage Jean Dussarps × Jeanne Gaïts en 1925), filtres par lieu (`Tous 29`, `Béarn 6`, `Tilh 22`, `Rivière 1`), bande de vignettes cliquables et agrandissement plein écran.
 7. **Questions ouvertes** — les trois points non tranchés (pistes A et B de Baigts-de-Béarn pour Victor × Rey, branche Gaïts × Dubroca en Chalosse — Mouscardès, Estibeaux, Arsague, naissance/mariage de Pierre Dubroca à Tilh — et mariage du 1ᵉʳ mai 1950 à Saint-Girons pour trancher la filiation exacte d'Yvonne Bernadicou, jonction avant 1752 à Ossages et contrat d'Arracq) et les cotes exactes qui permettraient de les vérifier.
@@ -60,7 +61,7 @@ personne ajoutée au site doit avoir plus de 100 ans, ou être décédée et dé
 | Maslacq (D 1890–1908) | Décès Pierre Bernadicou 1902 (`ark:/81221/r24267ztt5gw8k/f19`, acte n° 12, foyer écarté) | AD Pyrénées-Atlantiques |
 | 306 E | Dénombrement général des maisons de la vicomté de Béarn en 1385 (éd. Paul Raymond 1873/1874, ÖNB Digital) | AD Pyrénées-Atlantiques |
 | F/7/5196/2 | Dossier d'émigré de Jean Louis Sarps (1791-1815) | Archives nationales |
-| WMTS (EPSG:3857) | Cinq fonds cartographiques géoréférencés : Cassini (XVIIIᵉ s.), État-Major (1820–1866, vue d'ensemble et zoom Tilh–Ossages–Arracq), SCAN 50 (1950), Plan IGN (Licence Ouverte) | IGN Géoplateforme / BnF |
+| WMTS (EPSG:3857) | Tuiles en direct via Leaflet : État-Major (1820–1866, Z≤15), Cassini (XVIIIᵉ s., Z≤14), SCAN 50 (1950, Z≤15), Plan IGN (Z≤16), Orthophotos aériennes (Z≤18) — Licence Ouverte | IGN Géoplateforme / BnF |
 
 Des cotes antérieures à 1870, non numérisées aux AD40, sont citées dans « Questions ouvertes » et au pied de page :
 `4 E 214/6` (naissances d'Ossages 1832-1869), `4 E 214/8` (mariages d'Ossages 1832-1869) et
