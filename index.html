@@ -429,23 +429,58 @@
     font-family:var(--sans); font-size:12px; color:var(--muted); margin:0 0 16px; line-height:1.45;
   }
 
-  /* carte SVG bassin de l'Adour */
-  .map-svg{width:100%; height:auto; display:block; background:#f8f5ee; border:1px solid var(--line)}
-  .map-river{fill:none; stroke:#b9c7cb; stroke-width:1.6; stroke-linecap:round}
-  .map-river-main{stroke-width:2.3}
-  .map-border{fill:none; stroke:var(--gold); stroke-width:1.2; stroke-dasharray:5 4}
-  .map-region{font-family:var(--serif); font-size:12px; fill:var(--muted); letter-spacing:.22em; text-transform:uppercase; font-style:italic}
-  .map-river-lbl{font-family:var(--sans); font-size:9px; fill:#6f838a; font-style:italic; letter-spacing:.06em}
+  /* carte historique géoréférencée bassin de l'Adour */
+  .map-head{
+    display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between;
+    gap:8px 12px; margin-bottom:4px;
+  }
+  .map-head h3{margin:0}
+  .map-expand-btn{
+    font-family:var(--sans); font-size:11.5px; font-weight:500;
+    padding:4px 10px; border-radius:2px; border:1px solid var(--line-strong);
+    background:var(--paper); color:var(--ink-soft); cursor:pointer;
+    transition:background-color .18s ease, color .18s ease, border-color .18s ease;
+    -webkit-appearance:none; appearance:none;
+  }
+  .map-expand-btn:hover{border-color:var(--ink); color:var(--ink); background:var(--paper-tint)}
+  .map-layers{
+    display:flex; flex-wrap:wrap; gap:6px; margin:0 0 8px;
+  }
+  .map-layer-btn{
+    font-family:var(--sans); font-size:11.5px; font-weight:500;
+    padding:5px 10px; border-radius:2px; border:1px solid var(--line-strong);
+    background:var(--paper); color:var(--ink-soft); cursor:pointer;
+    transition:background-color .18s ease, color .18s ease, border-color .18s ease;
+    -webkit-appearance:none; appearance:none;
+  }
+  .map-layer-btn:hover{border-color:var(--ink); color:var(--ink)}
+  .map-layer-btn.is-active{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+  .map-layer-btn[data-layer="zoom"]{border-color:rgba(140,58,43,.45); color:var(--accent)}
+  .map-layer-btn[data-layer="zoom"]:hover{border-color:var(--accent); background:rgba(140,58,43,.07)}
+  .map-layer-btn[data-layer="zoom"].is-active{background:var(--accent); border-color:var(--accent); color:#fff}
+  .map-layer-caption{
+    font-family:var(--sans); font-size:11.5px; color:var(--muted); margin:0 0 10px; line-height:1.45;
+  }
+  .map-svg{width:100%; height:auto; display:block; background:#e8e1d1; border:1px solid var(--line-strong)}
+  .map-zoom-frame{fill:none; stroke:rgba(140,58,43,.78); stroke-width:2.6; stroke-dasharray:10 6; pointer-events:none}
   .map-node{cursor:pointer; outline:none}
-  .map-node circle, .map-node rect{transition:r .25s ease, fill .2s ease, stroke .2s ease, stroke-width .2s ease, opacity .2s ease}
-  .map-node text{font-family:var(--sans); font-size:10.5px; fill:var(--ink-soft); pointer-events:none; transition:fill .18s ease}
-  .map-node:hover text, .map-node.is-selected text{fill:var(--ink); font-weight:600}
-  .map-node .ring-sel{fill:none; stroke:var(--accent); stroke-width:1.6; opacity:0; transition:opacity .18s ease}
-  .map-node.is-selected .ring-sel{opacity:1}
-  .map-node:focus-visible .ring-sel{opacity:1; stroke-width:2}
+  .map-node circle, .map-node rect, .map-node polygon{transition:r .25s ease, fill .2s ease, stroke .2s ease, stroke-width .2s ease, opacity .2s ease}
+  .map-node .lbl-bg{fill:rgba(246,242,233,.91); stroke:rgba(26,23,20,.28); stroke-width:1.4; pointer-events:none; transition:fill .18s ease, stroke .18s ease}
+  .map-node text{font-family:var(--sans); font-size:22px; font-weight:500; fill:#1a1714; pointer-events:none; transition:fill .18s ease}
+  .map-node.is-zoom text{font-size:24px}
+  .map-node.is-landmark text{font-style:italic; fill:#6b291d}
+  .map-node:hover .lbl-bg, .map-node.is-selected .lbl-bg{fill:#fcf9f3; stroke:var(--accent); stroke-width:2.2}
+  .map-node:hover text, .map-node.is-selected text{fill:#1a1714; font-weight:700}
+  .map-node .ring-sel-halo{fill:none; stroke:#fcf9f3; stroke-width:8.5; opacity:0; transition:opacity .18s ease}
+  .map-node .ring-sel{fill:none; stroke:var(--accent); stroke-width:4; opacity:0; transition:opacity .18s ease}
+  .map-node.is-selected .ring-sel, .map-node.is-selected .ring-sel-halo{opacity:1}
+  .map-node:focus-visible .ring-sel, .map-node:focus-visible .ring-sel-halo{opacity:1}
+  .map-credit{
+    font-family:var(--sans); font-size:10.5px; color:var(--muted); margin:8px 0 0; line-height:1.45;
+  }
 
   .map-legend{
-    display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:10px;
+    display:flex; flex-wrap:wrap; gap:8px 14px; margin-top:10px;
     font-family:var(--sans); font-size:11px; color:var(--muted);
   }
   .map-legend span{display:inline-flex; align-items:center; gap:5px}
@@ -454,7 +489,8 @@
   .leg-dot.dus{background:var(--accent)}
   .leg-dot.ds{background:var(--slate)}
   .leg-dot.tilh{background:transparent; border:1.5px dashed var(--accent)}
-  .leg-dot.bearn{background:transparent; border:1.5px solid var(--ink-soft); border-radius:1px; transform:rotate(45deg); width:8px; height:8px}
+  .leg-dot.bearn{background:#fcf9f3; border:1.5px solid var(--ink-soft); border-radius:1px; transform:rotate(45deg); width:8px; height:8px}
+  .leg-dot.landmark{background:var(--accent); border:1.5px solid #fcf9f3; box-shadow:0 0 0 1px var(--accent); border-radius:1px; width:8px; height:8px}
 
   .map-panel{
     border-top:2px solid var(--gold); padding-top:14px; margin-top:14px;
@@ -813,6 +849,8 @@
     .map-stats{grid-template-columns:repeat(3,1fr); gap:6px}
     .map-stat{padding:6px}
     .map-stat .n{font-size:15px}
+    .viz-card{padding:14px 12px}
+    .map-layer-btn{font-size:11px; padding:5px 8px}
   }
   @media(max-width:380px){
     h1{font-size:clamp(38px,14vw,72px)}
@@ -830,7 +868,7 @@
       -webkit-print-color-adjust:exact; print-color-adjust:exact;
     }
     html{scroll-behavior:auto}
-    .topbar,.skip,#lb,.nav,.reader-count,.reader-src,.reader-filters,.thumb-strip,.filter-bar,.tree-hint,.hero-actions,.dossier-actions,.chrono-detail-act,.branch-links,.branch-chev{display:none !important}
+    .topbar,.skip,#lb,.nav,.reader-count,.reader-src,.reader-filters,.thumb-strip,.filter-bar,.map-layers,.map-expand-btn,.tree-hint,.hero-actions,.dossier-actions,.chrono-detail-act,.branch-links,.branch-chev{display:none !important}
     .wrap{max-width:none; padding:0 14mm}
     header.wrap{padding:10mm 14mm 12pt}
     section{padding:12pt 14mm; border-top:1px solid #d8d0c1; break-inside:auto}
@@ -1294,39 +1332,30 @@
   </div>
 
   <div class="viz-grid">
-    <!-- Carte SVG schématique du bassin de l'Adour -->
+    <!-- Carte historique géoréférencée du bassin de l'Adour -->
     <div class="viz-card">
-      <h3>Bassin de l'Adour (Landes &amp; Béarn)</h3>
-      <p class="viz-sub">Carte schématique des foyers principaux. Cliquer une commune affiche son relevé factuel (cercles proportionnels à l'index AD40 ; losanges pour les communes du Béarn, hors index AD40).</p>
-      <svg class="map-svg" id="adour-map" viewBox="0 0 680 410" role="group" aria-label="Carte schématique du bassin de l'Adour, onze communes cliquables">
-        <!-- cours d'eau schématiques -->
-        <path class="map-river map-river-main" d="M 30 164 Q 82 142 122 126 T 236 86 T 366 94 T 500 72 T 650 56"/>
-        <path class="map-river" d="M 190 368 Q 290 342 356 336 T 482 300 T 648 272"/>
-        <path class="map-river" d="M 390 250 Q 456 264 516 268 T 652 296"/>
-        <!-- limite schématique Landes (40) / Béarn (64) -->
-        <path class="map-border" d="M 76 238 Q 220 226 365 224 Q 445 210 510 198 Q 585 186 658 176"/>
+      <div class="map-head">
+        <h3>Bassin de l'Adour (Landes &amp; Béarn)</h3>
+        <button type="button" class="map-expand-btn" id="map-expand-btn" aria-label="Agrandir le fond de carte actif dans la visionneuse">Agrandir la carte</button>
+      </div>
+      <p class="viz-sub" style="margin-bottom:10px">Carte historique géoréférencée. Choisir une époque ou le zoom local, puis cliquer un repère pour afficher le détail communal (cercles proportionnels à l'index AD40 ; losanges pour le Béarn et les communes hors index AD40).</p>
 
-        <text class="map-region" x="108" y="34">Landes (40)</text>
-        <text class="map-region" x="458" y="384">Béarn (64)</text>
-        <text class="map-river-lbl" x="280" y="74">Adour</text>
-        <text class="map-river-lbl" x="556" y="266">Gave de Pau</text>
-        <text class="map-river-lbl" x="218" y="352">Gave d'Oloron</text>
+      <div class="map-layers" id="map-layer-bar" role="group" aria-label="Choisir le fond de carte historique et l'échelle">
+        <button type="button" class="map-layer-btn is-active" data-layer="etatmajor" aria-pressed="true">État-Major (1820–1866)</button>
+        <button type="button" class="map-layer-btn" data-layer="cassini" aria-pressed="false">Cassini (XVIII<sup>e</sup> s.)</button>
+        <button type="button" class="map-layer-btn" data-layer="ign1950" aria-pressed="false">IGN (1950)</button>
+        <button type="button" class="map-layer-btn" data-layer="planign" aria-pressed="false">Plan actuel</button>
+        <button type="button" class="map-layer-btn" data-layer="zoom" aria-pressed="false">Zoom Tilh – Ossages – Arracq</button>
+      </div>
+      <p class="map-layer-caption" id="map-layer-caption">Carte d'État-Major au 1:40 000 (1820–1866) — époque du recensement de 1819 et des actes d'Ossages, Tilh et Maslacq.</p>
 
-        <!-- échelle schématique + nord -->
-        <g transform="translate(566,34)" aria-hidden="true">
-          <line x1="0" y1="0" x2="72" y2="0" stroke="#675f53" stroke-width="1"/>
-          <line x1="0" y1="-3" x2="0" y2="3" stroke="#675f53" stroke-width="1"/>
-          <line x1="72" y1="-3" x2="72" y2="3" stroke="#675f53" stroke-width="1"/>
-          <text x="36" y="-6" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#675f53">~ 10 km</text>
-        </g>
-        <g transform="translate(36,46)" aria-hidden="true">
-          <line x1="0" y1="16" x2="0" y2="-4" stroke="#675f53" stroke-width="1"/>
-          <path d="M-3 1 L0 -5 L3 1" fill="none" stroke="#675f53" stroke-width="1"/>
-          <text x="0" y="-9" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#675f53">N</text>
-        </g>
-
-        <!-- conteneur des points de communes peuplé par JS -->
+      <svg class="map-svg" id="adour-map" viewBox="0 0 1400 1000" role="group" aria-label="Carte historique géoréférencée du bassin de l'Adour, communes cliquables">
+        <image id="map-bg-image" href="assets/carte-etatmajor.jpg" x="0" y="0" width="1400" height="1000" preserveAspectRatio="xMidYMid slice"/>
+        <rect id="map-zoom-frame" class="map-zoom-frame" x="717.2" y="270" width="375" height="275"/>
+        <!-- conteneur des repères de communes peuplé par JS -->
         <g id="map-nodes"></g>
+        <!-- échelle géoréférencée + nord peuplés par JS selon la vue -->
+        <g id="map-scale-bar" aria-hidden="true"></g>
       </svg>
 
       <div class="map-legend">
@@ -1334,8 +1363,10 @@
         <span><i class="leg-dot dus"></i>Dominance Dussarps</span>
         <span><i class="leg-dot ds"></i>Desarps (Dax)</span>
         <span><i class="leg-dot tilh"></i>Tilh (0 dans l'index, 10 lues en 1819)</span>
-        <span><i class="leg-dot bearn"></i>Béarn (AD64, hors index AD40)</span>
+        <span><i class="leg-dot bearn"></i>Hors index AD40 (Béarn / Chalosse)</span>
+        <span><i class="leg-dot landmark"></i>Caverie / Moulin d'Arracq (zoom)</span>
       </div>
+      <p class="map-credit">Fonds cartographiques : IGN Géoplateforme / BnF (Carte de Cassini, État-Major 1820–1866, SCAN 50 1950, Plan IGN — Licence Ouverte).</p>
 
       <div class="map-panel" id="map-panel" aria-live="polite"></div>
     </div>
@@ -2680,10 +2711,10 @@
     { name: 'Cagnotte', total: 1, Dessarps: 1, Dussarps: 0, Desarps: 0, years: ['1936'], profs: [], cotes: ['6 M 269'] },
     { name: 'Castelsarrazin', total: 1, Dessarps: 0, Dussarps: 1, Desarps: 0, years: ['1841'], profs: ['ménagère'], cotes: ['6 M 113'] },
     { name: 'Gastes', total: 1, Dessarps: 1, Dussarps: 0, Desarps: 0, years: ['1836'], profs: ['domestique'], cotes: ['E DEPOT 108/1F2'] },
-    { name: 'Habas', total: 1, Dessarps: 1, Dussarps: 0, Desarps: 0, years: ['1819'], profs: [], cotes: ['6 M 105'] },
+    { name: 'Habas', total: 1, Dessarps: 1, Dussarps: 0, Desarps: 0, years: ['1819'], profs: [], cotes: ['6 M 105'], note: 'Une mention Dessarps en 1819 (6 M 105), commune limitrophe d\'Ossages.' },
     { name: 'Labatut', total: 1, Dessarps: 1, Dussarps: 0, Desarps: 0, years: ['1936'], profs: [], cotes: ['6 M 269'] },
     { name: 'Mugron', total: 1, Dessarps: 1, Dussarps: 0, Desarps: 0, years: ['1846'], profs: [], cotes: ['E DEPOT 201/1F44'] },
-    { name: 'Pouillon', total: 1, Dessarps: 0, Dussarps: 1, Desarps: 0, years: ['1936'], profs: [], cotes: ['6 M 268'] },
+    { name: 'Pouillon', total: 1, Dessarps: 0, Dussarps: 1, Desarps: 0, years: ['1936'], profs: [], cotes: ['6 M 268'], note: 'Une mention Dussarps en 1936 (6 M 268), en lisière ouest de la Chalosse.' },
     { name: 'Saint-Paul-lès-Dax', total: 1, Dessarps: 1, Dussarps: 0, Desarps: 0, years: ['1819'], profs: [], cotes: ['6 M 102'] }
   ];
 
@@ -2705,32 +2736,188 @@
 
   const TOP6_NAMES = ['Ossages', 'Dax', 'Rivière-Saas-et-Gourby', 'Hinx', 'Pomarez', 'Saint-Pandelon'];
 
-  /* 11 communes positionnées sur la carte schématique du bassin de l'Adour */
+  /* Fonds cartographiques IGN géoréférencés (EPSG:3857, coordonnées exactes des mairies) */
+  const MAP_LAYERS = {
+    etatmajor: {
+      id: 'etatmajor',
+      view: 'overview',
+      src: 'assets/carte-etatmajor.jpg',
+      w: 1400,
+      h: 1000,
+      scalePx: 241,
+      scaleLabel: '10 km',
+      caption: "Carte d'État-Major au 1:40 000 (1820–1866) — époque du recensement de 1819 et des actes d'Ossages, Tilh et Maslacq.",
+      ariaLabel: "Carte d'État-Major géoréférencée du bassin de l'Adour (1820–1866), dix-sept communes cliquables",
+      lightboxAlt: "Carte d'État-Major (1820–1866) du bassin de l'Adour, Landes et Béarn (IGN Géoplateforme)"
+    },
+    cassini: {
+      id: 'cassini',
+      view: 'overview',
+      src: 'assets/carte-cassini.jpg',
+      w: 1400,
+      h: 1000,
+      scalePx: 241,
+      scaleLabel: '10 km',
+      caption: "Carte de Cassini (XVIIIe siècle) — époque de Bernard Dessarps (1752), de la maison Arnauton à Bonnut (1690–1777) et de la caverie d'Arracq (1720–1784).",
+      ariaLabel: "Carte de Cassini géoréférencée du bassin de l'Adour (XVIIIe siècle), dix-sept communes cliquables",
+      lightboxAlt: "Carte de Cassini (XVIIIe siècle) du bassin de l'Adour, Landes et Béarn (IGN / BnF)"
+    },
+    ign1950: {
+      id: 'ign1950',
+      view: 'overview',
+      src: 'assets/carte-ign1950.jpg',
+      w: 1400,
+      h: 1000,
+      scalePx: 241,
+      scaleLabel: '10 km',
+      caption: "Carte IGN des années 1950 (SCAN 50) — époque du mariage de Georges Dussarps à Saint-Girons-en-Béarn (1er mai 1950).",
+      ariaLabel: "Carte IGN 1950 géoréférencée du bassin de l'Adour, dix-sept communes cliquables",
+      lightboxAlt: "Carte IGN SCAN 50 (années 1950) du bassin de l'Adour, Landes et Béarn"
+    },
+    planign: {
+      id: 'planign',
+      view: 'overview',
+      src: 'assets/carte-planign.jpg',
+      w: 1400,
+      h: 1000,
+      scalePx: 241,
+      scaleLabel: '10 km',
+      caption: "Plan IGN moderne — réseau routier et communes actuelles sur la même emprise.",
+      ariaLabel: "Plan IGN moderne géoréférencé du bassin de l'Adour, dix-sept communes cliquables",
+      lightboxAlt: "Plan IGN moderne du bassin de l'Adour, Landes et Béarn"
+    },
+    zoom: {
+      id: 'zoom',
+      view: 'zoom',
+      src: 'assets/carte-etatmajor-tilh-ossages.jpg',
+      w: 1500,
+      h: 1100,
+      scalePx: 193,
+      scaleLabel: '2 km',
+      caption: "Zoom État-Major (1820–1866) sur Tilh, Ossages et le Moulin d'Arracq (caverie d'Arracq achetée en 1720, route d'Ossages), avec les métairies et bourgs voisins.",
+      ariaLabel: "Zoom État-Major géoréférencé sur Tilh, Ossages, Mouscardès, Estibeaux, Pomarez, Arsague, Bonnut, Saint-Girons-en-Béarn et le Moulin d'Arracq",
+      lightboxAlt: "Zoom État-Major (1820–1866) sur Tilh, Ossages, Moulin d'Arracq, Mouscardès, Estibeaux, Pomarez, Bonnut et Saint-Girons-en-Béarn"
+    }
+  };
+
+  /* 21 points géoréférencés (20 communes + Moulin d'Arracq) — coordonnées issues de map-data.json */
   const MAP_PLACES = [
-    { id: 'Saubusse', label: 'Saubusse', dept: 'Landes (40)', x: 116, y: 132, lx: 116, ly: 154, anchor: 'middle', kind: 'ad40' },
-    { id: 'Rivière-Saas-et-Gourby', label: 'Rivière-Saas-et-Gourby', dept: 'Landes (40)', x: 162, y: 106, lx: 158, ly: 84, anchor: 'end', kind: 'ad40' },
-    { id: 'Dax', label: 'Dax', dept: 'Landes (40)', x: 254, y: 84, lx: 254, ly: 56, anchor: 'middle', kind: 'ad40' },
-    { id: 'Hinx', label: 'Hinx', dept: 'Landes (40)', x: 374, y: 94, lx: 374, ly: 72, anchor: 'middle', kind: 'ad40' },
-    { id: 'Pomarez', label: 'Pomarez', dept: 'Landes (40)', x: 468, y: 146, lx: 484, ly: 149, anchor: 'start', kind: 'ad40' },
-    { id: 'Ossages', label: 'Ossages', dept: 'Landes (40)', x: 404, y: 204, lx: 378, ly: 207, anchor: 'end', kind: 'ad40' },
     {
-      id: 'Tilh', label: 'Tilh', dept: 'Landes (40)', x: 456, y: 190, lx: 470, ly: 191, anchor: 'start', kind: 'tilh',
+      id: 'Saubusse', label: 'Saubusse', dept: 'Landes (40)', kind: 'ad40',
+      inOverview: true, x: 221.83, y: 222.24, dx: 0, dy: 38, anchor: 'middle',
+      inZoom: false
+    },
+    {
+      id: 'Rivière-Saas-et-Gourby', label: 'Rivière-Saas-et-Gourby', dept: 'Landes (40)', kind: 'ad40',
+      inOverview: true, x: 290.37, y: 164.25, dx: -16, dy: -38, anchor: 'middle',
+      inZoom: false
+    },
+    {
+      id: 'Dax', label: 'Dax', dept: 'Landes (40)', kind: 'ad40',
+      inOverview: true, x: 484.94, y: 85.3, dx: 44, dy: 8, anchor: 'start',
+      inZoom: false
+    },
+    {
+      id: 'Hinx', label: 'Hinx', dept: 'Landes (40)', kind: 'ad40',
+      inOverview: true, x: 726.7, y: 101.14, dx: 0, dy: -36, anchor: 'middle',
+      inZoom: false
+    },
+    {
+      id: 'Poyartin', label: 'Poyartin', dept: 'Landes (40)', kind: 'enquete',
+      inOverview: true, x: 846.7, y: 143.58, dx: 20, dy: 8, anchor: 'start',
+      inZoom: false,
+      specialNote: "0 entrée dans l'index des recensements AD40. Commune natale de Jean-Baptiste Sousleys (né vers 1825, G6), fils de Jean Sousleys et Catherine Lasserre, établi ensuite à Pomarez puis à Tilh."
+    },
+    {
+      id: 'Pouillon', label: 'Pouillon', dept: 'Landes (40)', kind: 'ad40',
+      inOverview: true, x: 590.57, y: 362.82, dx: -22, dy: 8, anchor: 'end',
+      inZoom: false
+    },
+    {
+      id: 'Pomarez', label: 'Pomarez', dept: 'Landes (40)', kind: 'ad40',
+      inOverview: true, x: 915.44, y: 299.79, dx: 30, dy: 8, anchor: 'start',
+      inZoom: true, zx: 793.09, zy: 119.15, zdx: 32, zdy: 8, zanchor: 'start'
+    },
+    {
+      id: 'Estibeaux', label: 'Estibeaux', dept: 'Landes (40)', kind: 'enquete',
+      inOverview: false, x: 766.11, y: 376.23, dx: -20, dy: 8, anchor: 'end',
+      inZoom: true, zx: 195.79, zy: 424.9, zdx: 22, zdy: 8, zanchor: 'start',
+      specialNote: "0 entrée dans l'index des recensements AD40. Commune de la branche maternelle Gaïts × Destizons en Chalosse (G6–G7), limitrophe de Mouscardès."
+    },
+    {
+      id: 'Mouscardès', label: 'Mouscardès', dept: 'Landes (40)', kind: 'enquete',
+      inOverview: false, x: 816.6, y: 417.51, dx: -20, dy: 8, anchor: 'end',
+      inZoom: true, zx: 397.74, zy: 590.06, zdx: 22, zdy: 8, zanchor: 'start',
+      specialNote: "0 entrée dans l'index des recensements AD40. Commune de naissance d'Alexis Gaïts (1870, G5) et foyer de la branche Gaïts × Destizons avant son établissement à Tilh (1897) puis Arsague."
+    },
+    {
+      id: 'Habas', label: 'Habas', dept: 'Landes (40)', kind: 'ad40',
+      inOverview: true, x: 719.7, y: 454.24, dx: -22, dy: 8, anchor: 'end',
+      inZoom: true, zx: 10.15, zy: 736.94, zdx: 26, zdy: 8, zanchor: 'start'
+    },
+    {
+      id: 'Ossages', label: 'Ossages', dept: 'Landes (40)', kind: 'ad40',
+      inOverview: true, x: 815.63, y: 485.86, dx: -44, dy: 28, anchor: 'end',
+      inZoom: true, zx: 393.85, zy: 863.43, zdx: -46, zdy: 8, zanchor: 'end'
+    },
+    {
+      id: 'Tilh', label: 'Tilh', dept: 'Landes (40)', kind: 'tilh',
+      inOverview: true, x: 903.98, y: 442.98, dx: 22, dy: -16, anchor: 'start',
+      inZoom: true, zx: 747.26, zy: 691.92, zdx: 0, zdy: -28, zanchor: 'middle',
       specialNote: "0 entrée dans l'index collaboratif AD40, mais 10 mentions lues directement dans le registre 6 M 105 (1819) et deux foyers lus en 1921 (6 M 176). Une seule personne née à Tilh figure dans le CSV : Claverie née Dessarps, Jeanne dite Ninette (39 ans, recensée à Saint-Paul-lès-Dax en 1819). Berceau de la lignée directe 1858–1926."
     },
     {
-      id: 'Saint-Girons-en-Béarn', label: 'Saint-Girons-en-Béarn', dept: 'Pyrénées-Atlantiques (64)', x: 472, y: 224, lx: 486, ly: 234, anchor: 'start', kind: 'bearn',
+      id: 'Arsague', label: 'Arsague', dept: 'Landes (40)', kind: 'enquete',
+      inOverview: false, x: 981.27, y: 426.9, dx: 20, dy: 8, anchor: 'start',
+      inZoom: true, zx: 1056.4, zy: 627.59, zdx: 22, zdy: 8, zanchor: 'start',
+      specialNote: "0 entrée dans l'index des recensements AD40. Commune où s'établissent Alexis Gaïts et Jeanne Dubroca après 1910, et domicile de Jeanne Gaïts lors de son mariage avec Jean Dussarps le 12 février 1925."
+    },
+    {
+      id: "Moulin d'Arracq", label: "Moulin d'Arracq", dept: 'Tilh · Landes (40)', kind: 'landmark',
+      inOverview: false, x: 880.68, y: 475.94, dx: -16, dy: -18, anchor: 'end',
+      inZoom: true, zx: 654.06, zy: 823.77, zdx: -18, zdy: -22, zanchor: 'end',
+      specialNote: "Caverie d'Arracq (1720–1803), lieu-dit de Tilh sur la route d'Ossages. Terre noble achetée en 1720 par Jean de Sarps (~1685–1742), occupée par Jean-François Desarps d'Arracq (mort à Tilh en 1784) et revendue en 1803 par son fils Jean-Louis Desarps (le poète « M. Desarps ») pour 55 000 F. Située sur l'axe direct entre Ossages et Tilh, sans jonction filiative prouvée avec la lignée directe."
+    },
+    {
+      id: 'Saint-Girons-en-Béarn', label: 'Saint-Girons-en-Béarn', dept: 'Pyrénées-Atlantiques (64)', kind: 'bearn',
+      inOverview: true, x: 913.5, y: 503.81, dx: 12, dy: 44, anchor: 'middle',
+      inZoom: true, zx: 785.32, zy: 935.24, zdx: 24, zdy: 8, zanchor: 'start',
       specialNote: "Hors index des recensements AD40. Foyer Desarps/Dessarps attesté de 1729 à 1891 (registre paroissial GG 1, naissance de 1816 et 27 mentions en tables décennales, sans lien prouvé avec la lignée directe). Mention de décès d'Anne Duboy (1870) et mariage de Georges Dussarps le 1er mai 1950 ; trois mandats de conseiller municipal."
     },
     {
-      id: 'Bonnut', label: 'Bonnut', dept: 'Pyrénées-Atlantiques (64)', x: 540, y: 214, lx: 554, ly: 217, anchor: 'start', kind: 'bearn',
+      id: 'Bonnut', label: 'Bonnut', dept: 'Pyrénées-Atlantiques (64)', kind: 'bearn',
+      inOverview: true, x: 1043.21, y: 515.06, dx: 20, dy: 8, anchor: 'start',
+      inZoom: true, zx: 1304.17, zy: 980.25, zdx: -20, zdy: -16, zanchor: 'end',
       specialNote: "Hors index AD40. Berceau prouvé sur actes originaux (5Mi135/1, 5Mi135/3) de la lignée Sousleys à la maison Arnauton/Arnautou de 1690 à 1824 (G11 à G8). Souche béarnaise autonome de Sarps/Dussarps attestée dès 1690–1698 (alliance Sousleis × Catherine de Sarps dite du Peiré en 1698) jusqu'en 1990."
     },
     {
-      id: 'Orthez', label: 'Orthez', dept: 'Pyrénées-Atlantiques (64)', x: 522, y: 274, lx: 536, ly: 286, anchor: 'start', kind: 'bearn',
-      specialNote: "Hors index AD40. Foyer béarnais documenté dès 1752 (DESSARPS) et 1790 (DISSARPS), zone d'essaimage des natifs de Tilh au XXe siècle."
+      id: 'Puyoô', label: 'Puyoô', dept: 'Pyrénées-Atlantiques (64)', kind: 'bearn',
+      inOverview: true, x: 750.19, y: 572.12, dx: -20, dy: 8, anchor: 'end',
+      inZoom: false,
+      specialNote: "Hors index AD40. Zone d'essaimage du foyer béarnais issu de Bonnut ; siège de la Gaule puyolaise, présidée par Georges Dussarps durant 43 ans."
     },
     {
-      id: 'Sauveterre-de-Béarn', label: 'Sauveterre-de-Béarn', dept: 'Pyrénées-Atlantiques (64)', x: 356, y: 336, lx: 372, ly: 340, anchor: 'start', kind: 'bearn',
+      id: 'Baigts-de-Béarn', label: 'Baigts-de-Béarn', dept: 'Pyrénées-Atlantiques (64)', kind: 'bearn',
+      inOverview: true, x: 897.77, y: 611.48, dx: -20, dy: 20, anchor: 'end',
+      inZoom: false,
+      specialNote: "Hors index AD40. Commune d'origine de Marie Rey (« Marie de Rey de Baigts » en 1823), où coexistent les deux pistes documentées (5Mi87/1 et 5Mi87/2) pour l'ascendance Victor × Rey (mariage 1819 ; décès 1845 et 1857)."
+    },
+    {
+      id: 'Orthez', label: 'Orthez', dept: 'Pyrénées-Atlantiques (64)', kind: 'bearn',
+      inOverview: true, x: 1024.18, y: 677.87, dx: 20, dy: 8, anchor: 'start',
+      inZoom: false,
+      specialNote: "Hors index AD40. Foyer béarnais documenté dès 1752 (DESSARPS) et 1790 (DISSARPS), zone d'essaimage des natifs de Tilh au XXe siècle ; étude notariale de Me Gascouin (contrat de mariage du 10 février 1925)."
+    },
+    {
+      id: 'Maslacq', label: 'Maslacq', dept: 'Pyrénées-Atlantiques (64)', kind: 'bearn',
+      inOverview: true, x: 1178.17, y: 804.68, dx: 20, dy: 8, anchor: 'start',
+      inZoom: false,
+      specialNote: "Hors index AD40. Commune de naissance de Jeanne Victor le 12 janvier 1823 (5Mi367/1, vue 1402), fille de Pierre Victor et Marie de Rey de Baigts, ainsi que de ses sœurs Catherine (1827) et Marie (1832)."
+    },
+    {
+      id: 'Sauveterre-de-Béarn', label: 'Sauveterre-de-Béarn', dept: 'Pyrénées-Atlantiques (64)', kind: 'bearn',
+      inOverview: true, x: 705.34, y: 914.56, dx: 20, dy: 8, anchor: 'start',
+      inZoom: false,
       specialNote: "Hors index AD40. Lieu de décès de Georges Dussarps le 12 juillet 2014 (à 88 ans, acte n° 19)."
     }
   ];
@@ -2884,14 +3071,18 @@
   const lbClose = lb.querySelector('.lb-close');
   let lastTrigger = null;
 
-  function openLb(trigger) {
-    const img = trigger.querySelector('img');
-    lastTrigger = trigger;
-    lbImg.src = img.currentSrc || img.src;
-    lbImg.alt = img.alt;
+  function openLbUrl(src, alt, trigger) {
+    lastTrigger = trigger || null;
+    lbImg.src = src;
+    lbImg.alt = alt || '';
     lb.classList.add('on');
     document.body.classList.add('lb-open');
     lbClose.focus();
+  }
+
+  function openLb(trigger) {
+    const img = trigger.querySelector('img');
+    openLbUrl(img.currentSrc || img.src, img.alt, trigger);
   }
 
   function closeLb() {
@@ -3016,9 +3207,16 @@
   renderChrono();
 
   /* =========================================================================
-     8. MODULE CARTOGRAPHIE & GRAPHIES (100 % piloté par les données CSV)
+     8. MODULE CARTOGRAPHIE & GRAPHIES (100 % piloté par les données CSV + IGN)
      ========================================================================= */
   const graphieFilterBtns = Array.from(document.querySelectorAll('#graphie-filters .filter-btn'));
+  const mapLayerBtns = Array.from(document.querySelectorAll('#map-layer-bar .map-layer-btn'));
+  const mapLayerCaptionEl = document.getElementById('map-layer-caption');
+  const mapExpandBtn = document.getElementById('map-expand-btn');
+  const mapSvgEl = document.getElementById('adour-map');
+  const mapBgImageEl = document.getElementById('map-bg-image');
+  const mapZoomFrameEl = document.getElementById('map-zoom-frame');
+  const mapScaleBarEl = document.getElementById('map-scale-bar');
   const filterSummaryEl = document.getElementById('filter-summary');
   const barsTotalBadge = document.getElementById('bars-total-badge');
   const communeBarsEl = document.getElementById('commune-bars');
@@ -3029,6 +3227,8 @@
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
   let activeGraphie = 'all';
+  let activeMapLayer = 'etatmajor';
+  let lastOverviewLayer = 'etatmajor';
   let selectedPlaceId = 'Ossages';
 
   function getCount(obj, filter) {
@@ -3046,6 +3246,24 @@
     if (c.Dussarps >= c.Dessarps && c.Dussarps >= c.Desarps && c.Dussarps > 0) return '#8c3a2b';
     if (c.Desarps > c.Dessarps && c.Desarps > c.Dussarps) return '#495a63';
     return '#9a7b4f';
+  }
+
+  function selectPlaceFromList(placeId) {
+    const place = MAP_PLACES.find(x => x.id === placeId);
+    selectedPlaceId = placeId;
+    if (place) {
+      const isZoom = activeMapLayer === 'zoom';
+      if (isZoom && !place.inZoom && place.inOverview) {
+        setMapLayer(lastOverviewLayer);
+        return;
+      }
+      if (!isZoom && !place.inOverview && place.inZoom) {
+        setMapLayer('zoom');
+        return;
+      }
+    }
+    renderMap();
+    renderMapPanel();
   }
 
   function renderStacked() {
@@ -3105,11 +3323,7 @@
         row.setAttribute('role', 'button');
         row.setAttribute('tabindex', '0');
         row.title = 'Afficher ' + c.name + ' sur la carte';
-        const pick = () => {
-          selectedPlaceId = c.name;
-          renderMap();
-          renderMapPanel();
-        };
+        const pick = () => selectPlaceFromList(c.name);
         row.addEventListener('click', pick);
         row.addEventListener('keydown', e => {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
@@ -3128,11 +3342,7 @@
     tilhRow.setAttribute('role', 'button');
     tilhRow.setAttribute('tabindex', '0');
     tilhRow.title = 'Afficher Tilh sur la carte';
-    const pickTilh = () => {
-      selectedPlaceId = 'Tilh';
-      renderMap();
-      renderMapPanel();
-    };
+    const pickTilh = () => selectPlaceFromList('Tilh');
     tilhRow.addEventListener('click', pickTilh);
     tilhRow.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickTilh(); }
@@ -3162,90 +3372,234 @@
     });
   }
 
+  function renderMapScale(cfg) {
+    const isZoom = cfg.view === 'zoom';
+    const padX = 18;
+    const boxW = cfg.scalePx + 90;
+    const boxH = 54;
+    const x0 = 24;
+    const y0 = cfg.h - boxH - 22;
+    const barX = x0 + 58;
+    const barY = y0 + 36;
+    const midX = barX + cfg.scalePx / 2;
+    const endX = barX + cfg.scalePx;
+    const fz = isZoom ? 20 : 19;
+
+    mapScaleBarEl.innerHTML =
+      '<rect x="' + x0 + '" y="' + y0 + '" width="' + boxW + '" height="' + boxH + '" rx="4" fill="rgba(246,242,233,0.9)" stroke="rgba(26,23,20,0.32)" stroke-width="1.4"/>' +
+      '<g transform="translate(' + (x0 + 26) + ',' + (y0 + 29) + ')">' +
+        '<line x1="0" y1="12" x2="0" y2="-10" stroke="#1a1714" stroke-width="2.2"/>' +
+        '<path d="M-6 -2 L0 -12 L6 -2" fill="none" stroke="#1a1714" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '<text x="0" y="-14" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1a1714">N</text>' +
+      '</g>' +
+      '<line x1="' + barX + '" y1="' + barY + '" x2="' + endX + '" y2="' + barY + '" stroke="#1a1714" stroke-width="2.6"/>' +
+      '<line x1="' + barX + '" y1="' + (barY - 6) + '" x2="' + barX + '" y2="' + (barY + 6) + '" stroke="#1a1714" stroke-width="2.2"/>' +
+      '<line x1="' + endX + '" y1="' + (barY - 6) + '" x2="' + endX + '" y2="' + (barY + 6) + '" stroke="#1a1714" stroke-width="2.2"/>' +
+      '<text x="' + midX + '" y="' + (barY - 10) + '" text-anchor="middle" font-family="sans-serif" font-size="' + fz + '" font-weight="600" fill="#1a1714">' + cfg.scaleLabel + '</text>';
+  }
+
   function renderMap() {
+    const cfg = MAP_LAYERS[activeMapLayer] || MAP_LAYERS.etatmajor;
+    const isZoom = cfg.view === 'zoom';
+
+    mapSvgEl.setAttribute('viewBox', '0 0 ' + cfg.w + ' ' + cfg.h);
+    mapSvgEl.setAttribute('aria-label', cfg.ariaLabel);
+    mapBgImageEl.setAttribute('href', cfg.src);
+    mapBgImageEl.setAttribute('width', String(cfg.w));
+    mapBgImageEl.setAttribute('height', String(cfg.h));
+    mapZoomFrameEl.style.display = isZoom ? 'none' : '';
+    renderMapScale(cfg);
+
     mapNodesEl.innerHTML = '';
-    MAP_PLACES.forEach(p => {
+
+    const visiblePlaces = MAP_PLACES.filter(p => (isZoom ? p.inZoom : p.inOverview));
+    /* Placer la commune sélectionnée en dernier pour qu'elle reste au premier plan */
+    visiblePlaces.sort((a, b) => (a.id === selectedPlaceId ? 1 : 0) - (b.id === selectedPlaceId ? 1 : 0));
+
+    visiblePlaces.forEach(p => {
+      const px = isZoom ? p.zx : p.x;
+      const py = isZoom ? p.zy : p.y;
+      const dx = isZoom ? p.zdx : p.dx;
+      const dy = isZoom ? p.zdy : p.dy;
+      const anchor = isZoom ? p.zanchor : p.anchor;
+
       const g = document.createElementNS(SVG_NS, 'g');
-      g.setAttribute('class', 'map-node' + (p.id === selectedPlaceId ? ' is-selected' : ''));
+      const cls = ['map-node'];
+      if (p.id === selectedPlaceId) cls.push('is-selected');
+      if (isZoom) cls.push('is-zoom');
+      if (p.kind === 'landmark') cls.push('is-landmark');
+      g.setAttribute('class', cls.join(' '));
       g.setAttribute('role', 'button');
       g.setAttribute('tabindex', '0');
       g.setAttribute('aria-pressed', String(p.id === selectedPlaceId));
       g.setAttribute('data-place', p.id);
 
       const c = communeByName.get(p.id);
-      let r = 6;
-      let fill = '#9a7b4f';
+      const scale = isZoom ? 1.08 : 1;
       let countLabel = '';
 
       if (p.kind === 'ad40' && c) {
         const val = getCount(c, activeGraphie);
         countLabel = val + ' recensé' + (val > 1 ? 's' : '');
-        r = val > 0 ? (4.8 + Math.sqrt(val) * 2.15) : 4.2;
+        const r = val > 0 ? ((8.5 + Math.sqrt(val) * 3.35) * scale) : (8.5 * scale);
+        let fill = '#9a7b4f';
         if (activeGraphie === 'Dessarps') fill = '#9a7b4f';
         else if (activeGraphie === 'Dussarps') fill = '#8c3a2b';
         else if (activeGraphie === 'Desarps') fill = '#495a63';
         else fill = dominantColor(c);
 
+        const selHalo = document.createElementNS(SVG_NS, 'circle');
+        selHalo.setAttribute('class', 'ring-sel-halo');
+        selHalo.setAttribute('cx', px);
+        selHalo.setAttribute('cy', py);
+        selHalo.setAttribute('r', (r + 9).toFixed(1));
+        g.appendChild(selHalo);
+
         const selRing = document.createElementNS(SVG_NS, 'circle');
         selRing.setAttribute('class', 'ring-sel');
-        selRing.setAttribute('cx', p.x);
-        selRing.setAttribute('cy', p.y);
-        selRing.setAttribute('r', (r + 4.5).toFixed(1));
+        selRing.setAttribute('cx', px);
+        selRing.setAttribute('cy', py);
+        selRing.setAttribute('r', (r + 9).toFixed(1));
         g.appendChild(selRing);
 
+        const halo = document.createElementNS(SVG_NS, 'circle');
+        halo.setAttribute('cx', px);
+        halo.setAttribute('cy', py);
+        halo.setAttribute('r', (r + 2.6).toFixed(1));
+        halo.setAttribute('fill', 'none');
+        halo.setAttribute('stroke', '#f6f2e9');
+        halo.setAttribute('stroke-width', '5');
+        halo.setAttribute('stroke-opacity', '0.92');
+        g.appendChild(halo);
+
         const circ = document.createElementNS(SVG_NS, 'circle');
-        circ.setAttribute('cx', p.x);
-        circ.setAttribute('cy', p.y);
+        circ.setAttribute('cx', px);
+        circ.setAttribute('cy', py);
         circ.setAttribute('r', r.toFixed(1));
-        circ.setAttribute('fill', val > 0 ? fill : 'none');
-        circ.setAttribute('fill-opacity', val > 0 ? '0.84' : '0');
-        circ.setAttribute('stroke', val > 0 ? '#1a1714' : '#bfb4a0');
-        circ.setAttribute('stroke-width', val > 0 ? '1' : '1');
-        if (val === 0) circ.setAttribute('stroke-dasharray', '2 2');
+        circ.setAttribute('fill', val > 0 ? fill : 'rgba(246,242,233,0.72)');
+        circ.setAttribute('fill-opacity', val > 0 ? '0.84' : '1');
+        circ.setAttribute('stroke', val > 0 ? '#1a1714' : '#675f53');
+        circ.setAttribute('stroke-width', '2.2');
+        if (val === 0) circ.setAttribute('stroke-dasharray', '4 3');
         g.appendChild(circ);
       } else if (p.kind === 'tilh') {
-        countLabel = '0 dans l\'index, 10 lues en 1819';
+        countLabel = "0 dans l'index, 10 lues en 1819";
+        const r = 14.5 * scale;
+
+        const selHalo = document.createElementNS(SVG_NS, 'circle');
+        selHalo.setAttribute('class', 'ring-sel-halo');
+        selHalo.setAttribute('cx', px);
+        selHalo.setAttribute('cy', py);
+        selHalo.setAttribute('r', (r + 9).toFixed(1));
+        g.appendChild(selHalo);
+
         const selRing = document.createElementNS(SVG_NS, 'circle');
         selRing.setAttribute('class', 'ring-sel');
-        selRing.setAttribute('cx', p.x);
-        selRing.setAttribute('cy', p.y);
-        selRing.setAttribute('r', '11.5');
+        selRing.setAttribute('cx', px);
+        selRing.setAttribute('cy', py);
+        selRing.setAttribute('r', (r + 9).toFixed(1));
         g.appendChild(selRing);
+
+        const halo = document.createElementNS(SVG_NS, 'circle');
+        halo.setAttribute('cx', px);
+        halo.setAttribute('cy', py);
+        halo.setAttribute('r', (r + 2.5).toFixed(1));
+        halo.setAttribute('fill', '#fcf9f3');
+        halo.setAttribute('fill-opacity', '0.92');
+        g.appendChild(halo);
 
         const circ = document.createElementNS(SVG_NS, 'circle');
-        circ.setAttribute('cx', p.x);
-        circ.setAttribute('cy', p.y);
-        circ.setAttribute('r', '7');
+        circ.setAttribute('cx', px);
+        circ.setAttribute('cy', py);
+        circ.setAttribute('r', r.toFixed(1));
         circ.setAttribute('fill', '#fcf9f3');
+        circ.setAttribute('fill-opacity', '0.94');
         circ.setAttribute('stroke', '#8c3a2b');
-        circ.setAttribute('stroke-width', '1.8');
-        circ.setAttribute('stroke-dasharray', '3 2');
+        circ.setAttribute('stroke-width', '3.4');
+        circ.setAttribute('stroke-dasharray', '6 4');
         g.appendChild(circ);
-      } else {
-        countLabel = 'Béarn, hors index AD40';
+      } else if (p.kind === 'landmark') {
+        countLabel = "Caverie d'Arracq (1720–1803)";
+        const half = 9.5 * scale;
+
+        const selHalo = document.createElementNS(SVG_NS, 'circle');
+        selHalo.setAttribute('class', 'ring-sel-halo');
+        selHalo.setAttribute('cx', px);
+        selHalo.setAttribute('cy', py);
+        selHalo.setAttribute('r', '22');
+        g.appendChild(selHalo);
+
         const selRing = document.createElementNS(SVG_NS, 'circle');
         selRing.setAttribute('class', 'ring-sel');
-        selRing.setAttribute('cx', p.x);
-        selRing.setAttribute('cy', p.y);
-        selRing.setAttribute('r', '10.5');
+        selRing.setAttribute('cx', px);
+        selRing.setAttribute('cy', py);
+        selRing.setAttribute('r', '22');
         g.appendChild(selRing);
 
+        const sqHalo = document.createElementNS(SVG_NS, 'rect');
+        sqHalo.setAttribute('x', px - half - 3);
+        sqHalo.setAttribute('y', py - half - 3);
+        sqHalo.setAttribute('width', String((half + 3) * 2));
+        sqHalo.setAttribute('height', String((half + 3) * 2));
+        sqHalo.setAttribute('rx', '2');
+        sqHalo.setAttribute('fill', '#fcf9f3');
+        sqHalo.setAttribute('fill-opacity', '0.95');
+        g.appendChild(sqHalo);
+
         const sq = document.createElementNS(SVG_NS, 'rect');
-        sq.setAttribute('x', p.x - 4.5);
-        sq.setAttribute('y', p.y - 4.5);
-        sq.setAttribute('width', '9');
-        sq.setAttribute('height', '9');
-        sq.setAttribute('transform', 'rotate(45 ' + p.x + ' ' + p.y + ')');
+        sq.setAttribute('x', px - half);
+        sq.setAttribute('y', py - half);
+        sq.setAttribute('width', String(half * 2));
+        sq.setAttribute('height', String(half * 2));
+        sq.setAttribute('rx', '1.5');
+        sq.setAttribute('fill', '#8c3a2b');
+        sq.setAttribute('stroke', '#1a1714');
+        sq.setAttribute('stroke-width', '2');
+        g.appendChild(sq);
+      } else {
+        countLabel = p.kind === 'bearn' ? 'Béarn, hors index AD40' : 'Chalosse, hors index AD40';
+        const half = 9.5 * scale;
+
+        const selHalo = document.createElementNS(SVG_NS, 'circle');
+        selHalo.setAttribute('class', 'ring-sel-halo');
+        selHalo.setAttribute('cx', px);
+        selHalo.setAttribute('cy', py);
+        selHalo.setAttribute('r', '22');
+        g.appendChild(selHalo);
+
+        const selRing = document.createElementNS(SVG_NS, 'circle');
+        selRing.setAttribute('class', 'ring-sel');
+        selRing.setAttribute('cx', px);
+        selRing.setAttribute('cy', py);
+        selRing.setAttribute('r', '22');
+        g.appendChild(selRing);
+
+        const dmHalo = document.createElementNS(SVG_NS, 'rect');
+        dmHalo.setAttribute('x', px - half - 3);
+        dmHalo.setAttribute('y', py - half - 3);
+        dmHalo.setAttribute('width', String((half + 3) * 2));
+        dmHalo.setAttribute('height', String((half + 3) * 2));
+        dmHalo.setAttribute('transform', 'rotate(45 ' + px + ' ' + py + ')');
+        dmHalo.setAttribute('fill', '#fcf9f3');
+        dmHalo.setAttribute('fill-opacity', '0.95');
+        g.appendChild(dmHalo);
+
+        const sq = document.createElementNS(SVG_NS, 'rect');
+        sq.setAttribute('x', px - half);
+        sq.setAttribute('y', py - half);
+        sq.setAttribute('width', String(half * 2));
+        sq.setAttribute('height', String(half * 2));
+        sq.setAttribute('transform', 'rotate(45 ' + px + ' ' + py + ')');
         sq.setAttribute('fill', '#fcf9f3');
-        sq.setAttribute('stroke', '#39332b');
-        sq.setAttribute('stroke-width', '1.4');
+        sq.setAttribute('stroke', '#1a1714');
+        sq.setAttribute('stroke-width', '2.6');
         g.appendChild(sq);
       }
 
       const txt = document.createElementNS(SVG_NS, 'text');
-      txt.setAttribute('x', p.lx);
-      txt.setAttribute('y', p.ly);
-      txt.setAttribute('text-anchor', p.anchor);
+      txt.setAttribute('x', (px + dx).toFixed(1));
+      txt.setAttribute('y', (py + dy).toFixed(1));
+      txt.setAttribute('text-anchor', anchor);
       txt.textContent = p.label;
       g.appendChild(txt);
 
@@ -3262,6 +3616,33 @@
       });
 
       mapNodesEl.appendChild(g);
+
+      /* Cartouche crème semi-opaque sous chaque étiquette pour la lisibilité sur fond gravé */
+      let bx, by, bw, bh;
+      try {
+        const bb = txt.getBBox();
+        if (bb && bb.width > 0) {
+          bx = bb.x; by = bb.y; bw = bb.width; bh = bb.height;
+        }
+      } catch (_) {}
+      if (!bw) {
+        const cw = isZoom ? 13 : 12;
+        bw = p.label.length * cw;
+        bh = isZoom ? 26 : 24;
+        const tx = px + dx;
+        bx = anchor === 'middle' ? tx - bw / 2 : (anchor === 'end' ? tx - bw : tx);
+        by = (py + dy) - bh * 0.8;
+      }
+      const padX = isZoom ? 9 : 8;
+      const padY = isZoom ? 4.5 : 4;
+      const bg = document.createElementNS(SVG_NS, 'rect');
+      bg.setAttribute('class', 'lbl-bg');
+      bg.setAttribute('x', (bx - padX).toFixed(1));
+      bg.setAttribute('y', (by - padY).toFixed(1));
+      bg.setAttribute('width', (bw + padX * 2).toFixed(1));
+      bg.setAttribute('height', (bh + padY * 2).toFixed(1));
+      bg.setAttribute('rx', '4');
+      g.insertBefore(bg, txt);
     });
   }
 
@@ -3270,7 +3651,7 @@
     const c = communeByName.get(p.id);
 
     if (p.kind === 'ad40' && c) {
-      const profText = c.profs && c.profs.length ? c.profs.join(', ') : 'non renseignés dans l\'index';
+      const profText = c.profs && c.profs.length ? c.profs.join(', ') : "non renseignés dans l'index";
       mapPanelEl.innerHTML =
         '<div class="map-panel-head">' +
           '<h4 class="map-panel-title">' + c.name + '</h4>' +
@@ -3298,6 +3679,20 @@
     }
   }
 
+  function setMapLayer(layerId) {
+    if (!MAP_LAYERS[layerId]) return;
+    activeMapLayer = layerId;
+    if (MAP_LAYERS[layerId].view === 'overview') lastOverviewLayer = layerId;
+    mapLayerBtns.forEach(b => {
+      const on = b.dataset.layer === layerId;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    mapLayerCaptionEl.textContent = MAP_LAYERS[layerId].caption;
+    renderMap();
+    renderMapPanel();
+  }
+
   function setGraphieFilter(filter) {
     activeGraphie = filter;
     graphieFilterBtns.forEach(b => {
@@ -3314,6 +3709,13 @@
 
   graphieFilterBtns.forEach(b => {
     b.addEventListener('click', () => setGraphieFilter(b.dataset.filter));
+  });
+  mapLayerBtns.forEach(b => {
+    b.addEventListener('click', () => setMapLayer(b.dataset.layer));
+  });
+  mapExpandBtn.addEventListener('click', () => {
+    const cfg = MAP_LAYERS[activeMapLayer] || MAP_LAYERS.etatmajor;
+    openLbUrl(cfg.src, cfg.lightboxAlt, mapExpandBtn);
   });
 
   setGraphieFilter('all');

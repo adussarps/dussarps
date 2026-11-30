@@ -10,7 +10,7 @@ En ligne : **https://adussarps.github.io/dussarps/**
 ```
 index.html          l'enquête (CSS et JS inclus)
 registres.html      les registres feuilletables (grilles générées, voir plus bas)
-assets/             images optimisées de l'enquête (5,9 Mo)
+assets/             images optimisées de l'enquête et 5 cartes IGN historiques (7,9 Mo)
 archives/           registres entiers, page par page (225 Mo, 837 vues)
 tools/              import et génération des planches de vignettes
 .nojekyll           désactive la compilation Jekyll sur GitHub Pages
@@ -23,7 +23,7 @@ PUBLISH.md          état de la publication et procédure de mise à jour
 1. **En-tête et point de départ** — encart sur l'origine du nom (`de Sarps` / `Desarps` / `Dessarps` / `Dussarps`), puis l'acte de naissance de Georges Dussarps, 26 juin 1926, Tilh (4 E 316/24), avec accès direct à la liseuse et au registre.
 2. **L'arbre et les fiches** — explorateur généalogique interactif sur onze générations (G11 à G2, 1690-2014, 24 nœuds cliquables), distinguant visuellement les filiations prouvées sur actes lus (G3-G7, G8-G11 à Bonnut côté Sousleys maison *Arnauton*, et G6 côté Gaïts × Destizons et Dubroca × Siberchicot), les générations établies par indexation croisée (G8-G9 à Ossages) et la génération suivante non publiée (G2), suivi d'une note factuelle sur l'endogamie de voisinage et l'homogamie sociale. Cliquer ou activer au clavier un nœud ouvre sa fiche détaillée (dates, professions, fratrie, statut de preuve, pièce manquante et liens directs vers la liseuse et les registres).
 3. **La chronologie** — douze jalons cliquables de 1633 à 2014 (dont 1690 à Bonnut maison *Arnauton*, 1752/1806 à Ossages, 1895, 1903, 1915/1823 et 1897–1926 à Tilh), avec source et accès direct à la pièce dans la liseuse lorsqu'elle est conservée sur le site.
-4. **Cartographie et graphies** — 206 individus recensés dans l'index collaboratif des Landes (1807-1936, sur un fonds couvrant 1793-1936), répartis sur 22 communes (+ Tilh à zéro dans l'index, 10 mentions lues en 1819). Filtres interactifs (`Toutes 206`, `Dessarps 129`, `Dussarps 72`, `Desarps 5`), carte schématique SVG du bassin de l'Adour cliquable par commune, graphique comparatif empilé des six principaux foyers, barres par commune et répartition par année de recensement avec note méthodologique.
+4. **Cartographie et graphies** — 206 individus recensés dans l'index collaboratif des Landes (1807-1936, sur un fonds couvrant 1793-1936), répartis sur 22 communes (+ Tilh à zéro dans l'index, 10 mentions lues en 1819). Filtres interactifs (`Toutes 206`, `Dessarps 129`, `Dussarps 72`, `Desarps 5`), carte historique interactive géoréférencée avec cinq fonds IGN Géoplateforme / BnF (`État-Major 1820–1866` par défaut, `Cassini XVIIIᵉ s.`, `IGN 1950`, `Plan actuel` et `Zoom Tilh – Ossages – Arracq` intégrant le Moulin d'Arracq), ouverture plein écran dans la visionneuse, graphique comparatif empilé des six principaux foyers, barres par commune et répartition par année de recensement avec note méthodologique.
 5. **Branches parallèles et figures documentées** — cinq dossiers présentés à part de l'arbre direct : Saint-Girons-en-Béarn (1729-1891), la branche de cour *Desarps d'Arracq* et le poète « M. Desarps » (1710-1824, avec note d'hypothèse argumentée), les métayers d'Ossages et le foyer Pierre Dessarps (1781-1921, cousinage germain établi par indexation croisée), Rivière-Saas-et-Gourby (1807-1936), et la particule `de Sarps` (1690) avec le foyer de Bonnut (dont l'alliance `Sousleis × de Sarps` du 5 février 1698).
 6. **La liseuse** — vingt-neuf documents feuilletés un par un (dont la naissance de Jeanne Victor à Maslacq en 1823, les décès de Jean Dussarps en 1895, Louis Dussarps en 1898, Jean-Baptiste Sousleys en 1903, Jeanne Siberchicot en 1910 et Jeanne Victor en 1915, le mariage Alexis Gaïts × Jeanne Dubroca en 1897, la naissance de Jeanne Gaïts en 1905 et le mariage Jean Dussarps × Jeanne Gaïts en 1925), filtres par lieu (`Tous 29`, `Béarn 6`, `Tilh 22`, `Rivière 1`), bande de vignettes cliquables et agrandissement plein écran.
 7. **Questions ouvertes** — les trois points non tranchés (pistes A et B de Baigts-de-Béarn pour Victor × Rey, branche Gaïts × Dubroca en Chalosse — Mouscardès, Estibeaux, Arsague, naissance/mariage de Pierre Dubroca à Tilh — et mariage de 1950, jonction avant 1752 à Ossages et contrat d'Arracq) et les cotes exactes qui permettraient de les vérifier.
@@ -55,6 +55,7 @@ personne ajoutée au site doit avoir plus de 100 ans, ou être décédée et dé
 | 5Mi367/1, 5Mi367/2 | État civil de Maslacq (naissances Victor 1823, 1827, 1832 ; décès 1832) | AD Pyrénées-Atlantiques |
 | 5Mi87/1, 5Mi87/2 | État civil de Baigts-de-Béarn (mariage 1819 ; décès 1845 et 1857) | AD Pyrénées-Atlantiques |
 | F/7/5196/2 | Dossier d'émigré de Jean Louis Sarps (1791-1815) | Archives nationales |
+| WMTS (EPSG:3857) | Cinq fonds cartographiques géoréférencés : Cassini (XVIIIᵉ s.), État-Major (1820–1866, vue d'ensemble et zoom Tilh–Ossages–Arracq), SCAN 50 (1950), Plan IGN (Licence Ouverte) | IGN Géoplateforme / BnF |
 
 Des cotes antérieures à 1870, non numérisées aux AD40, sont citées dans « Questions ouvertes » et au pied de page :
 `4 E 214/6` (naissances d'Ossages 1832-1869), `4 E 214/8` (mariages d'Ossages 1832-1869) et
@@ -85,7 +86,7 @@ jour si le nom du dépôt ou le domaine changent (voir `PUBLISH.md`).
   dans le script de `index.html`.
 - **Mettre à jour les données de recensement** : recalculer les tableaux `COMMUNES` et `YEARS_DATA`
   à partir du fichier CSV source (`recensements-ad40-dussarps.csv`). Les barres, le comparatif des
-  six foyers, l'histogramme annuel et les cercles de la carte SVG en sont dérivés automatiquement.
+  six foyers, l'histogramme annuel et les cercles de la carte géoréférencée en sont dérivés automatiquement.
 
 ## Les registres entiers
 
