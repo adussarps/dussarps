@@ -581,9 +581,15 @@
     overflow-wrap:break-word;
   }
   .branch-body p{margin:12px 0 0}
-  .branch-body ul{margin:12px 0 0; padding-left:20px}
+  .branch-body ul,.branch-body ol{margin:12px 0 0; padding-left:20px}
   .branch-body li{margin-bottom:8px}
   .branch-body li:last-child{margin-bottom:0}
+  .branch-body a:not(.btn-link){
+    color:var(--accent); text-decoration:none;
+    border-bottom:1px solid rgba(140,58,43,.35);
+    transition:color .16s ease, border-color .16s ease;
+  }
+  .branch-body a:not(.btn-link):hover{color:var(--ink); border-bottom-color:var(--ink)}
   .branch-body code{
     font-family:var(--mono); font-size:12.5px; color:var(--ink);
     background:var(--paper-tint); padding:1px 5px; border-radius:2px;
@@ -705,6 +711,11 @@
     transition:color .16s ease, border-color .16s ease;
   }
   .bib-list a:hover{color:var(--ink); border-bottom-color:var(--ink)}
+  .bib-list code{
+    font-family:var(--mono); font-size:12px; color:var(--ink);
+    background:var(--paper-tint); padding:1px 5px; border-radius:2px;
+    overflow-wrap:anywhere;
+  }
   .bib-sublist{
     list-style:none; margin:8px 0 0; padding:0 0 0 12px;
     border-left:2px solid var(--line);
@@ -814,7 +825,7 @@
     .bib-card{padding:10pt 12pt; break-inside:auto}
     .bib-card.bib-wide{grid-column:1 / -1; break-inside:avoid}
     .bib-list > li{break-inside:avoid; padding:5pt 0}
-    .bib-list a{border-bottom:none}
+    .bib-list a,.branch-body a:not(.btn-link){border-bottom:none}
     .stage{display:block; height:auto; min-height:0; background:none; border:0; overflow:visible}
     .stage .doc{height:auto; cursor:auto}
     .stage .doc img{height:auto; max-height:135mm}
@@ -1321,6 +1332,13 @@
           <li><b>Jean-François Desarps d'Arracq</b> (~1720/21 – mort à <b>Tilh</b> le 17 juin 1784) : leur fils, marié à Charlotte de La Balle (1752), valet de chambre ordinaire du roi, correspondant de Condorcet et de l'Académie des sciences en 1783 pour un mémoire sur les écluses (Inventaire Condorcet, notice ID 306).</li>
           <li><b>Jean-Louis de Sarps / Desarps</b> (né le <b>5 février 1769 à Versailles</b>, paroisse Notre-Dame — mort le <b>19 octobre 1824 à Melun</b>) : son fils. Il vend la caverie d'Arracq en <b>1803</b> pour 55 000 F, figure dans un dossier d'émigré aux Archives nationales (<code>F/7/5196/2</code>), puis est recensé à Dax en 1819 (<code>6 M 102</code>, 50 ans, directeur des contributions indirectes, épouse Marie Hippolyte Castellan, enfants Clémence, Anne Judith dite <b>Nancy</b> — mal indexée « Narcisse » en 1807 — et Auguste, officier). <span class="badge acte">Établi</span> Il est formellement identifié comme le <b>poète « M. Desarps »</b> (1810–1820), auteur de <i>Mon retour à Versailles, lieu de ma naissance</i> (<code>ark:/12148/bpt6k63714135</code>) et de l'<i>Épître en vers sur les emplois de finance</i> (<code>ark:/12148/bpt6k6371407f</code>) (abbé A. Degert, <i>Bulletin de la Société de Borda</i>, 1897, p. 1–16 ; BnF Catalogue général t. 38 ; AN <code>Y5126A</code>).</li>
         </ul>
+        <p><span class="badge acte">Établi</span> <b>Statut nobiliaire réel (aucune noblesse héréditaire prouvée) :</b> la lignée relève de la <b>bourgeoisie de robe chalossaise</b> — d'Arnaud Dessarps (~1600–† 1694 à Ossages, notaire royal à Castelnau-Chalosse) à Jean Dessarps, praticien — enrichie à Paris dans la <b>banque et les marchés de pourvoierie</b> des Maisons de la Reine et de la Dauphine (Arrêts du Conseil d'État de <a href="https://gallica.bnf.fr/ark:/12148/btv1b86122998" target="_blank" rel="noopener">1752</a>, Gallica <code>ark:/12148/btv1b86122998</code>, et de 1755 — activité dérogeante), puis agrégée socialement à la noblesse sans anoblissement héréditaire. Trois preuves convergent :</p>
+        <ol>
+          <li><b>Terre noble sans anoblissement :</b> l'achat en <b>1720</b> de la caverie d'Arracq à Tilh (au sieur de Lalanne, baron de Castelnau-Chalosse) n'anoblit pas un roturier (Ordonnance de Blois, 1579, art. 258 ; Tilh relève de la sénéchaussée des Lannes en Guyenne, et non des États de Béarn).</li>
+          <li><b>Office commensal viager :</b> la charge de valet de chambre ordinaire du Roi exercée par Jean-François — premier de la lignée qualifié d'<i>écuyer</i> (<code>AN Y5126A</code>) — ne confère, depuis l'<b>arrêt du Conseil du 5 mai 1699</b>, qu'une <b>noblesse personnelle et viagère, non transmissible</b> (M. Da Vinha, 2003–2004).</li>
+          <li><b>Absence des répertoires et assemblées :</b> la famille est absente du <a href="https://archive.org/details/cahieretpouvoir00lann" target="_blank" rel="noopener"><i>Cahier de la Noblesse de la sénéchaussée des Lannes</i></a> (31 mars 1789, exigeant la « noblesse acquise &amp; transmissible »), de d'Hozier (1696), O'Gilvy, Chaix d'Est-Ange et Rietstap ; aucune armoirie ni maintenue n'a été trouvée.</li>
+        </ol>
+        <p><span class="badge acte">Établi</span> <b>Retour à la signature « Desarps » après 1792 :</b> l'abbé Degert relève sur les papiers familiaux (<i>Bulletin de la Société de Borda</i>, 1897, p. 2 n. 2) : <i>« Jusqu'en 1792, notre poète signera lui aussi "de Sarps d'Arracq écuyer". Depuis la Révolution, il ne signe plus que "Desarps". »</i> Après août 1792 (menace d'inscription sur la liste des émigrés, <code>AN F/7/5196/2</code>), il abandonne particule, nom de terre et qualité d'écuyer, et conserve ce nom simple <b><code>Desarps</code></b> jusque sous la Restauration (publications de 1814–1820 et recensement de Dax de 1819, <code>6 M 102</code>), ce qui confirme l'absence de titre héréditaire revendicable.</p>
         <div class="dossier-note" style="margin:14px 0 0">
           <p style="margin:0 0 6px"><span class="badge hypothese">Hypothèse</span> <b>Lien éventuel avec la lignée directe (non démontré) :</b></p>
           <p style="margin:0 0 6px"><i>Indices favorables à une origine commune lointaine (XVII<sup>e</sup> siècle) :</i> la caverie d'Arracq est située à Tilh même, route d'Ossages — sur l'axe exact des deux villages de la lignée directe (Ossages 1752–1853, puis Tilh 1858–1926) ; le patronyme est concentré dans un rayon de 15 km ; l'achat d'Arracq en 1720 intervient alors que des <i>Desarps</i> sont attestés à Tilh dès 1681.</p>
@@ -1328,6 +1346,8 @@
         </div>
         <div class="branch-links">
           <a class="btn-link secondary" href="https://www.inventaire-condorcet.com/Inventaire/Personnes_institutions?ID=306" target="_blank" rel="noopener">Inventaire Condorcet (ID 306)</a>
+          <a class="btn-link secondary" href="https://gallica.bnf.fr/ark:/12148/btv1b86122998" target="_blank" rel="noopener">Gallica — Arrêt du Conseil d'État (1752)</a>
+          <a class="btn-link secondary" href="https://archive.org/details/cahieretpouvoir00lann" target="_blank" rel="noopener">Archive.org — Cahier de la Noblesse des Lannes (1789)</a>
           <a class="btn-link secondary" href="https://gallica.bnf.fr/ark:/12148/bpt6k63714135" target="_blank" rel="noopener">Gallica — Mon retour à Versailles</a>
           <a class="btn-link secondary" href="https://gallica.bnf.fr/ark:/12148/bpt6k6371407f" target="_blank" rel="noopener">Gallica — Épître sur les emplois de finance</a>
         </div>
@@ -1504,6 +1524,8 @@
           </ul>
         </li>
         <li><b>Inventaire Condorcet</b> — <a href="https://www.inventaire-condorcet.com/Inventaire/Personnes_institutions?ID=306" target="_blank" rel="noopener">notice de Jean-François Desarps d'Arracq (ID 306)</a> (~1720–1784, mort à Tilh, correspondant de l'Académie des sciences en 1783).</li>
+        <li><b>Arrêt du Conseil d'État (1752)</b> — <a href="https://gallica.bnf.fr/ark:/12148/btv1b86122998" target="_blank" rel="noopener"><i>Arrêt du Conseil d'État qui fixe les sommes dues… aux marchands qui ont fourni à la veuve de Sarps, pendant le temps de ses marchés de pourvoierie</i></a> (BnF / Gallica <code>ark:/12148/btv1b86122998</code>, 20 p. ; suivi de l'arrêt de 1755).</li>
+        <li><b><i>Cahier et pouvoirs de la Noblesse de la sénéchaussée des Lannes</i></b> (Dax, 31 mars 1789 — <a href="https://archive.org/details/cahieretpouvoir00lann" target="_blank" rel="noopener">imprimé original sur Archive.org</a>, Newberry Library). L'art. 48 exige la « noblesse acquise &amp; transmissible » ; la famille <i>Desarps / de Sarps</i> n'y figure pas.</li>
       </ul>
     </div>
 
