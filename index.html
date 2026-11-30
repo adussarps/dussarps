@@ -301,6 +301,17 @@
     text-transform:uppercase; color:var(--muted); font-weight:600;
   }
   .dossier-v{color:var(--ink); overflow-wrap:break-word}
+  .dossier-v a{
+    color:var(--accent); text-decoration:none;
+    border-bottom:1px solid rgba(140,58,43,.35);
+    transition:color .16s ease, border-color .16s ease;
+  }
+  .dossier-v a:hover{color:var(--ink); border-bottom-color:var(--ink)}
+  .dossier-v code{
+    font-family:var(--mono); font-size:12px; color:var(--ink);
+    background:var(--paper-tint); padding:1px 5px; border-radius:2px;
+    overflow-wrap:anywhere;
+  }
   .dossier-note{
     font-family:var(--sans); font-size:12.5px; line-height:1.55;
     color:var(--ink-soft); background:var(--paper-tint);
@@ -823,9 +834,9 @@
     .cards{grid-template-columns:1fr 1fr 1fr; gap:10pt}
     .bib-groups{grid-template-columns:1fr 1fr; gap:10pt}
     .bib-card{padding:10pt 12pt; break-inside:auto}
-    .bib-card.bib-wide{grid-column:1 / -1; break-inside:avoid}
+    .bib-card.bib-wide{grid-column:1 / -1; break-inside:auto}
     .bib-list > li{break-inside:avoid; padding:5pt 0}
-    .bib-list a,.branch-body a:not(.btn-link){border-bottom:none}
+    .bib-list a,.branch-body a:not(.btn-link),.dossier-v a{border-bottom:none}
     .stage{display:block; height:auto; min-height:0; background:none; border:0; overflow:visible}
     .stage .doc{height:auto; cursor:auto}
     .stage .doc img{height:auto; max-height:135mm}
@@ -1506,7 +1517,7 @@
 <!-- BIBLIOGRAPHIE ET CONTEXTE HISTORIQUE -->
 <section class="wrap" id="bibliographie">
   <h2>Bibliographie et contexte historique</h2>
-  <p class="sub">Études d'histoire rurale et sources imprimées sur la Chalosse, le Bas-Adour et les Landes (XVII<sup>e</sup>–XX<sup>e</sup> siècles).</p>
+  <p class="sub">Études d'histoire rurale, sources imprimées sur la Chalosse et les Landes (XVII<sup>e</sup>–XX<sup>e</sup> siècles) et documents sur le parcours de Georges Dussarps.</p>
 
   <div class="bib-groups">
     <div class="bib-card">
@@ -1536,6 +1547,18 @@
         <li><b>Hélène Bahus-Lescourret</b>, <a href="https://www.persee.fr/doc/anami_0003-4398_1999_num_111_225_2612" target="_blank" rel="noopener">« La révolte des métayers du Bas-Adour dans les années vingt »</a>, <i>Annales du Midi</i>, t. 111, n° 225, <b>1999</b>, p. 47–63 (texte intégral sur Persée). Le système du métayage en Bas-Adour et Chalosse (80 % des terres landaises en 1921, baux, partage des récoltes, grèves de 1920).</li>
         <li><b>Fabien Conord</b>, <i>La terre des autres. Le métayage en France depuis 1889</i> (Éditions du Bourg, 2018 — <a href="https://www.persee.fr/doc/anami_0003-4398_2019_num_131_305_8990_t13_0230_0000_2" target="_blank" rel="noopener">compte rendu <i>Annales du Midi</i>, 2019, Persée</a>).</li>
         <li><b>Colonel Jean-François Massie</b>, <i>Les Massie, de Habas, en Chalosse, depuis 1580</i> (Pau, 1985 — <a href="https://www.persee.fr/doc/anami_0003-4398_1987_num_99_180_2167_t1_0516_0000_3" target="_blank" rel="noopener">compte rendu <i>Annales du Midi</i>, 1987, Persée</a>). Monographie sur la commune voisine de Habas.</li>
+      </ul>
+    </div>
+
+    <div class="bib-card bib-wide">
+      <h3>Parcours militaire et civil de Georges Dussarps</h3>
+      <ul class="bib-list">
+        <li><b>Association nationale des Anciens du 6<sup>e</sup> Régiment de Chasseurs d'Afrique</b>, <a href="https://www.unabcc.org/app/download/19762011/BULLETIN+n%C2%B0+9.pdf" target="_blank" rel="noopener"><i>Bulletin de liaison</i> n° 9</a> (janvier 2015, PDF, avec photographie de Georges Dussarps à Münsingen, hiver 1955–1956). Confirme son grade de <b>maréchal des logis-major</b> (<code>MAL LOGIS MAJOR</code> sur la fiche de la Grande Chancellerie), chef comptable au 3<sup>e</sup> escadron du 11<sup>e</sup> RCA puis du 6<sup>e</sup> RCA (La Sénia, Tipasa, Tlemcen, Souk el Arba, Picard), ainsi que son service antérieur en Indochine où il fut blessé.</li>
+        <li><b>Association nationale des Anciens du 6<sup>e</sup> RCA</b>, <a href="https://www.unabcc.org/app/download/20866705/BULLETIN+n%C2%B0+5.pdf" target="_blank" rel="noopener"><i>Bulletin de liaison</i> n° 5</a> (janvier 2013, PDF). Mention de Georges Dussarps, maréchal des logis-major, comptable au 3<sup>e</sup> escadron, de Souk el Arba (1956) à Picard.</li>
+        <li><b>Archives de la Grande Chancellerie de la Légion d'honneur</b> — <a href="https://archives.legiondhonneur.fr/rechercher/liste-unique-des-decores-publique?detail=710295" target="_blank" rel="noopener">fiche officielle n° <code>710295</code></a>. Médaille militaire (décret du 16 décembre 1960, <i>Journal officiel</i> du 4 janvier 1961) et chevalier de l'ordre national du Mérite (décret du 14 mai 2013).</li>
+        <li><b><i>Journal officiel</i> (via JORFSearch)</b> — <a href="https://jorfsearch.steinertriples.ch/name/Georges%20Dussarps" target="_blank" rel="noopener">notice Georges Dussarps</a>. Décret du 15 mai 2013 (<code>JORFTEXT000027408485</code>).</li>
+        <li><b><i>Sud-Ouest</i></b> (14 juillet 2014, par Jean Sarsiat), <a href="https://www.sudouest.fr/pyrenees-atlantiques/sauveterre-de-bearn/le-deces-du-truculent-georges-dussarps-8505762.php" target="_blank" rel="noopener">« Le décès du "truculent" Georges Dussarps »</a>. Maquis à 17 ans, 15 ans d'armée (Corée-du-Sud, Indochine, Algérie, même unité que le sous-lieutenant Jacques Chirac), 43 ans président de l'AAPPMA de la Gaule puyolaise, trois fois conseiller municipal de Saint-Girons-en-Béarn.</li>
+        <li><b><i>Le Pays des Gaves</i></b> (7 juillet 2013) — <a href="https://www.paysdesgaves.com/article-saint-girons-georges-dussarps-chevalier-de-l-ordre-national-du-merite-118950575.html" target="_blank" rel="noopener">annonce de la remise de l'ordre national du Mérite à Saint-Girons-en-Béarn</a> (relais du reportage de <i>Sud-Ouest</i> du 8 juillet 2013).</li>
       </ul>
     </div>
 
@@ -2229,15 +2252,15 @@
       name: 'Georges Dussarps',
       dates: '26 juin 1926, Tilh — 12 juillet 2014, Sauveterre-de-Béarn (88 ans)',
       rows: [
-        { k: 'Naissance', v: 'Tilh, 26 juin 1926 à 3 h, maison « Guye » (registre 4 E 316/24, vue 30, acte n° 10), fils aîné de Jean Dussarps et Jeanne Gaïts (mariés à Tilh le 12 février 1925 ; aucun autre enfant né à Tilh sur 1922–1927).', s: 'acte' },
+        { k: 'Naissance', v: 'Tilh, 26 juin 1926 à 3 h, maison « Guye » (registre 4 E 316/24, vue 30, acte n° 10), fils aîné de Jean Dussarps et Jeanne Gaïts (mariés à Tilh le 12 février 1925 ; aucun autre enfant du couple né à Tilh entre 1922 et 1927).', s: 'acte' },
         { k: 'Mariage', v: 'Saint-Girons-en-Béarn, 1er mai 1950 (mention marginale transcrite au tribunal de Dax le 4 mai 1950).', s: 'acte' },
         { k: 'Décès', v: 'Sauveterre-de-Béarn, 12 juillet 2014, à 88 ans (acte n° 19, fichier INSEE).', s: 'indexe' },
-        { k: 'Fratrie probable (décédée)', v: 'Marcel Dussarps (né le 8 février 1928 à Tilh – décédé le 18 octobre 1990 à Bonnut, 62 ans) et Robert Dussarps (né le 6 juillet 1931 à Tilh – décédé le 6 janvier 2007 à Orthez, 75 ans). Fratrie probable d\'après la concordance de nom, de commune et de dates (fichier INSEE des décès) ; filiation exacte non encore vérifiée sur les actes de naissance de 1928 et 1931.', s: 'indexe-hypothese' },
-        { k: 'Parcours militaire', v: 'Maquis à 17 ans ; 15 ans d\'armée (Corée, Indochine, Algérie, adjudant). Médaille militaire (1960) ; chevalier de l\'ordre national du Mérite (décret du 14 mai 2013, fiche Grande Chancellerie 710295).', s: 'presse' },
+        { k: 'Parcours militaire', v: 'Maquis à 17 ans ; 15 ans d\'armée (Corée-du-Sud, Indochine où il fut blessé, Algérie dans la même unité que le sous-lieutenant Jacques Chirac). Maréchal des logis-major (<code>MAL LOGIS MAJOR</code>), chef comptable au 3<sup>e</sup> escadron du 11<sup>e</sup> RCA puis du 6<sup>e</sup> Régiment de Chasseurs d\'Afrique (Münsingen, hiver 1955–1956 ; La Sénia, Tipasa, Tlemcen, Souk el Arba, Picard). Sources : <a href="https://www.unabcc.org/app/download/19762011/BULLETIN+n%C2%B0+9.pdf" target="_blank" rel="noopener"><i>Bulletin de liaison</i> n° 9 du 6<sup>e</sup> RCA</a> (janvier 2015, avec photographie), <a href="https://www.unabcc.org/app/download/20866705/BULLETIN+n%C2%B0+5.pdf" target="_blank" rel="noopener"><i>Bulletin</i> n° 5</a> (janvier 2013) et <a href="https://www.sudouest.fr/pyrenees-atlantiques/sauveterre-de-bearn/le-deces-du-truculent-georges-dussarps-8505762.php" target="_blank" rel="noopener"><i>Sud-Ouest</i></a> (14 juillet 2014).', s: 'presse' },
+        { k: 'Décorations', v: 'Médaille militaire (décret du 16 décembre 1960, JO du 4 janvier 1961) ; chevalier de l\'ordre national du Mérite (décret du 14 mai 2013, JO du 15 mai 2013, <code>JORFTEXT000027408485</code>). Sources : <a href="https://archives.legiondhonneur.fr/rechercher/liste-unique-des-decores-publique?detail=710295" target="_blank" rel="noopener">Grande Chancellerie n° 710295</a>, <a href="https://jorfsearch.steinertriples.ch/name/Georges%20Dussarps" target="_blank" rel="noopener"><i>Journal officiel</i> (JORFSearch)</a> et <a href="https://www.paysdesgaves.com/article-saint-girons-georges-dussarps-chevalier-de-l-ordre-national-du-merite-118950575.html" target="_blank" rel="noopener"><i>Le Pays des Gaves</i></a> (7 juillet 2013).', s: 'presse' },
         { k: 'Vie locale', v: '43 ans président de l\'AAPPMA de la Gaule puyolaise ; trois fois conseiller municipal de Saint-Girons-en-Béarn.', s: 'presse' }
       ],
       note: "Pivot de l'enquête : sa naissance à Tilh rattache la branche de Saint-Girons-en-Béarn au foyer landais.",
-      missing: "L'acte de mariage du 1er mai 1950 à la mairie de Saint-Girons-en-Béarn (communicable depuis 2025) et les actes de naissance de 1928 et 1931 à Tilh pour confirmer sa fratrie cadette.",
+      missing: "L'acte de mariage du 1er mai 1950 à la mairie de Saint-Girons-en-Béarn (communicable depuis 2025).",
       docs: [
         { idx: 11, label: 'Acte de naissance 1926' },
         { idx: 23, label: 'Mariage des parents 1925' },
@@ -2385,8 +2408,8 @@
       shortDesc: 'décès de Georges',
       place: 'Sauveterre-de-Béarn (Pyrénées-Atlantiques)',
       status: 'indexe',
-      text: "Décès de Georges Dussarps le 12 juillet 2014 à 88 ans (acte n° 19). Ancien résistant et militaire (Médaille militaire 1960, ordre national du Mérite 2013), trois fois conseiller municipal de Saint-Girons-en-Béarn et président de la Gaule puyolaise durant 43 ans.",
-      src: 'Fichier INSEE des décès (acte n° 19), décret du 14 mai 2013 (fiche Grande Chancellerie 710295).'
+      text: "Décès de Georges Dussarps le 12 juillet 2014 à 88 ans (acte n° 19). Ancien résistant et militaire (maréchal des logis-major au 6e RCA, Médaille militaire 1960, ordre national du Mérite 2013), trois fois conseiller municipal de Saint-Girons-en-Béarn et président de la Gaule puyolaise durant 43 ans.",
+      src: 'Fichier INSEE des décès (acte n° 19), fiche Grande Chancellerie 710295, bulletins du 6e RCA (n° 5 et n° 9), Sud-Ouest (14 juillet 2014).'
     }
   ];
 
