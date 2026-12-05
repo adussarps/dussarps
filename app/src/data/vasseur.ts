@@ -857,9 +857,9 @@ export const VASSEUR_PERSONS: Readonly<Record<string, VasseurPerson>> = {
         s: "indexe"
       },
       {
-        k: "Croisement de 10 arbres",
-        v: "Attesté de manière convergente sur <code>bfguer</code>, <code>chocoline</code>, <code>cparenty</code>, <code>jcbarthout</code> et <code>cgallet2</code>.",
-        s: "indexe"
+        k: "Indice de parrainage seigneurial (1778)",
+        v: "À Équirre (village d'environ 80 habitants dominé par le château bâti en 1761–1763 par <b>Ambroise Emmanuel de Partz de Pressy, marquis d'Équirre</b>), les prénoms rares <i>Ambroise Emmanuel</i> donnés en 1778 au fils du couple Vasseur × Defebvin (petit-fils du lieutenant de Lisbourg) sont la signature classique d'un parrainage seigneurial — marqueur d'une élite rurale et seigneuriale (lieutenants, censiers, officiers de justice) à vérifier sur l'acte de baptême aux AD62.",
+        s: "hypothese"
       }
     ],
     note: "Par Félicité Blanpain et les Sailly / Delobel, cette branche rejoint la souche de Verchin (Wallerand de Neuvéglise, 1550–1622).",
@@ -962,9 +962,9 @@ export const VASSEUR_PERSONS: Readonly<Record<string, VasseurPerson>> = {
         s: "indexe"
       },
       {
-        k: "Parents Defebvin",
-        v: "Marie Jeanne Françoise Publicie Defebvin est fille de Jacques François Defebvin (1712–1795) × Marie Françoise Le Teneur (1716–1769).",
-        s: "indexe"
+        k: "Parents Defebvin — Lieutenants de Lisbourg (AD62 32 J 159)",
+        v: "Marie Jeanne Françoise Publicie Defebvin est fille de <b>Jacques François Defebvin</b> (1712–1795), <b>lieutenant de la seigneurie de Lisbourg</b> (juge et représentant du seigneur au village, charge déjà tenue par Jacques Defebvin en 1670) × <b>Marie Françoise Le Teneur</b> (1716–1769, fille de feu Liévin) — attesté dans les archives seigneuriales de Lisbourg en 1768 (AD62 <code>32 J 159</code>).",
+        s: "officiel"
       }
     ],
     note: "Réserve critique : la greffe nobiliaire proposée sur cparenty entre Wallérand Defebvin × Marie de Ligny et la maison de Bassecourt (jusqu'en 1375) n'est pas sourcée et reste au statut [Hypothèse / Non prouvé].",
@@ -1656,7 +1656,8 @@ export const VASSEUR_DOSSIERS: ReadonlyArray<VasseurDossierCard> = [
     accent: "teal",
     paragraphs: [
       "L'avis de décès de Jacques Vasseur dans L'Indépendant (9 janvier 2018) identifie l'alliance avec la famille Sèdes dans les Pyrénées-Orientales. Le père officier ayant fini sa vie à Laroque-des-Albères est le Capitaine Michel Louis Augustin Sèdes, né le 9 mai 1911 à Pia (Salanque) et décédé le 20 décembre 1981 à Laroque-des-Albères (acte n° 29).",
-      "Capitaine de l'Armée de Terre (active), il est nommé Chevalier de la Légion d'honneur par décret du 30 octobre 1963 (J.O. du 6 novembre 1963, Grande Chancellerie detail=1555313) — décoration ouvrant droit aux Maisons d'éducation de la Légion d'honneur (Saint-Denis / Les Loges) pour ses descendantes."
+      "Capitaine de l'Armée de Terre (active), il est nommé Chevalier de la Légion d'honneur par décret du 30 octobre 1963 (J.O. du 6 novembre 1963, Grande Chancellerie detail=1555313) — décoration ouvrant droit aux Maisons d'éducation de la Légion d'honneur (Saint-Denis / Les Loges) pour ses descendantes.",
+      "Contexte historique du foyer Sèdes de Pia (sans lien filiatif prouvé à ce stade) : en décembre 1851, un journalier pianenc du nom de Louis Sèdes, surnommé « Lou Midou », figure parmi les insurgés républicains des Pyrénées-Orientales condamnés à la déportation à Cayenne après le coup d'État de Louis-Napoléon Bonaparte (relevé des commissions mixtes de 1851, jeantosti.com)."
     ],
     bullets: [
       "Démarche 1 : copie intégrale de l'acte de décès n° 29 du 20/12/1981 (mairie de Laroque-des-Albères, librement communicable) → donne les parents de Michel Sèdes et le nom de jeune fille de son épouse.",
@@ -1684,7 +1685,8 @@ export const VASSEUR_DOSSIERS: ReadonlyArray<VasseurDossierCard> = [
     badgeLabel: "Indexé · à relire AD62",
     accent: "gold",
     paragraphs: [
-      "En attendant la réouverture des AD du Pas-de-Calais (HTTP 503 au 5 décembre 2026), le croisement de l'arbre d'un descendant direct d'Antoine Vasseur (bfguer) et de plusieurs bases artésiennes indépendantes (chocoline, cparenty, jcbarthout) permet de suivre 10 générations patrilinéaires Vasseur à Équirre et Lisbourg jusqu'à Nicolas Vasseur (1609–1674), ainsi que 12 générations sur les branches alliées de Neuvéglise (Verchin, 1550–1622) et Charles / Faucqueur (Aire-sur-la-Lys, v. 1570–1622)."
+      "Étymologie : Vasseur (ou Le Vasseur) vient de l'ancien français vavasseur (bas latin vassus vassorum, « vassal d'un vassal »), statut féodal intermédiaire fixé très tôt comme patronyme — au point d'être le 3ᵉ nom le plus porté du Pas-de-Calais (il couvre donc aussi bien des roturiers que quelques lignées nobles homonymes). Sous Henri IV (1589–1610), à la naissance de Nicolas Vasseur (1609), l'Artois appartenait encore aux Pays-Bas espagnols : comme le Roussillon des Sèdes, il n'est devenu français qu'au traité des Pyrénées (1659).",
+      "Premiers métiers d'Ancien Régime déjà attestés : les archives de la seigneurie de Lisbourg (AD62 32 J 159) prouvent en 1768 que Jacques François Defebvin (beau-père de Pierre François Joseph Alexis Vasseur, G6) était lieutenant de Lisbourg — magistrat et représentant local du seigneur, charge déjà tenue par Jacques Defebvin en 1670. À Équirre même, le double prénom rare « Ambroise Emmanuel » donné en 1778 au fils G5 reprend exactement celui d'Ambroise Emmanuel de Partz de Pressy, marquis d'Équirre, indice probable d'un parrainage seigneurial (à vérifier aux AD62)."
     ],
     caution:
       "Garde-fou méthodologique : une seule base (cparenty) rattache sans citer de contrat de mariage Adrienne Belval (1640–1703, G9) aux maisons nobles de Belval, Blingel, Créquy et Nedonchel, ainsi que les Defebvin aux de Bassecourt jusqu'en 1375. Plusieurs arbres indépendants donnent au contraire Adrienne Belval sans particule ni ascendance noble. Ces greffes médiévales sont donc écartées de l'arbre validé et maintenues au statut [Hypothèse / Non prouvé] jusqu'à contrôle sur contrats de mariage originaux aux AD62."
