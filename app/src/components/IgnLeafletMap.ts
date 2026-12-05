@@ -68,7 +68,7 @@ const createIgnTileLayer = (
 ): L.TileLayer => {
   const cfg = MAP_LAYERS[layerId]
   return L.tileLayer(ignWmtsUrl(cfg), {
-    minZoom: 8,
+    minZoom: 5,
     maxZoom: 18,
     maxNativeZoom: cfg.maxNativeZoom,
     tileSize: 256,
@@ -168,6 +168,7 @@ export class IgnLeafletMapElement extends HTMLElement {
   private _pathsJson = "[]"
   private _viewTargetJson = ""
   private _showScale = true
+  private _accentColor = "#8c3a2b"
 
   private _activeBaseId: MapLayerId | null = null
   private _activeOverlayId: MapLayerId | "" = ""
@@ -250,6 +251,20 @@ export class IgnLeafletMapElement extends HTMLElement {
     return this._showScale
   }
 
+  set accentColor(value: string) {
+    const next = value.trim() !== "" ? value.trim() : "#8c3a2b"
+    if (next === this._accentColor) return
+    this._accentColor = next
+    this._lastMarkersJson = ""
+    this._lastPathsJson = ""
+    this._syncPaths()
+    this._syncMarkers()
+  }
+
+  get accentColor(): string {
+    return this._accentColor
+  }
+
   connectedCallback(): void {
     if (this._map !== null) {
       this._map.invalidateSize({ animate: false })
@@ -264,7 +279,7 @@ export class IgnLeafletMapElement extends HTMLElement {
     const map = L.map(container, {
       center: [43.5753, -0.836],
       zoom: 11,
-      minZoom: 8,
+      minZoom: 5,
       maxZoom: 18,
       zoomControl: true,
       attributionControl: true,
@@ -381,10 +396,11 @@ export class IgnLeafletMapElement extends HTMLElement {
       return
     }
 
+    const accent = escapeHtml(this._accentColor)
     for (const p of specs) {
       const { points, arrowLat, arrowLon, arrowAngleDeg } = buildCurvedBezier(p)
       L.polyline(points, {
-        color: "#8c3a2b",
+        color: this._accentColor,
         weight: 2.5,
         opacity: 0.9,
         dashArray: "6 5",
@@ -393,7 +409,7 @@ export class IgnLeafletMapElement extends HTMLElement {
 
       const arrowIcon = L.divIcon({
         className: "ign-arrow-head",
-        html: `<svg width="14" height="14" viewBox="0 0 14 14" style="transform:rotate(${arrowAngleDeg.toFixed(1)}deg)" aria-hidden="true"><path d="M2 2 L12 7 L2 12 L4.5 7 Z" fill="#8c3a2b" stroke="#fcf9f3" stroke-width="1.1"/></svg>`,
+        html: `<svg width="14" height="14" viewBox="0 0 14 14" style="transform:rotate(${arrowAngleDeg.toFixed(1)}deg)" aria-hidden="true"><path d="M2 2 L12 7 L2 12 L4.5 7 Z" fill="${accent}" stroke="#fcf9f3" stroke-width="1.1"/></svg>`,
         iconSize: [14, 14],
         iconAnchor: [7, 7]
       })
@@ -428,6 +444,7 @@ export class IgnLeafletMapElement extends HTMLElement {
       return
     }
 
+    const accent = escapeHtml(this._accentColor)
     for (const m of specs) {
       const latLng: L.LatLngExpression = [m.lat, m.lon]
 
@@ -436,7 +453,7 @@ export class IgnLeafletMapElement extends HTMLElement {
           L.circleMarker(latLng, {
             radius: m.radius + 6,
             fill: false,
-            color: "#8c3a2b",
+            color: this._accentColor,
             weight: 2.4,
             dashArray: "5 4",
             interactive: false
@@ -482,7 +499,7 @@ export class IgnLeafletMapElement extends HTMLElement {
         const half = size / 2
         const r = m.selected ? 8 : 6.8
         const ringSvg = m.selected
-          ? `<circle cx="${half}" cy="${half}" r="${half - 1.5}" fill="none" stroke="#8c3a2b" stroke-width="2" stroke-dasharray="4 3"/>`
+          ? `<circle cx="${half}" cy="${half}" r="${half - 1.5}" fill="none" stroke="${accent}" stroke-width="2" stroke-dasharray="4 3"/>`
           : ""
         const diamondSvg = `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">${ringSvg}<polygon points="${half},${half - r} ${half + r},${half} ${half},${half + r} ${half - r},${half}" fill="${escapeHtml(m.fillColor)}" stroke="${escapeHtml(m.selected ? "#1a1714" : m.strokeColor)}" stroke-width="${m.strokeWeight}"/></svg>`
 
@@ -511,14 +528,15 @@ export class IgnLeafletMapElement extends HTMLElement {
       const pinSize = 26
       const pinHalf = pinSize / 2
       const haloColor = m.selected
-        ? "rgba(140, 58, 43, 0.28)"
+        ? "rgba(36, 76, 110, 0.22)"
         : "rgba(252, 249, 243, 0.9)"
-      const haloStroke = m.selected ? "#8c3a2b" : "rgba(140, 58, 43, 0.45)"
+      const haloStroke = m.selected ? accent : accent
+      const haloStrokeOpacity = m.selected ? "1" : "0.45"
       const stepMarkup =
         m.stepText !== undefined && m.stepText !== ""
           ? `<text x="${pinHalf}" y="${pinHalf + 3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#fcf9f3" font-family="-apple-system,BlinkMacSystemFont,sans-serif">${escapeHtml(m.stepText)}</text>`
           : ""
-      const pinSvg = `<svg width="${pinSize}" height="${pinSize}" viewBox="0 0 ${pinSize} ${pinSize}" aria-hidden="true"><circle cx="${pinHalf}" cy="${pinHalf}" r="11.5" fill="${haloColor}" stroke="${haloStroke}" stroke-width="1.5"/><circle cx="${pinHalf}" cy="${pinHalf}" r="8.2" fill="${escapeHtml(m.fillColor)}" stroke="#fcf9f3" stroke-width="2"/>${stepMarkup}</svg>`
+      const pinSvg = `<svg width="${pinSize}" height="${pinSize}" viewBox="0 0 ${pinSize} ${pinSize}" aria-hidden="true"><circle cx="${pinHalf}" cy="${pinHalf}" r="11.5" fill="${haloColor}" stroke="${haloStroke}" stroke-opacity="${haloStrokeOpacity}" stroke-width="1.5"/><circle cx="${pinHalf}" cy="${pinHalf}" r="8.2" fill="${escapeHtml(m.fillColor)}" stroke="#fcf9f3" stroke-width="2"/>${stepMarkup}</svg>`
 
       const pin = L.marker(latLng, {
         icon: L.divIcon({
@@ -622,7 +640,8 @@ export const IgnLeafletMap = Html.customElement({
     markersJson: Schema.String,
     pathsJson: Schema.String,
     viewTargetJson: Schema.String,
-    showScale: Schema.Boolean
+    showScale: Schema.Boolean,
+    accentColor: Schema.String
   },
   events: {
     "place-select": Schema.Struct({ key: Schema.String })
