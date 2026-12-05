@@ -10,14 +10,17 @@ import {
 } from "../data/census.ts"
 import { DOCS } from "../data/docs.ts"
 import {
+  ALL_MAP_PLACES,
+  ANCESTRAL_HOUSES,
   MAP_LAYERS,
   MAP_LAYER_ORDER,
   MAP_PLACES,
   MAP_PLACE_BY_ID,
-  MAP_PRESETS
+  MAP_PRESETS,
+  VILLAGE_PHOTOS
 } from "../data/maps.ts"
-import { BADGE_LABELS, getPersonsByPlace } from "../data/tree.ts"
-import type { CommuneStats, MapLayerId, MapPlace } from "../data/types.ts"
+import { BADGE_LABELS, PERSONS, getPersonsByPlace } from "../data/tree.ts"
+import type { CommuneStats, MapLayerId, MapPlace, PersonData } from "../data/types.ts"
 import {
   IgnLeafletMap,
   type LeafletMarkerSpec,
@@ -58,13 +61,15 @@ export const TerritoryViewMessage = UiSchema.TaggedEnum({
   ToggledCompareSatellite: {},
   UpdatedOverlayOpacity: { opacity: Schema.Number },
   ClickedMapPreset: { presetId: Schema.String },
+  ClickedAncestralHouse: { houseId: Schema.String },
   ClickedToggleFullscreen: {},
   PressedEscape: {},
   SelectedMapPlace: { placeId: Schema.String },
   ClickedCommuneRow: { placeId: Schema.String },
   ClickedChronoStep: { index: Schema.Number },
   ClickedPersonJump: { personId: Schema.String },
-  ClickedDocJump: { docIdx: Schema.Number }
+  ClickedDocJump: { docIdx: Schema.Number },
+  ClickedVillagePhoto: { photoIdx: Schema.Number }
 })
 
 export const TerritoryViewEvents = UiSchema.TaggedEnum({
@@ -72,6 +77,10 @@ export const TerritoryViewEvents = UiSchema.TaggedEnum({
   RequestedOpenDoc: {
     docIdx: Schema.Number,
     docList: Schema.Array(Schema.Number)
+  },
+  RequestedOpenVillagePhoto: {
+    photoIdx: Schema.Number,
+    photoList: Schema.Array(Schema.Number)
   }
 })
 
@@ -118,14 +127,16 @@ const circleRadiusPx = (count: number): number => {
   return Math.max(7, Math.min(24, 5.5 + Math.sqrt(count) * 2.55))
 }
 
-const zoomForPlace = (placeId: string): number =>
-  placeId === "Tilh" ||
-  placeId === "Ossages" ||
-  placeId === "Moulin d'Arracq" ||
-  placeId === "Mouscardès" ||
-  placeId === "Arsague"
+const zoomForPlace = (placeId: string): number => {
+  const place = MAP_PLACE_BY_ID.get(placeId)
+  if (place?.kind === "house") return 17
+  return placeId === "Tilh" ||
+    placeId === "Ossages" ||
+    placeId === "Mouscardès" ||
+    placeId === "Arsague"
     ? 14
     : 13
+}
 
 const buildViewTarget = (
   kind: "preset" | "place",
@@ -167,12 +178,31 @@ const buildBigMapMarkers = (
   graphie: GraphieFilter,
   selectedPlaceId: string
 ): ReadonlyArray<LeafletMarkerSpec> =>
-  MAP_PLACES.map((place): LeafletMarkerSpec => {
+  ALL_MAP_PLACES.map((place): LeafletMarkerSpec => {
     const stats = COMMUNE_BY_NAME.get(place.id)
     const count = stats !== undefined ? countForFilter(stats, graphie) : 0
     const isSelected = selectedPlaceId === place.id
     const isMuted =
       place.kind === "ad40" && count === 0 && graphie !== "all"
+
+    if (place.kind === "house") {
+      return {
+        key: place.id,
+        lat: place.lat,
+        lon: place.lon,
+        label: place.shortLabel ?? place.label,
+        shape: "diamond",
+        radius: 8,
+        fillColor: "#d9a94e",
+        fillOpacity: 0.96,
+        strokeColor: "#6d2a1e",
+        strokeWeight: 2.2,
+        tooltip: `${place.label} (${place.commune ?? place.dept}) · ${place.houseStatus ?? "Maison ancestrale"}`,
+        selected: isSelected,
+        permanentLabel: isSelected,
+        minZoom: 13
+      }
+    }
 
     if (place.kind === "landmark") {
       return {
@@ -186,7 +216,7 @@ const buildBigMapMarkers = (
         fillOpacity: 1,
         strokeColor: "#8c3a2b",
         strokeWeight: 2.4,
-        tooltip: "Moulin d'Arracq (Tilh) · Caverie d'Arracq (1720–1803)",
+        tooltip: `${place.label} · Repère historique`,
         selected: isSelected
       }
     }
@@ -258,7 +288,12 @@ const buildBigMapMarkers = (
 const renderMapPanel = TerritoryViewDef.fragment(
   (h, place: MapPlace, graphie: GraphieFilter) => {
     const stats = COMMUNE_BY_NAME.get(place.id)
-    const ancestors = getPersonsByPlace(place.id)
+    const ancestors: ReadonlyArray<PersonData> =
+      place.ancestorIds !== undefined && place.ancestorIds.length > 0
+        ? place.ancestorIds
+            .map((id) => PERSONS[id])
+            .filter((p): p is PersonData => p !== undefined)
+        : getPersonsByPlace(place.id)
 
     return h.div.class("map-panel").attrs({ "aria-live": "polite" }).children(
       h.div.class("map-panel-head").children(
@@ -270,12 +305,45 @@ const renderMapPanel = TerritoryViewDef.fragment(
           ? h.span.class("badge", "indexe").children(
               `${countForFilter(stats, graphie)} ${countForFilter(stats, graphie) > 1 ? "recensés" : "recensé"} (AD40)`
             )
-          : place.kind === "tilh"
-            ? h.span.class("badge", "acte").children("0 index AD40 · 10 lues 1819")
-            : place.kind === "landmark"
-              ? h.span.class("badge", "presse").children("Caverie 1720–1803")
-              : h.span.class("badge", "officiel").children("Hors index AD40")
+          : place.kind === "house"
+            ? h.span
+                .class(
+                  "badge",
+                  place.id === "arracq" || place.id === "moulin-arracq"
+                    ? "presse"
+                    : "acte"
+                )
+                .children(place.houseStatus ?? "Maison ancestrale · IGN Z=18")
+            : place.kind === "tilh"
+              ? h.span.class("badge", "acte").children("0 index AD40 · 10 lues 1819")
+              : place.kind === "landmark"
+                ? h.span.class("badge", "presse").children("Caverie 1720–1803")
+                : h.span.class("badge", "officiel").children("Hors index AD40")
       ),
+      place.kind === "house" &&
+        h.div.class("map-house-meta").children(
+          h.code.class("map-house-coords").children(
+            `${place.lat.toFixed(6)}, ${place.lon.toFixed(6)}`
+          ),
+          place.geoportailUrl !== undefined &&
+            h.a
+              .class("btn-link", "secondary", "btn-sm")
+              .attrs({
+                href: place.geoportailUrl,
+                target: "_blank",
+                rel: "noopener noreferrer"
+              })
+              .children("Géoportail IGN (Z=18)"),
+          place.remonterLeTempsUrl !== undefined &&
+            h.a
+              .class("btn-link", "secondary", "btn-sm")
+              .attrs({
+                href: place.remonterLeTempsUrl,
+                target: "_blank",
+                rel: "noopener noreferrer"
+              })
+              .children("Remonter le temps (État-Major / actuel)")
+        ),
       stats !== undefined &&
         h.div.class("map-panel-stats").children(
           h.span.class("stat-chip", "des").children(
@@ -321,7 +389,11 @@ const renderMapPanel = TerritoryViewDef.fragment(
           ),
           h.div.class("ancestor-chips").children(
             ...ancestors.map((p) => {
-              const placeInfo = p.places.find((pl) => pl.placeId === place.id)
+              const placeInfo =
+                p.places.find((pl) => pl.placeId === place.id) ??
+                (place.commune !== undefined
+                  ? p.places.find((pl) => pl.placeId === place.commune)
+                  : undefined)
               return h.button
                 .class("ancestor-chip")
                 .attrs({ type: "button" })
@@ -389,6 +461,18 @@ export const TerritoryView = TerritoryViewDef.make({
         viewTargetKey: presetId,
         viewSeq: (n) => n + 1
       }),
+    ClickedAncestralHouse: ($, { houseId }) =>
+      MAP_PLACE_BY_ID.has(houseId)
+        ? $.evolve({
+            layerId: "satellite" as MapLayerId,
+            compareSatellite: false,
+            selectedPlaceId: houseId,
+            activePresetId: null,
+            viewTargetKind: "place" as const,
+            viewTargetKey: houseId,
+            viewSeq: (n) => n + 1
+          })
+        : $.model,
     ClickedToggleFullscreen: ($) => {
       const next = !$.model.isFullscreen
       return $.evolve({ isFullscreen: next }).run(
@@ -425,6 +509,13 @@ export const TerritoryView = TerritoryViewDef.make({
         TerritoryViewEvents.RequestedOpenDoc({
           docIdx,
           docList: DOCS.map((d) => d.idx)
+        })
+      ),
+    ClickedVillagePhoto: ($, { photoIdx }) =>
+      $.emit(
+        TerritoryViewEvents.RequestedOpenVillagePhoto({
+          photoIdx,
+          photoList: VILLAGE_PHOTOS.map((p) => p.idx)
         })
       )
   },
@@ -659,6 +750,42 @@ export const TerritoryView = TerritoryViewDef.make({
                       .children(preset.label)
                   })
                 ),
+              h.div
+                .class("map-houses-bar")
+                .attrs({
+                  role: "group",
+                  "aria-label": "Maisons ancestrales en vue aérienne (zoom 17)"
+                })
+                .children(
+                  h.span
+                    .class("map-presets-lbl")
+                    .children("Maisons ancestrales (vue aérienne) :"),
+                  ...ANCESTRAL_HOUSES.map((house) => {
+                    const active = model.selectedPlaceId === house.id
+                    return h.button
+                      .class("map-house-btn", active && "is-active")
+                      .attrs({
+                        type: "button",
+                        "data-house-id": house.id,
+                        "aria-pressed": active ? "true" : "false",
+                        title: `${house.label} (${house.commune ?? ""}) — Vue aérienne IGN zoom 17`
+                      })
+                      .on(
+                        "click",
+                        TerritoryViewMessage.ClickedAncestralHouse({
+                          houseId: house.id
+                        })
+                      )
+                      .children(
+                        h.span.class("map-house-dot"),
+                        house.shortLabel ?? house.label,
+                        house.commune !== undefined &&
+                          h.span
+                            .class("map-house-commune")
+                            .children(house.commune)
+                      )
+                  })
+                ),
               !model.isFullscreen &&
                 h.p.class("map-layer-caption").children(layer.caption),
               h.div.class("map-leaflet-shell").children(
@@ -697,14 +824,68 @@ export const TerritoryView = TerritoryViewDef.make({
               "Foyers du Béarn (hors index AD40)"
             ),
             h.span.children(
-              h.i.class("leg-dot", "landmark"),
-              "Moulin / Caverie d'Arracq"
+              h.i.class("leg-dot", "house"),
+              "Maisons ancestrales (zoom ≥ 13, 10 sites bâtis)"
             )
           ),
           h.p.class("map-credit").children(
             "Tuiles WMTS en direct : IGN Géoplateforme / BnF (État-Major 1820–1866, Cassini XVIIIᵉ s., SCAN 50 1950, Plan IGN, Orthophotos — Licence Ouverte). Glisser pour déplacer, molette ou boutons +/− pour zoomer jusqu'aux bâtiments."
           ),
           renderMapPanel(h, selectedPlace, model.graphie)
+        ),
+        h.div.class("viz-card", "village-gallery-card").children(
+          h.div.class("section-head").children(
+            h.div.children(
+              h.h3.children("Paysages et villages de l'enquête"),
+              h.p.class("viz-sub").children(
+                "Six photographies libres de droits vérifiées sur Wikimedia Commons (Domaine public et Creative Commons). Cliquer une image l'ouvre en grand format avec sa notice complète."
+              )
+            ),
+            h.span.class("badge", "officiel").children("6 photographies libres")
+          ),
+          h.div.class("village-grid").children(
+            ...VILLAGE_PHOTOS.map((photo) =>
+              h.figure.class("village-card").children(
+                h.button
+                  .class("village-img-btn")
+                  .attrs({
+                    type: "button",
+                    "data-village-photo": photo.id,
+                    "aria-label": `Agrandir la photographie : ${photo.title}, ${photo.commune}`
+                  })
+                  .on(
+                    "click",
+                    TerritoryViewMessage.ClickedVillagePhoto({
+                      photoIdx: photo.idx
+                    })
+                  )
+                  .children(
+                    h.img.attrs({
+                      src: photo.src,
+                      alt: photo.alt,
+                      loading: "lazy",
+                      decoding: "async"
+                    }),
+                    h.span.class("village-zoom-hint").children("Agrandir")
+                  ),
+                h.figcaption.class("village-caption").children(
+                  h.span.class("village-commune").children(photo.commune),
+                  h.strong.class("village-title").children(photo.title),
+                  h.div.class("village-credit").children(
+                    h.span.children(`${photo.author} — ${photo.license}`),
+                    " · ",
+                    h.a
+                      .attrs({
+                        href: photo.commonsUrl,
+                        target: "_blank",
+                        rel: "noopener noreferrer"
+                      })
+                      .children("Wikimedia Commons")
+                  )
+                )
+              )
+            )
+          )
         ),
         h.div.class("viz-grid-2").children(
           h.div.class("viz-card").children(

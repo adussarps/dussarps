@@ -21,7 +21,7 @@ export const BIB_GROUPS: ReadonlyArray<BibGroup> = [
         ]
       },
       {
-        "html": "<b>Inventaire Condorcet</b> — <a href=\"https://www.inventaire-condorcet.com/Inventaire/Personnes_institutions?ID=306\" target=\"_blank\" rel=\"noopener\">notice de Jean-François Desarps d'Arracq (ID 306)</a> (~1720–1784, mort à Tilh, correspondant de l'Académie des sciences en 1783)."
+        "html": "<b>Inventaire Condorcet</b> — <a href=\"https://www.inventaire-condorcet.com/Inventaire/Personnes_institutions?ID=306\" target=\"_blank\" rel=\"noopener\">notice de Jean-François Desarps d'Arracq (ID 306)</a> (~1720–1784, mort à Tilh), <a href=\"https://www.inventaire-condorcet.com/Inventaire/Correspondance?ID=790\" target=\"_blank\" rel=\"noopener\">lettre à l'Académie royale des sciences du 22 janvier 1783 (ID 790)</a> sur une écluse à cuve flottante et <a href=\"https://www.inventaire-condorcet.com/Inventaire/Correspondance?ID=637\" target=\"_blank\" rel=\"noopener\">relance à Condorcet du 8 février 1783 (ID 637)</a>."
       },
       {
         "html": "<b>Arrêt du Conseil d'État (1752)</b> — <a href=\"https://gallica.bnf.fr/ark:/12148/btv1b86122998\" target=\"_blank\" rel=\"noopener\"><i>Arrêt du Conseil d'État qui fixe les sommes dues… aux marchands qui ont fourni à la veuve de Sarps, pendant le temps de ses marchés de pourvoierie</i></a> (BnF / Gallica <code>ark:/12148/btv1b86122998</code>, 20 p. ; suivi de l'arrêt de 1755)."
@@ -56,10 +56,13 @@ export const BIB_GROUPS: ReadonlyArray<BibGroup> = [
     "wide": true,
     "items": [
       {
-        "html": "<b>Association nationale des Anciens du 6<sup>e</sup> Régiment de Chasseurs d'Afrique</b>, <a href=\"https://www.unabcc.org/app/download/19762011/BULLETIN+n%C2%B0+9.pdf\" target=\"_blank\" rel=\"noopener\"><i>Bulletin de liaison</i> n° 9</a> (janvier 2015, PDF, avec photographie de Georges Dussarps à Münsingen, hiver 1955–1956). Confirme son grade de <b>maréchal des logis-major</b> (<code>MAL LOGIS MAJOR</code> sur la fiche de la Grande Chancellerie), chef comptable au 3<sup>e</sup> escadron du 11<sup>e</sup> RCA puis du 6<sup>e</sup> RCA (La Sénia, Tipasa, Tlemcen, Souk el Arba, Picard), ainsi que son service antérieur en Indochine où il fut blessé."
+        "html": "<b>Association nationale des Anciens du 6<sup>e</sup> Régiment de Chasseurs d'Afrique</b>, <a href=\"https://www.unabcc.org/app/download/19762011/BULLETIN+n%C2%B0+9.pdf\" target=\"_blank\" rel=\"noopener\"><i>Bulletin de liaison</i> n° 9</a> (janvier 2015, PDF, <b>p. 4</b> — nécrologie et photographie de Georges Dussarps à Münsingen, hiver 1955–1956 — et <b>p. 7</b>, hommage de l'AG de Soissons). Confirme son grade de <b>maréchal des logis-major</b> (<code>MAL LOGIS MAJOR</code> sur la fiche de la Grande Chancellerie), chef comptable au 3<sup>e</sup> escadron du 11<sup>e</sup> RCA puis du 6<sup>e</sup> RCA (La Sénia, Tipasa, Tlemcen, Souk el Arba, Picard), ainsi que son service antérieur en Indochine où il fut blessé."
       },
       {
-        "html": "<b>Association nationale des Anciens du 6<sup>e</sup> RCA</b>, <a href=\"https://www.unabcc.org/app/download/20866705/BULLETIN+n%C2%B0+5.pdf\" target=\"_blank\" rel=\"noopener\"><i>Bulletin de liaison</i> n° 5</a> (janvier 2013, PDF). Mention de Georges Dussarps, maréchal des logis-major, comptable au 3<sup>e</sup> escadron, de Souk el Arba (1956) à Picard."
+        "html": "<b>Association nationale des Anciens du 6<sup>e</sup> RCA</b>, <a href=\"https://www.unabcc.org/app/download/20866633/BULLETIN+n%C2%B0+7.pdf\" target=\"_blank\" rel=\"noopener\"><i>Bulletin de liaison</i> n° 7</a> (janvier 2014, PDF, <b>p. 21</b>, récit de Paul Thomas). Atteste la présence de Georges Dussarps comme <b>brigadier rengagé et intendant à Spire (Speyer, Allemagne) dès 1946–1947</b>."
+      },
+      {
+        "html": "<b>Association nationale des Anciens du 6<sup>e</sup> RCA</b>, <a href=\"https://www.unabcc.org/app/download/20866705/BULLETIN+n%C2%B0+5.pdf\" target=\"_blank\" rel=\"noopener\"><i>Bulletin de liaison</i> n° 5</a> (janvier 2013, PDF, <b>p. 4</b>) et <a href=\"https://www.unabcc.org/app/download/20873446/BULLETIN+n%C2%B0+4.pdf\" target=\"_blank\" rel=\"noopener\"><i>Bulletin de liaison</i> n° 4</a> (juin 2012, PDF, <b>p. 4</b>). Mentions du major Dussarps, comptable au 3<sup>e</sup> escadron (PHR), de Souk el Arba (1956) à Picard."
       },
       {
         "html": "<b>Archives de la Grande Chancellerie de la Légion d'honneur</b> — <a href=\"https://archives.legiondhonneur.fr/rechercher/liste-unique-des-decores-publique?detail=710295\" target=\"_blank\" rel=\"noopener\">fiche officielle n° <code>710295</code></a>. Médaille militaire (décret du 16 décembre 1960, <i>Journal officiel</i> du 4 janvier 1961) et chevalier de l'ordre national du Mérite (décret du 14 mai 2013)."
@@ -68,19 +71,34 @@ export const BIB_GROUPS: ReadonlyArray<BibGroup> = [
         "html": "<b><i>Journal officiel</i> (via JORFSearch)</b> — <a href=\"https://jorfsearch.steinertriples.ch/name/Georges%20Dussarps\" target=\"_blank\" rel=\"noopener\">notice Georges Dussarps</a>. Décret du 15 mai 2013 (<code>JORFTEXT000027408485</code>)."
       },
       {
+        "html": "<b><i>La République des Pyrénées</i></b> (15 juillet 2014, par Pierre-Olivier Julien), <a href=\"https://www.larepubliquedespyrenees.fr/pyrenees-atlantiques/saint-girons/figure-du-canton-d-orthez-georges-dussarps-n-est-plus-4839135.php\" target=\"_blank\" rel=\"noopener\">« Figure du canton d'Orthez, Georges Dussarps n'est plus »</a>. Anecdote sur le lieutenant Jacques Chirac (<i>« car, disait-il, il n'avait pas l'expérience du terrain »</i>) et leur échange annuel de vœux après leurs retrouvailles à Pau, fondation de La Gaule puyolaise et <b>création de la pisciculture de Saint-Girons</b>."
+      },
+      {
         "html": "<b><i>Sud-Ouest</i></b> (14 juillet 2014, par Jean Sarsiat), <a href=\"https://www.sudouest.fr/pyrenees-atlantiques/sauveterre-de-bearn/le-deces-du-truculent-georges-dussarps-8505762.php\" target=\"_blank\" rel=\"noopener\">« Le décès du \"truculent\" Georges Dussarps »</a>. Maquis à 17 ans, 15 ans d'armée (Corée-du-Sud, Indochine, Algérie, même unité que le sous-lieutenant Jacques Chirac), 43 ans président de l'AAPPMA de la Gaule puyolaise, trois fois conseiller municipal de Saint-Girons-en-Béarn."
       },
       {
         "html": "<b><i>Le Pays des Gaves</i></b> (7 juillet 2013) — <a href=\"https://www.paysdesgaves.com/article-saint-girons-georges-dussarps-chevalier-de-l-ordre-national-du-merite-118950575.html\" target=\"_blank\" rel=\"noopener\">annonce de la remise de l'ordre national du Mérite à Saint-Girons-en-Béarn</a> (relais du reportage de <i>Sud-Ouest</i> du 8 juillet 2013)."
+      },
+      {
+        "html": "<b>Commune de Saint-Girons-en-Béarn</b> — <a href=\"https://politique.pappers.fr/commune/document/3bd0a036f4e695487655d5d5f646db8048e3fae0\" target=\"_blank\" rel=\"noopener\">extrait du registre des délibérations du conseil municipal du 25 janvier 2008</a> (approbation de la carte communale), attestant la présence de Georges Dussarps comme conseiller municipal."
       }
     ]
   },
   {
-    "title": "Patrimoine matériel",
+    "title": "Figures homonymes, notices biographiques et patrimoine matériel",
     "wide": true,
     "items": [
       {
-        "html": "<a href=\"https://www.museedelachalosse.fr/\" target=\"_blank\" rel=\"noopener\"><b>Musée de la Chalosse</b></a> (domaine de Carcher, Montfort-en-Chalosse, à 20 km de Tilh) : domaine agricole du XIX<sup>e</sup> siècle conservant côte à côte une maison de maître et une maison de métayer en torchis et adobe (avec le <i>sòu</i> central, le chai et le four à pain)."
+        "html": "<b><i>Le Maitron</i></b> (Dictionnaire biographique du mouvement ouvrier et des fusillés) — <a href=\"https://maitron.fr/desarps-paul/\" target=\"_blank\" rel=\"noopener\">notice Paul Desarps (1882–1968)</a>, boulanger et maire communiste de Tilh (et <a href=\"https://fr.wikipedia.org/wiki/Paul_Desarps\" target=\"_blank\" rel=\"noopener\">article Wikipédia</a>) ; <a href=\"https://maitron.fr/dussarps-jean-pierre-paul-marie-maurice/\" target=\"_blank\" rel=\"noopener\">notice Jean Dussarps (1914–1944)</a>, cheminot et résistant FFI tué à la Libération de Paris (dossiers SHD <code>GR 16 P 205347</code> et <code>AC 21 P 178306</code>)."
+      },
+      {
+        "html": "<b>Grande Chancellerie de la Légion d'honneur</b> — <a href=\"https://archives.legiondhonneur.fr/rechercher/liste-unique-des-decores-publique?detail=710296\" target=\"_blank\" rel=\"noopener\">fiche officielle n° <code>710296</code></a> (Paul Dussarps, Mines, chevalier le 11 mars 1930) ; <i>Bulletin de la Société historique de Maignelay-Montigny</i>, n° 10, 2001 (Charlotte Dussarps-Wattellier, 1875–1935)."
+      },
+      {
+        "html": "<b><i>Bulletin de la Société de Borda</i></b> (1903, p. 236–237 : religieuses Jeanne et Marie Dessarps, 1701 et 1714) et relevés Mémoire des Hommes (<a href=\"https://genealogie-basadour.fr/index.php?Itemid=144&catid=10&id=192%3Atilh&option=com_content&view=article\" target=\"_blank\" rel=\"noopener\">Généalogie du Bas Adour — Monument aux morts de Tilh</a> ; <a href=\"https://genebase.fr/communes/40316-tilh/morts-pour-la-france\" target=\"_blank\" rel=\"noopener\">GeneBase</a>)."
+      },
+      {
+        "html": "<a href=\"https://www.museedelachalosse.fr/\" target=\"_blank\" rel=\"noopener\"><b>Musée de la Chalosse</b></a> (domaine de Carcher, Montfort-en-Chalosse, à 20 km de Tilh — notice POP Muséofile <a href=\"https://pop.culture.gouv.fr/notice/museo/M0082\" target=\"_blank\" rel=\"noopener\"><code>M0082</code></a>) : domaine agricole du XIX<sup>e</sup> siècle conservant côte à côte une maison de maître et une maison de métayer en torchis et adobe (avec le <i>sòu</i> central, le chai et le four à pain). Notices POP Palissy : cloche de 1742 à Tilh (<a href=\"https://pop.culture.gouv.fr/notice/palissy/PM40000909\" target=\"_blank\" rel=\"noopener\"><code>PM40000909</code></a>) et cloche de 1901 à Sainte-Madeleine d'Ossages (<a href=\"https://pop.culture.gouv.fr/notice/palissy/IM40001440\" target=\"_blank\" rel=\"noopener\"><code>IM40001440</code></a>)."
       }
     ]
   }

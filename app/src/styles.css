@@ -4134,3 +4134,290 @@ code {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================================
+   MAISONS ANCESTRALES (Z=17), BOUTON VUE AÉRIENNE & GALERIE DES VILLAGES
+   ========================================================================= */
+.map-houses-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+}
+
+.map-stage-wrap.is-fullscreen .map-houses-bar {
+  margin-bottom: 0;
+}
+
+.map-house-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  background: var(--paper-card);
+  border: 1px solid rgba(154, 123, 79, 0.42);
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+  max-width: 100%;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.map-house-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #fdf6ee;
+}
+
+.map-house-btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.map-house-dot {
+  width: 7px;
+  height: 7px;
+  background: #d9a94e;
+  border: 1.5px solid #6d2a1e;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  flex: 0 0 auto;
+}
+
+.map-house-btn.is-active .map-house-dot {
+  background: #fcf9f3;
+  border-color: #fcf9f3;
+}
+
+.map-house-commune {
+  font-size: 10.5px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.map-house-btn.is-active .map-house-commune {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.leg-dot.house {
+  background: #d9a94e;
+  border: 1.8px solid #6d2a1e;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  width: 9px;
+  height: 9px;
+}
+
+.map-house-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 10px;
+}
+
+.map-house-coords {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 2px 7px;
+  overflow-wrap: anywhere;
+}
+
+/* Bouton discret « Voir la maison en vue aérienne » dans l'arbre */
+.house-aerial-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+.house-aerial-btn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+  width: 100%;
+  text-align: left;
+  font-family: var(--sans);
+  background: var(--paper);
+  border: 1px solid rgba(154, 123, 79, 0.45);
+  border-left: 3px solid #b58432;
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  cursor: pointer;
+  color: var(--ink);
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.house-aerial-btn:hover {
+  background: #fdf6ee;
+  border-color: var(--accent);
+  border-left-color: var(--accent);
+}
+
+.house-aerial-kicker {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.house-aerial-name {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+/* Galerie sobre « Paysages et villages de l'enquête » */
+.village-gallery-card {
+  margin-bottom: 24px;
+}
+
+.village-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.village-grid > * {
+  min-width: 0;
+}
+
+.village-card {
+  margin: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.village-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.village-img-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--paper-deep);
+  cursor: zoom-in;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.village-img-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.village-img-btn:hover img {
+  transform: scale(1.03);
+}
+
+.village-zoom-hint {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #fcf9f3;
+  background: rgba(26, 23, 20, 0.72);
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.02em;
+}
+
+.village-caption {
+  padding: 11px 13px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.village-commune {
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.village-title {
+  font-family: var(--serif);
+  font-size: 14.5px;
+  line-height: 1.32;
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.village-credit {
+  font-family: var(--sans);
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+
+.village-credit a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.anecdotes-section {
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 960px) {
+  .village-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .village-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .map-house-btn {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+}
+
+@media print {
+  .map-houses-bar,
+  .house-aerial-list,
+  .village-zoom-hint {
+    display: none !important;
+  }
+}

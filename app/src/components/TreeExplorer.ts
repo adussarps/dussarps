@@ -2,7 +2,11 @@ import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { DOCS } from "../data/docs.ts"
-import { GEO_COORD_BY_ID, MAP_LAYER_ORDER } from "../data/maps.ts"
+import {
+  GEO_COORD_BY_ID,
+  MAP_LAYER_ORDER,
+  PERSON_ANCESTRAL_HOUSES
+} from "../data/maps.ts"
 import {
   BADGE_LABELS,
   LINEAGE_FILTERS,
@@ -36,6 +40,7 @@ export const TreeExplorerMessage = UiSchema.TaggedEnum({
   ClearedPlaceFilter: {},
   ClickedMiniMapLayer: { layerId: MapLayerIdSchema },
   ClickedOpenBigMap: { placeId: Schema.String },
+  ClickedOpenHouseAerial: { houseId: Schema.String },
   ClickedDocument: { docIdx: Schema.Number },
   ClickedAllDocuments: {}
 })
@@ -331,7 +336,36 @@ const renderMiniMap = TreeExplorerDef.fragment(
       ),
       h.p.class("place-pills-hint").children(
         "Glisser et zoomer la carte librement ; cliquer une commune éclaire dans l'arbre tous les ancêtres qui y ont vécu."
-      )
+      ),
+      (() => {
+        const houses = PERSON_ANCESTRAL_HOUSES[person.id]
+        if (houses === undefined || houses.length === 0) return false
+        return h.div.class("house-aerial-list").children(
+          ...houses.map((hl, idx) =>
+            h.button
+              .class("house-aerial-btn")
+              .attrs({
+                type: "button",
+                "data-house-aerial": hl.houseId,
+                "aria-label": `Voir ${hl.label} en vue aérienne IGN (zoom 17)`
+              })
+              .on(
+                "click",
+                TreeExplorerMessage.ClickedOpenHouseAerial({
+                  houseId: hl.houseId
+                })
+              )
+              .children(
+                h.span.class("house-aerial-kicker").children(
+                  idx === 0
+                    ? "Voir la maison en vue aérienne"
+                    : "Autre maison en vue aérienne"
+                ),
+                h.span.class("house-aerial-name").children(hl.label)
+              )
+          )
+        )
+      })()
     )
   }
 )
@@ -423,6 +457,13 @@ export const TreeExplorer = TreeExplorerDef.make({
         TreeExplorerEvents.RequestedOpenTerritoryPlace({
           placeId,
           layerId: $.model.miniMapLayer
+        })
+      ),
+    ClickedOpenHouseAerial: ($, { houseId }) =>
+      $.emit(
+        TreeExplorerEvents.RequestedOpenTerritoryPlace({
+          placeId: houseId,
+          layerId: "satellite"
         })
       ),
     ClickedDocument: ($, { docIdx }) => {

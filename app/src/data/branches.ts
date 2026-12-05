@@ -69,18 +69,6 @@ export const BRANCHES: ReadonlyArray<BranchItem> = [
       {
         "status": "indexe",
         "label": "Indexé"
-      },
-      {
-        "status": "acte",
-        "label": "Établi"
-      },
-      {
-        "status": "acte",
-        "label": "Établi"
-      },
-      {
-        "status": "acte",
-        "label": "Établi"
       }
     ],
     "defaultOpen": true,
@@ -88,9 +76,9 @@ export const BRANCHES: ReadonlyArray<BranchItem> = [
       {
         "type": "ul",
         "items": [
-          "<b>Jean de Sarps</b> (~1685–1742) : banquier à Paris et pourvoyeur de la Reine, marié à Marie-Thérèse Chauchet (contrat du 22 novembre 1710, AN <code>MC/LXV/172</code>) ; achète en <b>1720</b> la <b>caverie d'Arracq</b>, située à <b>Tilh même</b> (ancien canton d'Amou, actuels lieux-dits <i>Arracq</i> et <i>Moulin d'Arracq</i>, route d'Ossages).",
-          "<b>Jean-François Desarps d'Arracq</b> (~1720/21 – mort à <b>Tilh</b> le 17 juin 1784) : leur fils, marié à Charlotte de La Balle (1752), valet de chambre ordinaire du roi, correspondant de Condorcet et de l'Académie des sciences en 1783 pour un mémoire sur les écluses (Inventaire Condorcet, notice ID 306).",
-          "<b>Jean-Louis de Sarps / Desarps</b> (né le <b>5 février 1769 à Versailles</b>, paroisse Notre-Dame — mort le <b>19 octobre 1824 à Melun</b>) : son fils. Il vend la caverie d'Arracq en <b>1803</b> pour 55 000 F, figure dans un dossier d'émigré aux Archives nationales (<code>F/7/5196/2</code>), puis est recensé à Dax en 1819 (<code>6 M 102</code>, 50 ans, directeur des contributions indirectes, épouse Marie Hippolyte Castellan, enfants Clémence, Anne Judith dite <b>Nancy</b> — mal indexée « Narcisse » en 1807 — et Auguste, officier). <span class=\"badge acte\">Établi</span> Il est formellement identifié comme le <b>poète « M. Desarps »</b> (1810–1820), auteur de <i>Mon retour à Versailles, lieu de ma naissance</i> (<code>ark:/12148/bpt6k63714135</code>) et de l'<i>Épître en vers sur les emplois de finance</i> (<code>ark:/12148/bpt6k6371407f</code>) (abbé A. Degert, <i>Bulletin de la Société de Borda</i>, 1897, p. 1–16 ; BnF Catalogue général t. 38 ; AN <code>Y5126A</code>)."
+          "<b>Jean de Sarps</b> (~1685–1742) : banquier à Paris et pourvoyeur de la Reine, marié à Marie-Thérèse Chauchet (contrat du 22 novembre 1710, AN <code>MC/LXV/172</code>) ; achète en <b>1720</b> la <b>caverie d'Arracq</b>, située à <b>Tilh même</b> (ancien canton d'Amou, actuels lieux-dits <i>Arracq</i> et <i>Moulin d'Arracq</i>, route d'Ossages — ce dernier à exactement <b>390 mètres à vol d'oiseau</b> de la métairie du <i>Tolou</i> à Ossages).",
+          "<b>Jean-François Desarps d'Arracq</b> (~1720/21 – mort à <b>Tilh</b> le 17 juin 1784) : leur fils, marié à Paris (Saint-Eustache) le 7 janvier 1752 avec Charlotte de La Balle (<code>AN MC/ET/CXIII/367</code>), valet de chambre ordinaire du roi. En <b>1783</b>, il adresse à l'<b>Académie royale des sciences</b> un mémoire de six bifeuillets sur une <b>écluse à cuve flottante</b> (<a href=\"https://www.inventaire-condorcet.com/Inventaire/Correspondance?ID=790\" target=\"_blank\" rel=\"noopener\">lettre du 22 janvier 1783, Inventaire Condorcet ID 790</a>), suivi d'une relance personnelle à <b>Condorcet</b> le <b>8 février 1783</b> (<a href=\"https://www.inventaire-condorcet.com/Inventaire/Correspondance?ID=637\" target=\"_blank\" rel=\"noopener\">ID 637</a> ; notice biographique ID 306).",
+          "<b>Jean-Louis de Sarps / Desarps</b> (né le <b>5 février 1769 à Versailles</b>, paroisse Notre-Dame — mort le <b>19 octobre 1824 à Melun</b>) : son fils. À 20 ans, il est <b>colonel de la Garde nationale d'Amou</b> et reçoit à Paris le <b>certificat signé Bailly et Lafayette</b> à la Fête de la Fédération du <b>14 juillet 1790</b> ; il s'illustre dans les <b>courses landaises dès 1791</b> et épouse la <b>nièce du curé de Pomarez guillotiné en 1794</b>. Il vend la caverie d'Arracq en <b>1803</b> pour 55 000 F, figure dans un dossier d'émigré aux Archives nationales (<code>F/7/5196/2</code>), fréquente le <b>cercle littéraire de Campenon, Sainte-Beuve et Bernardin de Saint-Pierre</b>, puis est recensé à Dax en 1819 (<code>6 M 102</code>, 50 ans, directeur des contributions indirectes, épouse Marie Hippolyte Castellan, enfants Clémence, Anne Judith dite <b>Nancy</b> — mal indexée « Narcisse » en 1807 — et Auguste, officier). <span class=\"badge acte\">Établi</span> Il est formellement identifié comme le <b>poète « M. Desarps »</b> (1810–1820), auteur de <i>Mon retour à Versailles, lieu de ma naissance</i> (<code>ark:/12148/bpt6k63714135</code>) et de l'<i>Épître en vers sur les emplois de finance</i> (<code>ark:/12148/bpt6k6371407f</code>) (abbé A. Degert, <i>Bulletin de la Société de Borda</i>, 1897, p. 1–16 ; BnF Catalogue général t. 38 ; AN <code>Y5126A</code>)."
         ]
       },
       {
@@ -112,13 +100,23 @@ export const BRANCHES: ReadonlyArray<BranchItem> = [
     ],
     "hypothesisBox": [
       "<span class=\"badge hypothese\">Hypothèse</span> <b>Lien éventuel avec la lignée directe (non démontré) :</b>",
-      "<i>Indices favorables à une origine commune lointaine (XVII<sup>e</sup> siècle) :</i> la caverie d'Arracq est située à Tilh même, route d'Ossages — sur l'axe exact des deux villages de la lignée directe (Ossages 1752–1853, puis Tilh 1858–1926) ; le patronyme est concentré dans un rayon de 15 km ; l'achat d'Arracq en 1720 intervient alors que des <i>Desarps</i> sont attestés à Tilh dès 1681.",
+      "<i>Indices favorables à une origine commune lointaine (XVII<sup>e</sup> siècle) :</i> la caverie d'Arracq est située à Tilh même, route d'Ossages — son <b>Moulin d'Arracq</b> se trouve à exactement <b>390 mètres à vol d'oiseau</b> de la métairie du <i>Tolou</i> (Ossages), sur l'axe direct des deux villages de la lignée directe (Ossages 1752–1853, puis Tilh 1858–1926) ; le patronyme est concentré dans un rayon de 15 km ; l'achat d'Arracq en 1720 intervient alors que des <i>Desarps</i> sont attestés à Tilh dès 1681.",
       "<i>Limites :</i> le dépouillement complet des 58 fiches de la généalogie descendante d'Arnaud Dessarps (1600–1694) établie par Cyril Delmas-Marsalet (CGL, 2016) n'établit aucun lien avec les métayers d'Ossages ; un nom de maison (<code>de Sarps</code>) peut aussi être porté par des foyers distincts ; le contrat de mariage parisien du 22 novembre 1710 (<code>AN MC/LXV/172</code>) reste à consulter."
     ],
     "links": [
       {
         "label": "Inventaire Condorcet (ID 306)",
         "href": "https://www.inventaire-condorcet.com/Inventaire/Personnes_institutions?ID=306",
+        "external": true
+      },
+      {
+        "label": "Lettre à l'Académie des sciences (1783, ID 790)",
+        "href": "https://www.inventaire-condorcet.com/Inventaire/Correspondance?ID=790",
+        "external": true
+      },
+      {
+        "label": "Relance à Condorcet (8 fév. 1783, ID 637)",
+        "href": "https://www.inventaire-condorcet.com/Inventaire/Correspondance?ID=637",
         "external": true
       },
       {
@@ -290,6 +288,169 @@ export const BRANCHES: ReadonlyArray<BranchItem> = [
       {
         "label": "ÖNB Digital — Permalien (+Z283249501)",
         "href": "https://data.onb.ac.at/ABO/+Z283249501",
+        "external": true
+      }
+    ]
+  }
+]
+
+export const FIGURES_ANECDOTES: ReadonlyArray<BranchItem> = [
+  {
+    "id": "anecdote-paul-desarps",
+    "titleHtml": "Paul Desarps (1882–1968), boulanger et maire communiste de Tilh",
+    "period": "1882–1968 · Lignée tilhoise distincte",
+    "badges": [
+      {
+        "status": "acte",
+        "label": "Acte lu"
+      },
+      {
+        "status": "presse",
+        "label": "Le Maitron"
+      }
+    ],
+    "defaultOpen": true,
+    "blocks": [
+      {
+        "type": "p",
+        "html": "Né à Tilh le 28 juin 1882 et décédé dans la même commune le 28 février 1968, <b>Paul Desarps</b> est artisan-boulanger au bourg et <b>maire communiste de Tilh</b> de mai 1925 à septembre 1939, puis de septembre 1944 à mai 1945. Élu en mai 1925 à la tête d'une liste de métayers — municipalité décrite comme <i>« fille des mouvements agraires de 1920 »</i> (<i>Le Maitron</i>) —, il fait de Tilh le <b>deuxième bastion communiste des Landes</b>."
+      },
+      {
+        "type": "p",
+        "html": "<b>Branche distincte de la lignée directe :</b> les registres locaux de Tilh identifient directement ses parents. Son père, <b>Jean Desarps</b> (né à Tilh le 10 avril 1839, mort le 16 août 1921, <code>4 E 316/23</code> vue 73, acte n° 19), boulanger à la maison <i>Guiraout / Guiraut</i> au bourg (recensement 1921 p. 3), est fils de <i>Jacques Desarps × Jeanne Lamariane</i> et époux de <i>Jeanne-Antoinette Sarramaigna</i> : une souche tilhoise distincte de la lignée directe venue d'Ossages."
+      },
+      {
+        "type": "p",
+        "html": "<b>Autres signatures municipales et curiosité d'état civil à Tilh :</b> avant lui, deux homonymes exercent la fonction d'adjoint au maire — <b>Théodore Dessarps</b> (dès 1891, qui célèbre le mariage Gaïts × Dubroca en 1897) et <b>Éleuthère Dessarps</b> (adjoint délégué en 1914–1916 puis en 1920, qui célèbre le mariage d'Irma Dussarps). Dans le même fonds, sur l'acte de décès de <i>Jean Dessarps</i> du <b>7 août 1899</b> (<code>4 E 316/20</code>, vue 68, acte n° 15), le greffier insère cette incise manuscrite révélatrice de la fluidité orthographique : <i>« son père avait signé Dusarps sur l'acte de naissance »</i>."
+      }
+    ],
+    "links": [
+      {
+        "label": "Notice Paul Desarps — Le Maitron",
+        "href": "https://maitron.fr/desarps-paul/",
+        "external": true
+      },
+      {
+        "label": "Wikipédia — Paul Desarps",
+        "href": "https://fr.wikipedia.org/wiki/Paul_Desarps",
+        "external": true
+      }
+    ]
+  },
+  {
+    "id": "anecdote-paul-charlotte-dussarps",
+    "titleHtml": "Paul Dussarps († 1956, Mines) et Charlotte Dussarps-Wattellier (1875–1935)",
+    "period": "1875–1956 · Deux Chevaliers de la Légion d'honneur",
+    "badges": [
+      {
+        "status": "officiel",
+        "label": "Légion d'honneur"
+      },
+      {
+        "status": "hypothese",
+        "label": "Hypothèse (origine Dax)"
+      }
+    ],
+    "defaultOpen": true,
+    "blocks": [
+      {
+        "type": "p",
+        "html": "Homonymes parisiens et picards distincts de la lignée directe, <b>Paul Dussarps</b> et son épouse <b>Charlotte Dussarps-Wattellier</b> forment un couple de <b>deux Chevaliers de la Légion d'honneur</b> :"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "<b>Paul Dussarps</b> (décédé le 23 mai 1956) : adjoint technique principal des <b>Mines à Paris</b>, nommé chevalier de la Légion d'honneur par décret du <b>11 mars 1930</b> (Grande Chancellerie de la Légion d'honneur, fiche <code>710296</code>).",
+          "<b>Charlotte Dussarps-Wattellier</b> (1875–1935) : l'une des toutes premières <b>inspectrices générales des écoles maternelles</b> en France, également chevalier de la Légion d'honneur. L'<b>École maternelle Charlotte-Dussarps</b> à <b>Maignelay-Montigny</b> (Oise) conserve sa mémoire (<i>Société historique de Maignelay-Montigny</i>, <i>Bulletin</i> n° 10, 2001)."
+        ]
+      }
+    ],
+    "hypothesisBox": [
+      "<span class=\"badge hypothese\">Hypothèse</span> <b>Origine dacquoise à vérifier :</b> Paul Dussarps correspond très probablement à <b>Paul Dussarps</b>, né à <b>Dax le 4 janvier 1867</b> (index FamilySearch, fils de <i>Mathieu Dussarps × Rosine Thévenin</i>, et frère aîné de <i>Maurice Paul Dussarps</i>, né le 19 juillet 1880 à Dax). Cette identité reste à confirmer par la consultation de son dossier dans la base Léonore."
+    ],
+    "links": [
+      {
+        "label": "Grande Chancellerie — Fiche Paul Dussarps (710296)",
+        "href": "https://archives.legiondhonneur.fr/rechercher/liste-unique-des-decores-publique?detail=710296",
+        "external": true
+      }
+    ]
+  },
+  {
+    "id": "anecdote-jean-dussarps-1944",
+    "titleHtml": "Jean Dussarps (1914–1944), cheminot et résistant FFI à la Libération de Paris",
+    "period": "1914–1944 · Fortin de la Huchette",
+    "badges": [
+      {
+        "status": "presse",
+        "label": "Le Maitron / SHD"
+      },
+      {
+        "status": "hypothese",
+        "label": "Hypothèse (foyer Dax)"
+      }
+    ],
+    "defaultOpen": false,
+    "blocks": [
+      {
+        "type": "p",
+        "html": "Né le <b>9 mai 1914 à Montpellier</b>, fils de <i>Maurice Dussarps</i> et de <i>Thérèse Serge</i>, <b>Jean Pierre Paul Marie Maurice Dussarps</b> est cheminot SNCF à <b>Blaisy-Bas</b> (Côte-d'Or) et <b>passeur sur la ligne de démarcation</b> dès septembre 1942 (dossiers SHD <code>GR 16 P 205347</code> et <code>AC 21 P 178306</code> ; notice <i>Le Maitron</i>)."
+      },
+      {
+        "type": "p",
+        "html": "Engagé dans les Forces françaises de l'intérieur lors de la <b>Libération de Paris</b>, il est tué le <b>24 août 1944</b> sur la barricade du <b>Fortin de la Huchette</b> (Paris V<sup>e</sup>) alors qu'il partait chercher des munitions à la Préfecture de police. Son nom est gravé sur deux plaques commémoratives : <b>place du Petit-Pont</b> (Paris IV<sup>e</sup>) et en <b>gare de Blaisy-Bas</b>."
+      }
+    ],
+    "hypothesisBox": [
+      "<span class=\"badge hypothese\">Hypothèse</span> <b>Rattachement éventuel au foyer de Dax :</b> son père <i>Maurice</i> pourrait correspondre à <b>Maurice Paul Dussarps</b>, né à Dax le 19 juillet 1880 (fils de <i>Mathieu Dussarps × Rosine Thévenin</i>, frère présumé de Paul Dussarps des Mines). Lien non établi sans l'acte de naissance de 1914 à Montpellier ; branche distincte de la lignée directe."
+    ],
+    "links": [
+      {
+        "label": "Notice Jean Dussarps — Le Maitron",
+        "href": "https://maitron.fr/dussarps-jean-pierre-paul-marie-maurice/",
+        "external": true
+      }
+    ]
+  },
+  {
+    "id": "anecdote-soldats-religieuses",
+    "titleHtml": "Soldats et religieuses du patronyme",
+    "period": "1701–1914 · Branches parallèles & homonymes",
+    "badges": [
+      {
+        "status": "acte",
+        "label": "Actes / Mémoire des Hommes"
+      },
+      {
+        "status": "presse",
+        "label": "Société de Borda"
+      }
+    ],
+    "defaultOpen": false,
+    "blocks": [
+      {
+        "type": "p",
+        "html": "Quatre parcours militaires ou religieux portant les variantes du patronyme ont été documentés au fil des dépouillements, tous issus de branches parallèles ou homonymes distinctes de la lignée directe :"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "<b>Jeanne (1701) et Marie Dessarps (1714)</b> : religieuses, filles du notaire de <b>Bastennes</b> (<i>Bulletin de la Société de Borda</i>, 1903, p. 236–237).",
+          "<b>Arnaud Dessarps-Deyre</b> : originaire de <b>Saint-Girons-en-Béarn</b>, soldat décédé au <b>Mexique</b>, acte de décès transcrit en <b>1864</b> (tables décennales AD64).",
+          "<b>François Léon Ernest Desarps</b> : né à <b>Tilh le 9 octobre 1889</b> (fils de <i>Jean Desarps</i> et <i>Jeanne Payet / Fayet</i>, classe 1909, bureau de Bayonne, mat. 213, mat. corps <code>04907</code>), soldat de 2<sup>e</sup> classe au <b>34<sup>e</sup> Régiment d'Infanterie</b>, tué à l'ennemi le <b>15 septembre 1914</b> au <b>Moulin de Vauclerc</b> à <b>Craonne / Oulches (Aisne)</b> lors de la première bataille de l'Aisne (transcription lue dans <code>4 E 316/23</code>, vue 35, acte n° 26).",
+          "<b>Antoine Louis Dussarps</b> : né à <b>Pomarez en 1885</b>, Mort pour la France en <b>1914</b> à <b>Oulches-la-Vallée-Foulon (Aisne)</b>, dans le même secteur du Chemin des Dames."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Monument aux morts de Tilh — Généalogie du Bas Adour",
+        "href": "https://genealogie-basadour.fr/index.php?Itemid=144&catid=10&id=192%3Atilh&option=com_content&view=article",
+        "external": true
+      },
+      {
+        "label": "Morts pour la France de Tilh — GeneBase",
+        "href": "https://genebase.fr/communes/40316-tilh/morts-pour-la-france",
         "external": true
       }
     ]

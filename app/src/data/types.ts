@@ -113,11 +113,30 @@ export interface MapLayer {
 export interface MapPlace {
   readonly id: string
   readonly label: string
+  readonly shortLabel?: string
   readonly dept: string
-  readonly kind: "ad40" | "tilh" | "bearn" | "enquete" | "landmark"
+  readonly commune?: string
+  readonly kind: "ad40" | "tilh" | "bearn" | "enquete" | "landmark" | "house"
   readonly lat: number
   readonly lon: number
   readonly specialNote?: string
+  readonly houseStatus?: string
+  readonly ancestorIds?: ReadonlyArray<string>
+  readonly geoportailUrl?: string
+  readonly remonterLeTempsUrl?: string
+}
+
+export interface VillagePhoto {
+  readonly idx: number
+  readonly id: string
+  readonly src: string
+  readonly title: string
+  readonly commune: string
+  readonly alt: string
+  readonly caption: string
+  readonly author: string
+  readonly license: string
+  readonly commonsUrl: string
 }
 
 export interface GeoCoord {

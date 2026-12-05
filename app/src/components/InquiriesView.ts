@@ -2,7 +2,13 @@ import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { ARCHIVE_COTES, BIB_GROUPS } from "../data/bibliography.ts"
-import { BRANCHES, OPEN_QUESTIONS, SOCIAL_ANALYSIS } from "../data/branches.ts"
+import {
+  BRANCHES,
+  FIGURES_ANECDOTES,
+  OPEN_QUESTIONS,
+  SOCIAL_ANALYSIS,
+  type BranchItem
+} from "../data/branches.ts"
 import { DOCS } from "../data/docs.ts"
 import { Badge, RichText } from "./RichText.ts"
 
@@ -24,9 +30,88 @@ const InquiriesViewDef = Html.component({
   events: InquiriesViewEvents
 })
 
+const renderBranchCard = InquiriesViewDef.fragment(
+  (h, branch: BranchItem, isOpen: boolean) =>
+    h.article.class("branch-card", isOpen && "is-open").children(
+      h.button
+        .class("branch-summary")
+        .attrs({
+          type: "button",
+          "data-branch-id": branch.id,
+          "aria-expanded": isOpen ? "true" : "false"
+        })
+        .on("click", InquiriesViewMessage.ToggledBranch({ id: branch.id }))
+        .children(
+          h.span.class("branch-title-wrap").children(
+            h.span
+              .class("branch-title")
+              .children(RichText(h, branch.titleHtml)),
+            h.span.class("branch-period").children(branch.period)
+          ),
+          h.span.class("branch-right").children(
+            ...branch.badges.map((b) => Badge(h, b.status, b.label)),
+            h.span
+              .class("branch-chev")
+              .attrs({ "aria-hidden": "true" })
+              .children(isOpen ? "▴" : "▾")
+          )
+        ),
+      isOpen &&
+        h.div.class("branch-body").children(
+          ...branch.blocks.map((block) => {
+            if (block.type === "p") {
+              return h.p.children(RichText(h, block.html))
+            }
+            if (block.type === "ul") {
+              return h.ul.children(
+                ...block.items.map((item) => h.li.children(RichText(h, item)))
+              )
+            }
+            return h.ol.children(
+              ...block.items.map((item) => h.li.children(RichText(h, item)))
+            )
+          }),
+          branch.hypothesisBox !== undefined &&
+            h.div.class("dossier-note", "branch-hyp-box").children(
+              ...branch.hypothesisBox.map((p) => h.p.children(RichText(h, p)))
+            ),
+          branch.links.length > 0 &&
+            h.div.class("branch-links").children(
+              ...branch.links.map((link) =>
+                link.docIdx !== undefined
+                  ? h.button
+                      .class("btn-link")
+                      .attrs({ type: "button" })
+                      .on(
+                        "click",
+                        InquiriesViewMessage.ClickedDocJump({
+                          docIdx: link.docIdx
+                        })
+                      )
+                      .children(link.label)
+                  : h.a
+                      .class("btn-link", "secondary")
+                      .attrs(
+                        link.external
+                          ? {
+                              href: link.href ?? "#",
+                              target: "_blank",
+                              rel: "noopener noreferrer"
+                            }
+                          : { href: link.href ?? "#" }
+                      )
+                      .children(link.label)
+              )
+            )
+        )
+    )
+)
+
 export const InquiriesView = InquiriesViewDef.make({
   init: () => ({
-    openIds: BRANCHES.filter((b) => b.defaultOpen).map((b) => b.id)
+    openIds: [...BRANCHES, ...FIGURES_ANECDOTES]
+      .filter((b) => b.defaultOpen)
+      .map((b) => b.id)
   }),
   update: {
     ToggledBranch: ($, { id }) =>
@@ -147,87 +232,24 @@ export const InquiriesView = InquiriesViewDef.make({
           "ces six dossiers (cinq foyers parallèles et le test médiéval de 1385) sont tenus distincts de la lignée directe ; seul le rameau des métayers d'Ossages (Petit Lahitte / Pierre Dessarps) est rattaché par cousinage germain grâce à l'indexation croisée (1781)."
         ),
         h.div.class("branches-grid").children(
-          ...BRANCHES.map((branch) => {
-            const isOpen = model.openIds.includes(branch.id)
-            return h.article.class("branch-card", isOpen && "is-open").children(
-              h.button
-                .class("branch-summary")
-                .attrs({
-                  type: "button",
-                  "aria-expanded": isOpen ? "true" : "false"
-                })
-                .on("click", InquiriesViewMessage.ToggledBranch({ id: branch.id }))
-                .children(
-                  h.span.class("branch-title-wrap").children(
-                    h.span
-                      .class("branch-title")
-                      .children(RichText(h, branch.titleHtml)),
-                    h.span.class("branch-period").children(branch.period)
-                  ),
-                  h.span.class("branch-right").children(
-                    ...branch.badges.map((b) => Badge(h, b.status, b.label)),
-                    h.span
-                      .class("branch-chev")
-                      .attrs({ "aria-hidden": "true" })
-                      .children(isOpen ? "▴" : "▾")
-                  )
-                ),
-              isOpen &&
-                h.div.class("branch-body").children(
-                  ...branch.blocks.map((block) => {
-                    if (block.type === "p") {
-                      return h.p.children(RichText(h, block.html))
-                    }
-                    if (block.type === "ul") {
-                      return h.ul.children(
-                        ...block.items.map((item) =>
-                          h.li.children(RichText(h, item))
-                        )
-                      )
-                    }
-                    return h.ol.children(
-                      ...block.items.map((item) =>
-                        h.li.children(RichText(h, item))
-                      )
-                    )
-                  }),
-                  branch.hypothesisBox !== undefined &&
-                    h.div.class("dossier-note", "branch-hyp-box").children(
-                      ...branch.hypothesisBox.map((p) =>
-                        h.p.children(RichText(h, p))
-                      )
-                    ),
-                  branch.links.length > 0 &&
-                    h.div.class("branch-links").children(
-                      ...branch.links.map((link) =>
-                        link.docIdx !== undefined
-                          ? h.button
-                              .class("btn-link")
-                              .attrs({ type: "button" })
-                              .on(
-                                "click",
-                                InquiriesViewMessage.ClickedDocJump({
-                                  docIdx: link.docIdx
-                                })
-                              )
-                              .children(link.label)
-                          : h.a
-                              .class("btn-link", "secondary")
-                              .attrs(
-                                link.external
-                                  ? {
-                                      href: link.href ?? "#",
-                                      target: "_blank",
-                                      rel: "noopener noreferrer"
-                                    }
-                                  : { href: link.href ?? "#" }
-                              )
-                              .children(link.label)
-                      )
-                    )
-                )
-            )
-          })
+          ...BRANCHES.map((branch) =>
+            renderBranchCard(h, branch, model.openIds.includes(branch.id))
+          )
+        )
+      ),
+      h.section.class("wrap", "inquiries-section", "anecdotes-section").children(
+        h.h2.children("Figures et anecdotes du patronyme"),
+        h.p.class("sub").children(
+          "Parcours historiques, décorations et destins portant le nom Dussarps, Dessarps ou Desarps (1701–1968), sourcés dans les archives publiques et la presse ancienne."
+        ),
+        h.p.class("separation-notice").children(
+          h.b.children("Distinction de lignée : "),
+          "ces quatre dossiers concernent exclusivement des branches parallèles ou des homonymes distincts de la lignée directe ; tout rapprochement familial non prouvé sur acte d'état civil porte explicitement le badge « Hypothèse »."
+        ),
+        h.div.class("branches-grid").children(
+          ...FIGURES_ANECDOTES.map((branch) =>
+            renderBranchCard(h, branch, model.openIds.includes(branch.id))
+          )
         )
       ),
       h.section.class("wrap", "questions-section").children(

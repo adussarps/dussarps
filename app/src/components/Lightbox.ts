@@ -3,13 +3,15 @@ import { Html, HtmlSubscription } from "@effect/ui/html"
 import { Schema } from "effect"
 import { ALISSE_DOCS } from "../data/alisse.ts"
 import { DOCS } from "../data/docs.ts"
+import { VILLAGE_PHOTOS } from "../data/maps.ts"
 import { VASSEUR_DOCS } from "../data/vasseur.ts"
 import { RichText } from "./RichText.ts"
 
 export const LightboxCollection = Schema.Literals([
   "dussarps",
   "vasseur",
-  "alisse"
+  "alisse",
+  "lieux"
 ])
 
 export const LightboxMode = Schema.Struct({
@@ -160,6 +162,7 @@ export const Lightbox = LightboxDef.make({
     let captionHtml = ""
     let noteText: string | undefined
     let sourceHref: string | undefined
+    let sourceLabel = "Voir à la source"
     let regHref: string | undefined
     let regLabel: string | undefined
     let reg2Href: string | undefined
@@ -167,29 +170,42 @@ export const Lightbox = LightboxDef.make({
     let counterText = ""
     let canNavigate = false
 
-    const docsSource =
-      mode.collection === "vasseur"
-        ? VASSEUR_DOCS
-        : mode.collection === "alisse"
-          ? ALISSE_DOCS
-          : DOCS
-    const doc = docsSource[mode.docIdx] ?? docsSource[0]
-    if (doc) {
-      imgSrc = doc.src
-      imgAlt = doc.alt
-      titleCote = doc.cote
-      captionHtml = doc.legende
-      noteText = doc.note
-      sourceHref = doc.lien
-      regHref =
-        doc.registre !== undefined ? `registres.html#${doc.registre}` : undefined
-      regLabel = doc.registre !== undefined ? "Ouvrir le registre" : undefined
-      reg2Href =
-        doc.autreRegistre !== undefined
-          ? `registres.html#${doc.autreRegistre}`
-          : undefined
-      reg2Label =
-        doc.autreRegistre !== undefined ? "Registre des mariages" : undefined
+    if (mode.collection === "lieux") {
+      const photo = VILLAGE_PHOTOS[mode.docIdx] ?? VILLAGE_PHOTOS[0]
+      if (photo) {
+        imgSrc = photo.src
+        imgAlt = photo.alt
+        titleCote = `${photo.commune} · ${photo.license}`
+        captionHtml = photo.caption
+        noteText = `Photographie : <b>${photo.author}</b> — Licence : <b>${photo.license}</b> (Wikimedia Commons).`
+        sourceHref = photo.commonsUrl
+        sourceLabel = "Page Wikimedia Commons"
+      }
+    } else {
+      const docsSource =
+        mode.collection === "vasseur"
+          ? VASSEUR_DOCS
+          : mode.collection === "alisse"
+            ? ALISSE_DOCS
+            : DOCS
+      const doc = docsSource[mode.docIdx] ?? docsSource[0]
+      if (doc) {
+        imgSrc = doc.src
+        imgAlt = doc.alt
+        titleCote = doc.cote
+        captionHtml = doc.legende
+        noteText = doc.note
+        sourceHref = doc.lien
+        regHref =
+          doc.registre !== undefined ? `registres.html#${doc.registre}` : undefined
+        regLabel = doc.registre !== undefined ? "Ouvrir le registre" : undefined
+        reg2Href =
+          doc.autreRegistre !== undefined
+            ? `registres.html#${doc.autreRegistre}`
+            : undefined
+        reg2Label =
+          doc.autreRegistre !== undefined ? "Registre des mariages" : undefined
+      }
     }
     const pos = mode.docList.indexOf(mode.docIdx)
     const displayPos = pos === -1 ? mode.docIdx + 1 : pos + 1
@@ -293,7 +309,7 @@ export const Lightbox = LightboxDef.make({
                     target: "_blank",
                     rel: "noopener noreferrer"
                   })
-                  .children("Voir à la source"),
+                  .children(sourceLabel),
               regHref !== undefined &&
                 h.a
                   .class("btn-link", "secondary", "lb-action")

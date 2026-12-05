@@ -21,6 +21,7 @@ export interface LeafletMarkerSpec {
   readonly muted?: boolean
   readonly selected?: boolean
   readonly permanentLabel?: boolean
+  readonly minZoom?: number
 }
 
 export interface LeafletPathSpec {
@@ -160,6 +161,11 @@ export class IgnLeafletMapElement extends HTMLElement {
   private _overlayTileLayer: L.TileLayer | null = null
   private _pathsLayer: L.LayerGroup | null = null
   private _markersLayer: L.LayerGroup | null = null
+  private _zoomGatedMarkers: Array<{
+    readonly layer: L.Layer
+    readonly minZoom: number
+    readonly selected: boolean
+  }> = []
 
   private _layerId: MapLayerId = "etatmajor"
   private _overlayLayerId: MapLayerId | "" = ""
@@ -265,6 +271,16 @@ export class IgnLeafletMapElement extends HTMLElement {
     return this._accentColor
   }
 
+  get mapZoom(): number | null {
+    return this._map !== null ? this._map.getZoom() : null
+  }
+
+  get mapCenter(): { readonly lat: number; readonly lon: number } | null {
+    if (this._map === null) return null
+    const c = this._map.getCenter()
+    return { lat: c.lat, lon: c.lng }
+  }
+
   connectedCallback(): void {
     if (this._map !== null) {
       this._map.invalidateSize({ animate: false })
@@ -297,6 +313,7 @@ export class IgnLeafletMapElement extends HTMLElement {
     this._pathsLayer = L.layerGroup().addTo(map)
     this._markersLayer = L.layerGroup().addTo(map)
     this._map = map
+    map.on("zoomend", () => this._syncZoomGatedMarkers())
 
     this._activeBaseId = null
     this._activeOverlayId = ""
@@ -346,6 +363,7 @@ export class IgnLeafletMapElement extends HTMLElement {
     this._overlayTileLayer = null
     this._pathsLayer = null
     this._markersLayer = null
+    this._zoomGatedMarkers = []
     if (this._container !== null && this._container.parentNode === this) {
       this.removeChild(this._container)
     }
@@ -431,11 +449,26 @@ export class IgnLeafletMapElement extends HTMLElement {
     )
   }
 
+  private _syncZoomGatedMarkers(): void {
+    if (this._map === null || this._markersLayer === null) return
+    const zoom = this._map.getZoom()
+    for (const item of this._zoomGatedMarkers) {
+      const shouldShow = item.selected || zoom >= item.minZoom
+      const isShown = this._markersLayer.hasLayer(item.layer)
+      if (shouldShow && !isShown) {
+        this._markersLayer.addLayer(item.layer)
+      } else if (!shouldShow && isShown) {
+        this._markersLayer.removeLayer(item.layer)
+      }
+    }
+  }
+
   private _syncMarkers(): void {
     if (this._map === null || this._markersLayer === null) return
     if (this._lastMarkersJson === this._markersJson) return
     this._lastMarkersJson = this._markersJson
     this._markersLayer.clearLayers()
+    this._zoomGatedMarkers = []
 
     let specs: ReadonlyArray<LeafletMarkerSpec> = []
     try {
@@ -444,6 +477,7 @@ export class IgnLeafletMapElement extends HTMLElement {
       return
     }
 
+    const currentZoom = this._map.getZoom()
     const accent = escapeHtml(this._accentColor)
     for (const m of specs) {
       const latLng: L.LatLngExpression = [m.lat, m.lon]
@@ -512,15 +546,30 @@ export class IgnLeafletMapElement extends HTMLElement {
           }),
           title: m.label,
           keyboard: true,
-          zIndexOffset: m.selected ? 400 : 100
+          zIndexOffset: m.selected ? 450 : m.minZoom !== undefined ? 260 : 100
         })
-        marker.bindTooltip(escapeHtml(m.tooltip), {
+        marker.bindTooltip(escapeHtml(m.permanentLabel ? m.label : m.tooltip), {
+          permanent: m.permanentLabel === true,
           direction: "top",
           offset: [0, -half],
-          className: "ign-tooltip"
+          className: m.permanentLabel
+            ? `ign-pin-label${m.selected ? " is-active" : ""}`
+            : "ign-tooltip"
         })
         marker.on("click", () => this._emitPlaceSelect(m.key))
-        marker.addTo(this._markersLayer)
+        if (m.minZoom !== undefined) {
+          const isSelected = m.selected === true
+          this._zoomGatedMarkers.push({
+            layer: marker,
+            minZoom: m.minZoom,
+            selected: isSelected
+          })
+          if (isSelected || currentZoom >= m.minZoom) {
+            marker.addTo(this._markersLayer)
+          }
+        } else {
+          marker.addTo(this._markersLayer)
+        }
         continue
       }
 
@@ -606,6 +655,7 @@ export class IgnLeafletMapElement extends HTMLElement {
           maxZoom: target.maxZoom,
           animate: false
         })
+        this._syncZoomGatedMarkers()
       }
       return
     }
@@ -618,6 +668,7 @@ export class IgnLeafletMapElement extends HTMLElement {
       this._map.setView([target.lat, target.lon], target.zoom, {
         animate: false
       })
+      this._syncZoomGatedMarkers()
     }
   }
 }

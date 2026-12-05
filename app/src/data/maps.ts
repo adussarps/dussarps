@@ -3,7 +3,8 @@ import type {
   MapLayer,
   MapLayerId,
   MapPlace,
-  MapViewPreset
+  MapViewPreset,
+  VillagePhoto
 } from "./types.ts"
 
 export const IGN_ATTRIBUTION = "© IGN Géoplateforme / BnF (Licence Ouverte)"
@@ -99,6 +100,16 @@ export const MAP_PRESETS: ReadonlyArray<MapViewPreset> = [
     lat: 43.5685,
     lon: -0.858,
     zoom: 14
+  },
+  {
+    id: "maisons",
+    label: "Maisons ancestrales (10)",
+    kind: "bounds",
+    bounds: [
+      [43.556, -0.884],
+      [43.591, -0.771]
+    ],
+    maxZoom: 13
   },
   {
     id: "bearn",
@@ -346,16 +357,6 @@ export const MAP_PLACES: ReadonlyArray<MapPlace> = [
       "0 entrée dans l'index des recensements AD40. Commune où s'établissent Alexis Gaïts et Jeanne Dubroca après 1910, et domicile de Jeanne Gaïts lors de son mariage avec Jean Dussarps le 12 février 1925."
   },
   {
-    id: "Moulin d'Arracq",
-    label: "Moulin d'Arracq",
-    dept: "Tilh · Landes (40)",
-    kind: "landmark",
-    lat: 43.57192,
-    lon: -0.87061,
-    specialNote:
-      "Caverie d'Arracq (1720–1803), lieu-dit de Tilh sur la route d'Ossages. Terre noble achetée en 1720 par Jean de Sarps (~1685–1742), occupée par Jean-François Desarps d'Arracq (mort à Tilh en 1784) et revendue en 1803 par son fils Jean-Louis Desarps (le poète « M. Desarps ») pour 55 000 F. Située sur l'axe direct entre Ossages et Tilh, sans jonction filiative prouvée avec la lignée directe."
-  },
-  {
     id: "Saint-Girons-en-Béarn",
     label: "Saint-Girons-en-Béarn",
     dept: "Pyrénées-Atlantiques (64)",
@@ -487,11 +488,200 @@ export const MAP_PLACES: ReadonlyArray<MapPlace> = [
   }
 ]
 
+const geoportailOrthoUrl = (lat: number, lon: number): string =>
+  `https://www.geoportail.gouv.fr/carte?c=${lon},${lat}&z=18&l0=ORTHOIMAGERY.ORTHOPHOTOS::GEOPORTAIL:OGC:WMTS(1)&l1=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2::GEOPORTAIL:OGC:WMTS(0.35)&permalink=yes`
+
+const remonterLeTempsUrl = (lat: number, lon: number): string =>
+  `https://remonterletemps.ign.fr/comparer/?lon=${lon}&lat=${lat}&z=16&layer1=GEOGRAPHICALGRIDSYSTEMS.ETATMAJOR40&layer2=ORTHOIMAGERY.ORTHOPHOTOS&mode=split-h`
+
+export const ANCESTRAL_HOUSES: ReadonlyArray<MapPlace> = [
+  {
+    id: "guze",
+    label: "Grand-Guzé (« Guye »)",
+    shortLabel: "Grand-Guzé",
+    commune: "Tilh",
+    dept: "Tilh · Landes (40) · Chemin du Troun, quartier Bîelé-de-Dessus",
+    kind: "house",
+    lat: 43.572574,
+    lon: -0.805593,
+    houseStatus: "Bâti encore visible aujourd'hui",
+    specialNote:
+      "Corps de ferme agricole toujours actif sur le chemin du Troun (vérifié sur orthophoto IGN Z=18, cadastre et État-Major). Lieu de naissance de <b>Georges Dussarps</b> (26 juin 1926, maison « Guye »), foyer de <b>Jean Dussarps</b> (1858) × <b>Marie Sousleys</b> au recensement de 1921 (<code>6 M 176</code>, p. 34, ménage n° 31), et lieu de décès de <b>Jean-Baptiste Sousleys</b> (12 janvier 1903, <i>Grand Gaüzé</i>) et de <b>Jeanne Victor</b> (8 novembre 1915, <i>Grand-Guzé</i>).",
+    ancestorIds: [
+      "georges-1926",
+      "jean-1900",
+      "jeanne-gaits",
+      "jean-1858",
+      "marie-sousleys",
+      "jeanne-victor",
+      "jean-sousleys"
+    ],
+    geoportailUrl: geoportailOrthoUrl(43.572574, -0.805593),
+    remonterLeTempsUrl: remonterLeTempsUrl(43.572574, -0.805593)
+  },
+  {
+    id: "tolou",
+    label: "Le Tolou",
+    shortLabel: "Le Tolou",
+    commune: "Ossages",
+    dept: "Ossages · Landes (40) · 80 Chemin du Taule",
+    kind: "house",
+    lat: 43.56847,
+    lon: -0.871454,
+    houseStatus: "Bâti encore visible aujourd'hui",
+    specialNote:
+      "Maison de métairie isolée au bout du chemin du Taule (cadastre <code>TAULE</code>, État-Major <i>Taule</i>), à <b>390 mètres au sud du Moulin d'Arracq</b> de l'autre côté du Grand Arrigan. Foyer de <b>Jean Desarps</b> (né en 1782) × <b>Françoise Bergès</b>, <i>colon au Tolou</i> au recensement de 1819 (<code>6 M 105</code>), avec leur fils <b>Jean Dussarps</b> (1815–1895).",
+    ancestorIds: [
+      "jean-desarps-1782",
+      "francoise-berges-1784",
+      "jean-dussarps-sr"
+    ],
+    geoportailUrl: geoportailOrthoUrl(43.56847, -0.871454),
+    remonterLeTempsUrl: remonterLeTempsUrl(43.56847, -0.871454)
+  },
+  {
+    id: "petit-lahitte",
+    label: "Petit Lahitte",
+    shortLabel: "Petit Lahitte",
+    commune: "Ossages",
+    dept: "Ossages · Landes (40) · 140–200 Chemin de Lahitte (Lahitte Nord)",
+    kind: "house",
+    lat: 43.569499,
+    lon: -0.877054,
+    houseStatus: "Bâti encore visible aujourd'hui",
+    specialNote:
+      "Ensemble bâti de deux corps d'habitation à 460 mètres à l'ouest du Tolou (juste au sud du Moulin de Lahitte). Au recensement de 1819 (<code>6 M 105</code>), <b>Jean Pierre Desarps</b> (né en 1753) × <b>Marie Dutilh</b> y sont recensés comme <i>colons au Petit Lahitte</i> immédiatement après le foyer de leur fils au Tolou, suivis par leur fils cadet Jean (1786), souche de la branche cousine germaine.",
+    ancestorIds: ["jean-pierre-1753"],
+    geoportailUrl: geoportailOrthoUrl(43.569499, -0.877054),
+    remonterLeTempsUrl: remonterLeTempsUrl(43.569499, -0.877054)
+  },
+  {
+    id: "arracq",
+    label: "Arracq (caverie)",
+    shortLabel: "Arracq (caverie)",
+    commune: "Tilh",
+    dept: "Tilh · Landes (40) · 660–685 Route d'Ossages",
+    kind: "house",
+    lat: 43.57673,
+    lon: -0.860423,
+    houseStatus: "Bâti encore visible aujourd'hui",
+    specialNote:
+      "Domaine de la caverie d'Arracq (branche parallèle <i>Desarps d'Arracq</i>, sans jonction filiative prouvée avec la lignée directe) : terre noble achetée en <b>1720</b> par <b>Jean de Sarps</b> (~1685–1742), occupée par <b>Jean-François Desarps d'Arracq</b> (mort à Tilh en 1784) et revendue en <b>1803</b> par son fils <b>Jean-Louis de Sarps</b> (« M. Desarps ») pour 55 000 F.",
+    geoportailUrl: geoportailOrthoUrl(43.57673, -0.860423),
+    remonterLeTempsUrl: remonterLeTempsUrl(43.57673, -0.860423)
+  },
+  {
+    id: "moulin-arracq",
+    label: "Moulin d'Arracq",
+    shortLabel: "Moulin d'Arracq",
+    commune: "Tilh",
+    dept: "Tilh · Landes (40) · 1775 Route d'Ossages (Grand Arrigan)",
+    kind: "house",
+    lat: 43.57194,
+    lon: -0.870578,
+    houseStatus: "Bâti encore visible aujourd'hui",
+    specialNote:
+      "Dépendance historique de la caverie d'Arracq (1720–1803) au bord du ruisseau du Grand Arrigan, gravée <i>M<sup>n</sup> d'Arracq</i> sur la carte d'État-Major. Situé à exactement <b>390 mètres à vol d'oiseau</b> de la métairie du <i>Tolou</i> à Ossages (branche parallèle sans jonction filiative prouvée).",
+    geoportailUrl: geoportailOrthoUrl(43.57194, -0.870578),
+    remonterLeTempsUrl: remonterLeTempsUrl(43.57194, -0.870578)
+  },
+  {
+    id: "andelucq",
+    label: "Andelucq",
+    shortLabel: "Andelucq",
+    commune: "Tilh",
+    dept: "Tilh · Landes (40) · 2570–2574 Route de Dax",
+    kind: "house",
+    lat: 43.587173,
+    lon: -0.859572,
+    houseStatus: "Bâti encore visible aujourd'hui",
+    specialNote:
+      "Ferme chalossaise sur la crête dominant la route de Dax (cadastre <code>LES ANDELUCQS</code>, État-Major <i>Andelucs</i> au pluriel, regroupant plusieurs métairies : <i>Andeluc-de-bas</i>, <i>Andeluc-du-bec</i> et <i>Andelucq-du-haut</i>). Lieu de décès de <b>Jean Dussarps</b> (1815–1895, le 23 juillet 1895 à <i>Andeluc-du-bec</i>) et de son petit-fils <b>Louis Dussarps</b> (6 septembre 1898 à <i>Andelucq-du-haut</i>).",
+    ancestorIds: ["jean-dussarps-sr", "jean-1858"],
+    geoportailUrl: geoportailOrthoUrl(43.587173, -0.859572),
+    remonterLeTempsUrl: remonterLeTempsUrl(43.587173, -0.859572)
+  },
+  {
+    id: "marthiant",
+    label: "Marthiant (ancien Marchand)",
+    shortLabel: "Marthiant",
+    commune: "Tilh",
+    dept: "Tilh · Landes (40) · 1755 Route de Saint-Girons, quartier Saint-Girons",
+    kind: "house",
+    lat: 43.560848,
+    lon: -0.835783,
+    houseStatus: "Bâti encore visible aujourd'hui",
+    specialNote:
+      "Grande ferme agricole sur la route de Saint-Girons, identifiée par la tournée du recensement de 1921 (<code>6 M 176</code>, p. 27–28, n° 18 entre <i>Lahaout</i> et <i>Habarrons</i>), à <b>300 mètres au sud-ouest de Petit-Galin</b>. Maison « Marchand / Marchant » du mariage d'<b>Alexis Gaïts × Jeanne Dubroca</b> (18 février 1897), de leur foyer (1897–1909) et de la naissance de <b>Jeanne Gaïts</b> (27 septembre 1905).",
+    ancestorIds: ["alexis-gaits-g5", "jeanne-gaits"],
+    geoportailUrl: geoportailOrthoUrl(43.560848, -0.835783),
+    remonterLeTempsUrl: remonterLeTempsUrl(43.560848, -0.835783)
+  },
+  {
+    id: "petit-galin",
+    label: "Petit-Galin",
+    shortLabel: "Petit-Galin",
+    commune: "Tilh",
+    dept: "Tilh · Landes (40) · 422–440 Chemin de Galin, quartier Saint-Girons",
+    kind: "house",
+    lat: 43.562284,
+    lon: -0.832351,
+    houseStatus: "Bâti encore visible aujourd'hui",
+    specialNote:
+      "Deux fermes traditionnelles contiguës au bout du chemin de Galin (<i>Petit-Galin</i> et <i>Grand-Galin</i>, à 300 m au nord-est de Marthiant). Lieu de décès de <b>Jeanne Siberchicot</b> le 4 février 1910 (<code>4 E 316/23</code>, vue 2) et foyer de <b>Pierre Dubroca</b> au recensement de 1921 (<code>6 M 176</code>, p. 29, n° 28).",
+    ancestorIds: ["pierre-dubroca-g6"],
+    geoportailUrl: geoportailOrthoUrl(43.562284, -0.832351),
+    remonterLeTempsUrl: remonterLeTempsUrl(43.562284, -0.832351)
+  },
+  {
+    id: "bidaucoste",
+    label: "Bidaucoste / Vidaucoste",
+    shortLabel: "Bidaucoste",
+    commune: "Tilh",
+    dept: "Tilh · Landes (40) · 440–460 Chemin de Pédoucasse, quartier Bîelé-de-Dessus",
+    kind: "house",
+    lat: 43.560776,
+    lon: -0.800862,
+    houseStatus: "Bâti encore visible aujourd'hui",
+    specialNote:
+      "Deux anciens corps d'habitation restaurés au coude du chemin de Pédoucasse (toponyme disparu de la carte moderne mais gravé <i>Vidaucoste</i> sur la carte d'État-Major). Foyer de la branche cousine germaine issue d'Ossages : <b>Pierre Dessarps</b> (71 ans) × <b>Madeleine Lafitte</b> et leur fils <b>Jean-Léon Dessarps</b> (mariage de 1913 <i>Vidaucoste</i> ; recensement 1921 <code>6 M 176</code>, p. 37, ménage n° 50 lu <i>Bidaucoste</i>).",
+    ancestorIds: ["jean-pierre-1753"],
+    geoportailUrl: geoportailOrthoUrl(43.560776, -0.800862),
+    remonterLeTempsUrl: remonterLeTempsUrl(43.560776, -0.800862)
+  },
+  {
+    id: "arnautou",
+    label: "Arnautou (maison Arnauton)",
+    shortLabel: "Arnautou",
+    commune: "Bonnut",
+    dept: "Bonnut · Pyrénées-Atlantiques (64) · Chemin de Bouhude",
+    kind: "house",
+    lat: 43.570929,
+    lon: -0.777568,
+    houseStatus: "Bâti encore visible aujourd'hui",
+    specialNote:
+      "Ferme béarnaise traditionnelle et sa grange toujours debout au nord-ouest de Bonnut, près du ruisseau de l'Ourseau et de la limite landaise (gravée <i>Arnautou</i> sur l'État-Major et le Plan IGN). Berceau continu de <b>quatre générations de Sousleys</b> prouvées sur actes originaux AD64 de <b>1690 à 1824</b> (Pierre 1690, Pierre 1692, Pierre 1728 et Bertrand 1754–1824).",
+    ancestorIds: [
+      "pierre-sousleins-1690",
+      "pierre-sousleis-1725",
+      "pierre-sousleis-1752",
+      "bertrand-sousleys-1777"
+    ],
+    geoportailUrl: geoportailOrthoUrl(43.570929, -0.777568),
+    remonterLeTempsUrl: remonterLeTempsUrl(43.570929, -0.777568)
+  }
+]
+
+export const ALL_MAP_PLACES: ReadonlyArray<MapPlace> = [
+  ...MAP_PLACES,
+  ...ANCESTRAL_HOUSES
+]
+
 export const MAP_PLACE_BY_ID: ReadonlyMap<string, MapPlace> = new Map(
-  MAP_PLACES.map((p) => [p.id, p])
+  ALL_MAP_PLACES.map((p) => [p.id, p])
 )
 
-export const GEO_COORDS: ReadonlyArray<GeoCoord> = MAP_PLACES.map((p) => ({
+export const GEO_COORDS: ReadonlyArray<GeoCoord> = ALL_MAP_PLACES.map((p) => ({
   id: p.id,
   label: p.label,
   dept: p.dept,
@@ -502,3 +692,138 @@ export const GEO_COORDS: ReadonlyArray<GeoCoord> = MAP_PLACES.map((p) => ({
 export const GEO_COORD_BY_ID: ReadonlyMap<string, GeoCoord> = new Map(
   GEO_COORDS.map((c) => [c.id, c])
 )
+
+export interface PersonHouseLink {
+  readonly houseId: string
+  readonly label: string
+}
+
+export const PERSON_ANCESTRAL_HOUSES: Readonly<
+  Record<string, ReadonlyArray<PersonHouseLink>>
+> = {
+  "georges-1926": [{ houseId: "guze", label: "Grand-Guzé (« Guye »), Tilh" }],
+  "jean-1900": [{ houseId: "guze", label: "Grand-Guzé (« Guye »), Tilh" }],
+  "jeanne-gaits": [
+    { houseId: "marthiant", label: "Marthiant (ancien Marchand), Tilh" },
+    { houseId: "guze", label: "Grand-Guzé (« Guye »), Tilh" }
+  ],
+  "jean-1858": [
+    { houseId: "guze", label: "Grand-Guzé, Tilh (1921)" },
+    { houseId: "andelucq", label: "Andelucq, Tilh (1898)" }
+  ],
+  "marie-sousleys": [{ houseId: "guze", label: "Grand-Guzé, Tilh (1921)" }],
+  "alexis-gaits-g5": [
+    { houseId: "marthiant", label: "Marthiant (ancien Marchand), Tilh" }
+  ],
+  "pierre-dubroca-g6": [{ houseId: "petit-galin", label: "Petit-Galin, Tilh" }],
+  "jean-dussarps-sr": [
+    { houseId: "andelucq", label: "Andelucq, Tilh († 1895)" },
+    { houseId: "tolou", label: "Le Tolou, Ossages (1819)" }
+  ],
+  "jeanne-victor": [{ houseId: "guze", label: "Grand-Guzé, Tilh († 1915)" }],
+  "jean-sousleys": [{ houseId: "guze", label: "Grand-Guzé, Tilh († 1903)" }],
+  "jean-desarps-1782": [{ houseId: "tolou", label: "Le Tolou, Ossages (1819)" }],
+  "francoise-berges-1784": [
+    { houseId: "tolou", label: "Le Tolou, Ossages (1819)" }
+  ],
+  "jean-pierre-1753": [
+    { houseId: "petit-lahitte", label: "Petit Lahitte, Ossages (1819)" }
+  ],
+  "bertrand-sousleys-1777": [
+    { houseId: "arnautou", label: "Arnautou (maison Arnauton), Bonnut" }
+  ],
+  "pierre-sousleis-1752": [
+    { houseId: "arnautou", label: "Arnautou (maison Arnauton), Bonnut" }
+  ],
+  "pierre-sousleis-1725": [
+    { houseId: "arnautou", label: "Arnautou (maison Arnauton), Bonnut" }
+  ],
+  "pierre-sousleins-1690": [
+    { houseId: "arnautou", label: "Arnautou (maison Arnauton), Bonnut" }
+  ]
+}
+
+export const VILLAGE_PHOTOS: ReadonlyArray<VillagePhoto> = [
+  {
+    idx: 0,
+    id: "tilh-eglise-brutails",
+    src: "assets/lieux/tilh-eglise-brutails.jpg",
+    title: "Église Saint-Pierre-ès-Liens (plaque de verre historique)",
+    commune: "Tilh (Landes)",
+    alt: "Plaque de verre historique de l'église paroissiale Saint-Pierre-ès-Liens de Tilh par Jean-Auguste Brutails",
+    caption:
+      "<b>Tilh — Église paroissiale Saint-Pierre-ès-Liens</b> (détail du retable à colonnes torses, plaque de verre du début du XX<sup>e</sup> siècle, contemporaine de la génération de Jean Dussarps 1858). L'église conserve aussi une cloche de 1742 (notice Palissy <code>PM40000909</code>).",
+    author: "Jean-Auguste Brutails (Univ. Bordeaux Montaigne, n° 1575)",
+    license: "Domaine public",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Eglise_paroissiale_Saint-Pierre-%C3%A8s-Liens_de_Tilh_-_J-A_Brutails_-_Universit%C3%A9_Bordeaux_Montaigne_-_1575.jpg"
+  },
+  {
+    idx: 1,
+    id: "ossages-eglise",
+    src: "assets/lieux/ossages-eglise.jpg",
+    title: "Église Sainte-Madeleine",
+    commune: "Ossages (Landes)",
+    alt: "Église paroissiale Sainte-Madeleine d'Ossages dans les Landes",
+    caption:
+      "<b>Ossages — Église paroissiale Sainte-Madeleine</b> (vocable confirmé par la notice Palissy <code>IM40001440</code>). Paroisse de la lignée paternelle de 1752 à 1853 (métairies du Petit Lahitte et du Tolou).",
+    author: "Pdbdt",
+    license: "CC BY-SA 4.0",
+    commonsUrl: "https://commons.wikimedia.org/wiki/File:Gleisa_Ossadjas.JPG"
+  },
+  {
+    idx: 2,
+    id: "bonnut-eglise",
+    src: "assets/lieux/bonnut-eglise.jpg",
+    title: "Église Saint-Martin",
+    commune: "Bonnut (Pyrénées-Atlantiques)",
+    alt: "Église Saint-Martin de Bonnut en Béarn",
+    caption:
+      "<b>Bonnut — Église Saint-Martin</b> (quartier Casteth). Paroisse où sont enregistrés les actes originaux de quatre générations de Sousleys de la maison Arnauton/Arnautou (1690–1824) ainsi que les mentions <i>de Sarps</i> dès 1690.",
+    author: "Christian Lam / Crestian",
+    license: "CC BY-SA 1.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Eglise_Bonnut_Casteth.jpg"
+  },
+  {
+    idx: 3,
+    id: "maslacq",
+    src: "assets/lieux/maslacq.jpg",
+    title: "Vue du bourg de Maslacq",
+    commune: "Maslacq (Pyrénées-Atlantiques)",
+    alt: "Vue générale du bourg et de la mairie de Maslacq en Béarn",
+    caption:
+      "<b>Maslacq — Vue du bourg</b>. Village béarnais où naissent <b>Jeanne Victor</b> (12 janvier 1823) et ses sœurs Catherine (1827) et Marie (1832, maison de Lavignotte), puis un siècle plus tard <b>Yvonne Bernadicou</b> (18 décembre 1927).",
+    author: "Touriste",
+    license: "Domaine public",
+    commonsUrl: "https://commons.wikimedia.org/wiki/File:Maslacq.jpg"
+  },
+  {
+    idx: 4,
+    id: "saint-girons-bearn",
+    src: "assets/lieux/saint-girons-bearn.jpg",
+    title: "Bourg de Saint-Girons-en-Béarn",
+    commune: "Saint-Girons-en-Béarn (Pyrénées-Atlantiques)",
+    alt: "Vue du bourg et du clocher de Saint-Girons-en-Béarn",
+    caption:
+      "<b>Saint-Girons-en-Béarn — Vue du bourg</b>. Village frontalier du Béarn où se marient <b>Georges Dussarps</b> et <b>Yvonne Bernadicou</b> le 1<sup>er</sup> mai 1950, et où Georges exerce trois mandats de conseiller municipal.",
+    author: "Collin64300",
+    license: "CC BY-SA 4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Bourg_St-Girons_en_B%C3%A9arn.jpg"
+  },
+  {
+    idx: 5,
+    id: "musee-chalosse",
+    src: "assets/lieux/musee-chalosse.jpg",
+    title: "Domaine de Carcher — Musée de la Chalosse",
+    commune: "Montfort-en-Chalosse (Landes)",
+    alt: "Domaine de Carcher au Musée de la Chalosse à Montfort-en-Chalosse",
+    caption:
+      "<b>Musée de la Chalosse — Domaine de Carcher</b> (Montfort-en-Chalosse, à 20 km de Tilh ; notice Muséofile <code>M0082</code>). Domaine agricole du XIX<sup>e</sup> siècle conservant maison de maître et maison de métayer chalossaise en torchis et adobe.",
+    author: "Ghislain118",
+    license: "CC BY-SA 3.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Domaine_de_Carcher_-_Mus%C3%A9e_de_la_Chalosse_-_Montfort-en-Chalosse.jpg"
+  }
+]

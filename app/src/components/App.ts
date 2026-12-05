@@ -437,6 +437,12 @@ export const App = AppDef.make({
                     collection: "dussarps",
                     docIdx,
                     docList
+                  }),
+                RequestedOpenVillagePhoto: ({ photoIdx, photoList }) =>
+                  AppMessage.OpenedDocLightbox({
+                    collection: "lieux",
+                    docIdx: photoIdx,
+                    docList: photoList
                   })
               }
             }),

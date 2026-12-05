@@ -1366,7 +1366,7 @@ export const PERSONS: Readonly<Record<string, PersonData>> = {
       },
       {
         "k": "Parcours militaire",
-        "v": "Maquis à 17 ans ; 15 ans d'armée (Corée-du-Sud, Indochine où il fut blessé, Algérie dans la même unité que le sous-lieutenant Jacques Chirac). Maréchal des logis-major (<code>MAL LOGIS MAJOR</code>), chef comptable au 3<sup>e</sup> escadron du 11<sup>e</sup> RCA puis du 6<sup>e</sup> Régiment de Chasseurs d'Afrique (Münsingen, hiver 1955–1956 ; La Sénia, Tipasa, Tlemcen, Souk el Arba, Picard). Sources : <a href=\"https://www.unabcc.org/app/download/19762011/BULLETIN+n%C2%B0+9.pdf\" target=\"_blank\" rel=\"noopener\"><i>Bulletin de liaison</i> n° 9 du 6<sup>e</sup> RCA</a> (janvier 2015, avec photographie), <a href=\"https://www.unabcc.org/app/download/20866705/BULLETIN+n%C2%B0+5.pdf\" target=\"_blank\" rel=\"noopener\"><i>Bulletin</i> n° 5</a> (janvier 2013) et <a href=\"https://www.sudouest.fr/pyrenees-atlantiques/sauveterre-de-bearn/le-deces-du-truculent-georges-dussarps-8505762.php\" target=\"_blank\" rel=\"noopener\"><i>Sud-Ouest</i></a> (14 juillet 2014).",
+        "v": "Maquis à 17 ans ; 15 ans d'armée : brigadier rengagé et intendant à <b>Spire (Allemagne, FFA) dès 1946–1947</b>, Corée-du-Sud, Indochine où il fut blessé, puis Algérie dans la même unité que le lieutenant Jacques Chirac (qu'il aurait pris sous son aile, <i>« car, disait-il, il n'avait pas l'expérience du terrain »</i>). Maréchal des logis-major (<code>MAL LOGIS MAJOR</code>), chef comptable au 3<sup>e</sup> escadron du 11<sup>e</sup> RCA puis du 6<sup>e</sup> Régiment de Chasseurs d'Afrique (Münsingen, hiver 1955–1956 ; La Sénia, Tipasa, Tlemcen, Souk el Arba, Picard). Sources : <a href=\"https://www.unabcc.org/app/download/20866633/BULLETIN+n%C2%B0+7.pdf\" target=\"_blank\" rel=\"noopener\"><i>Bulletin</i> n° 7</a> (janvier 2014, p. 21 — Spire 1946–1947), <a href=\"https://www.unabcc.org/app/download/20873446/BULLETIN+n%C2%B0+4.pdf\" target=\"_blank\" rel=\"noopener\"><i>Bulletin</i> n° 4</a> (juin 2012, p. 4), <a href=\"https://www.unabcc.org/app/download/20866705/BULLETIN+n%C2%B0+5.pdf\" target=\"_blank\" rel=\"noopener\"><i>Bulletin</i> n° 5</a> (janvier 2013, p. 4), <a href=\"https://www.unabcc.org/app/download/19762011/BULLETIN+n%C2%B0+9.pdf\" target=\"_blank\" rel=\"noopener\"><i>Bulletin</i> n° 9</a> (janvier 2015, p. 4 — nécrologie et photographie à Münsingen, et p. 7), <a href=\"https://www.sudouest.fr/pyrenees-atlantiques/sauveterre-de-bearn/le-deces-du-truculent-georges-dussarps-8505762.php\" target=\"_blank\" rel=\"noopener\"><i>Sud-Ouest</i></a> (14 juillet 2014) et <a href=\"https://www.larepubliquedespyrenees.fr/pyrenees-atlantiques/saint-girons/figure-du-canton-d-orthez-georges-dussarps-n-est-plus-4839135.php\" target=\"_blank\" rel=\"noopener\"><i>La République des Pyrénées</i></a> (15 juillet 2014, Pierre-Olivier Julien).",
         "s": "presse"
       },
       {
@@ -1375,8 +1375,8 @@ export const PERSONS: Readonly<Record<string, PersonData>> = {
         "s": "presse"
       },
       {
-        "k": "Vie locale",
-        "v": "43 ans président de l'AAPPMA de la Gaule puyolaise ; trois fois conseiller municipal de Saint-Girons-en-Béarn.",
+        "k": "Vie locale & engagements",
+        "v": "Salarié et syndicaliste au complexe de Lacq (retrouvailles à Pau face à Jacques Chirac alors ministre de l'Agriculture, suivies d'un échange annuel de vœux) ; fondateur et président durant 43 ans de l'AAPPMA de <b>La Gaule puyolaise</b>, à l'origine de la <b>création de la pisciculture de Saint-Girons</b> (<a href=\"https://www.larepubliquedespyrenees.fr/pyrenees-atlantiques/saint-girons/figure-du-canton-d-orthez-georges-dussarps-n-est-plus-4839135.php\" target=\"_blank\" rel=\"noopener\"><i>La République des Pyrénées</i></a>, 15 juillet 2014) ; trois mandats de conseiller municipal de Saint-Girons-en-Béarn (attesté sur la <a href=\"https://politique.pappers.fr/commune/document/3bd0a036f4e695487655d5d5f646db8048e3fae0\" target=\"_blank\" rel=\"noopener\">délibération municipale du 25 janvier 2008</a>).",
         "s": "presse"
       }
     ],
@@ -1503,6 +1503,11 @@ export const PERSONS: Readonly<Record<string, PersonData>> = {
       {
         "k": "Naissance, mariage & décès",
         "v": "Jean-Baptiste Bernadicou, né le 10 octobre 1901 à Bérenx, maison Balié (AD64 Bérenx N 1893–1902, <code>ark:/81221/r18364z2cjprtk/f38</code>, acte n° 12), décédé le 19 décembre 1980 à Orthez (acte n° 1, INSEE et mention marginale). Marié le 19 janvier 1924 à Argagnon (mention marginale sur l'acte de naissance de 1901) avec Marie-Louise Gambade, née le 21 mars 1904 à Maslacq et décédée le 3 juillet 1992 à Orthez (acte n° 151, INSEE).",
+        "s": "acte"
+      },
+      {
+        "k": "Signalement physique & service militaire (AD64)",
+        "v": "Portrait écrit lu sur sa fiche matricule (classe 1921, bureau de Pau, mat. 472, <code>ark:/81221/r355641zpxz5mk/f1</code>) : <b>1,70 m</b>, cheveux <b>châtain clair</b>, yeux <b>marrons</b>, front <b>moyen</b>, nez <b>rectiligne</b>, visage <b>allongé</b>, degré d'instruction <b>1</b> (sait lire et écrire). Incorporé au 49<sup>e</sup> RI (Bayonne) de mai 1922 à novembre 1923 (certificat de bonne conduite accordé). Mentions en bas de fiche : <i>« Frère tué à l'ennemi ou disparu »</i> et <i>« Famille de six Enfants »</i>.",
         "s": "acte"
       },
       {
