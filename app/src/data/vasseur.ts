@@ -1,5 +1,6 @@
 import type {
   BadgeStatus,
+  DocEntry,
   MapViewPreset,
   PersonPlaceRef,
   PersonRow,
@@ -1632,6 +1633,153 @@ export const VASSEUR_UNION_TAGS: ReadonlyArray<{
   { x: 472, y: 734 },
   { x: 590, y: 851 },
   { x: 817, y: 972 }
+]
+
+export interface VasseurOnlineSource {
+  readonly label: string
+  readonly cote: string
+  readonly desc: string
+  readonly href: string
+}
+
+export const VASSEUR_DOCS: ReadonlyArray<DocEntry> = [
+  {
+    idx: 0,
+    src: "assets/vasseur-1936-abbeville-sud.jpg",
+    thumb: "assets/vasseur-1936-abbeville-sud.jpg",
+    groupe: "riviere",
+    titreCourt: "Recensement Abbeville 1936 (32 rue de l'Hôtel-Dieu)",
+    alt: "Recensement d'Abbeville 1936 canton Sud, 32 rue de l'Hôtel-Dieu : foyer complet du Dr Antoine Vasseur",
+    cote: "AD80 6M1/12 · vue 33 (p. 63–64)",
+    legende:
+      "<b>Bas de page gauche (p. 63) et haut de page droite (p. 64), n° 32 rue de l'Hôtel-Dieu</b> : <i>Vasseur Antoine (1900, Abbeville, docteur)</i>, <i>Marie (1905, Aire s/ la Lys, épouse)</i> et leurs six enfants <i>Jean [Jean-Marie] (1928)</i>, <i>Bernard (1929)</i>, <i>Thérèse (1930)</i>, <i>Hubert (1931)</i>, <i>Jacques (1933)</i> et <i>François (1935)</i>, plus deux employées de maison.",
+    lien: "https://archives.somme.fr/ark:/58483/7g6bfhr50dz2",
+    note: "Preuve directe sur acte original de la filiation de Jacques Vasseur, de sa fratrie complète avant 1936 et de l'origine artésienne (Aire-sur-la-Lys) de sa mère."
+  },
+  {
+    idx: 1,
+    src: "assets/vasseur-1920-matricule-antoine.jpg",
+    thumb: "assets/vasseur-1920-matricule-antoine.jpg",
+    groupe: "riviere",
+    titreCourt: "Fiche matricule du Dr Antoine Vasseur (classe 1920)",
+    alt: "Registre matricule militaire d'Antoine Éloi Marie Adolphe Vasseur, classe 1920, matricule 1410, AD Somme",
+    cote: "AD80 1R1164 · mat. 1410",
+    legende:
+      "<b>Fiche matricule d'Antoine Éloi Marie Adolphe Vasseur</b>, né le 1er décembre 1900 à Abbeville, fils d'<i>Auguste Philogène Emmanuel</i> et de <i>Cavel Marie Firmine Gabrielle</i> (rue des Capucins). Mentionne sa profession de médecin, sa nomination comme médecin lieutenant (1928) et les dates exactes de naissance de ses deux aînés (<b>12 janvier 1928</b> et <b>27 février 1929</b>).",
+    lien: "https://archives.somme.fr/ark:/58483/flz51qb2wtxh",
+    note: "Le tampon du bas indique son passage de classe « comme père de 4 enfants » (art. 58 loi du 31 mars 1928)."
+  },
+  {
+    idx: 2,
+    src: "assets/vasseur-1906-capucins.jpg",
+    thumb: "assets/vasseur-1906-capucins.jpg",
+    groupe: "riviere",
+    titreCourt: "Recensement Abbeville 1906 (9 rue des Capucins)",
+    alt: "Recensement d'Abbeville 1906, 9 rue des Capucins : foyer du Dr Auguste Vasseur et Gabrielle Cavel",
+    cote: "AD80 6M1/6 · vue 25 (p. 49)",
+    legende:
+      "<b>Bas de page droite (p. 49), n° 9 rue des Capucins</b> : <i>Vasseur Auguste (1864, St-Pol, Docteur en médecine)</i>, <i>Gabrielle (1866, Soyécourt)</i>, leurs six enfants (<i>Marie-Thérèse 1895</i>, <i>Élisabeth 1896</i>, <i>Pierre 1897</i>, <i>Jean 1898</i>, <i>Antoine 1900</i>, <i>Agnès 1902</i>), la mère <i>Elmire [Lombart] (1837, St-Pol)</i> et sa sœur <i>Marie (1866, St-Pol)</i>.",
+    lien: "https://archives.somme.fr/ark:/58483/25zm6l0xwhdq",
+    note: "La suite du foyer (p. 50) recense également sa belle-mère Héloïse Cavel née Lematte (1840) et deux domestiques : treize personnes sous le même toit."
+  },
+  {
+    idx: 3,
+    src: "assets/vasseur-1945-electorale.jpg",
+    thumb: "assets/vasseur-1945-electorale.jpg",
+    groupe: "riviere",
+    titreCourt: "Liste électorale Abbeville 1945 (St-Jacques & Carmel)",
+    alt: "Liste électorale d'Abbeville Nord 1945 mentionnant le Dr Antoine Vasseur, Élisabeth et les carmélites Marie-Thérèse et Agnès",
+    cote: "AD80 972W1 · vue 158 (n° 6187–6196)",
+    legende:
+      "<b>Liste électorale d'Abbeville Nord (avril 1945)</b> : regroupe <i>Antoine Vasseur (docteur, 2 Grand-Rue Saint-Jacques)</i> avec la mention marginale <b>« Vient du Sud »</b> qui a permis de retrouver le foyer de 1936, sa sœur <i>Élisabeth</i> au même domicile, et ses deux sœurs <i>Agnès</i> et <i>Marie-Thérèse</i>, religieuses carmélites au <b>18 rue des Capucins</b>.",
+    lien: "https://archives.somme.fr/ark:/58483/bfrp79hsc41l",
+    note: "Première liste électorale incluant les femmes (ordonnance d'avril 1944)."
+  },
+  {
+    idx: 4,
+    src: "assets/vasseur-1892-mariage-soyecourt.jpg",
+    thumb: "assets/vasseur-1892-mariage-soyecourt.jpg",
+    groupe: "tilh",
+    titreCourt: "Mariage Dr Auguste Vasseur × Gabrielle Cavel (1892)",
+    alt: "Table décennale des mariages de Soyécourt 1883-1892 : union Auguste Philogène Emmanuel Joseph Vasseur et Marie Firmine Gabrielle Cavel le 13 janvier 1892",
+    cote: "AD80 5MI_D55 · vue 69",
+    legende:
+      "<b>Table décennale des mariages de Soyécourt (1883–1892)</b> : enregistre le <b>13 janvier 1892</b> le mariage d'<i>Auguste Philogène Emmanuel Joseph Vasseur</i> et de <i>Marie Firmine Gabrielle Cavel</i>.",
+    lien: "https://archives.somme.fr/ark:/58483/0vw5jbz6gf87",
+    note: "Le village de Soyécourt ayant été rasé en 1916 lors de la bataille de la Somme, cette table décennale est le témoin direct conservé de l'acte civil disparu."
+  },
+  {
+    idx: 5,
+    src: "assets/vasseur-1866-bapteme-gabrielle.jpg",
+    thumb: "assets/vasseur-1866-bapteme-gabrielle.jpg",
+    groupe: "tilh",
+    titreCourt: "Baptême de Gabrielle Cavel à Soyécourt (30 sept. 1866)",
+    alt: "Registre paroissial Saint-Martial de Soyécourt 1866 : baptême de Marie Firmine Gabrielle Cavel le 30 septembre 1866",
+    cote: "AD80 5MI_D145 · vue 26 (acte n° 6)",
+    legende:
+      "<b>Registre paroissial Saint-Martial de Soyécourt (acte n° 6, milieu de page gauche)</b> : baptême le <b>30 septembre 1866</b> de <i>Marie Firmine Gabrielle Cavel</i>, fille de <i>Louis Joseph Amédée Cavel</i> et de <i>Marie Héloïse Adélaïde Irma Lematte</i> ; parrain <i>Jean-Baptiste Alexandre Cavel</i>, marraine <i>Victoria Lematte</i> — signatures authentiques <b>Cavel</b> et <b>Lematte</b>.",
+    lien: "https://archives.somme.fr/ark:/58483/1j2pkq7t9nfx",
+    note: "Permet de rectifier le mois de naissance (septembre 1866, et non novembre)."
+  },
+  {
+    idx: 6,
+    src: "assets/vasseur-1865-mariage-cavel-lematte.jpg",
+    thumb: "assets/vasseur-1865-mariage-cavel-lematte.jpg",
+    groupe: "tilh",
+    titreCourt: "Mariage Cavel × Lematte avec dispense 3ᵉ–3ᵉ (1865)",
+    alt: "Registre paroissial Saint-Martial de Soyécourt 1865 : mariage religieux Louis Joseph Amédée Cavel et Marie Héloïse Adélaïde Irma Lematte",
+    cote: "AD80 5MI_D145 · vue 22",
+    legende:
+      "<b>Registre paroissial Saint-Martial de Soyécourt (21 octobre 1865)</b> : mariage de <i>Louis Joseph Amédée Cavel</i> (fils de feu Jean-Baptiste Cavel et feue Marie Marguerite Fournier) et <i>Marie Héloïse Adélaïde Irma Lematte</i> (fille de Pierre Martin Lematte et feue Firmine Victoire Brunel), célébré avec <b>dispense de consanguinité du 3ᵉ au 3ᵉ degré</b> accordée par l'évêque d'Amiens.",
+    lien: "https://archives.somme.fr/ark:/58483/1j2pkq7t9nfx",
+    note: "Cet acte unique relie d'un coup trois générations de notables ruraux du Santerre (G4 et G5)."
+  },
+  {
+    idx: 7,
+    src: "assets/vasseur-1851-soyecourt-lematte-lamy.jpg",
+    thumb: "assets/vasseur-1851-soyecourt-lematte-lamy.jpg",
+    groupe: "tilh",
+    titreCourt: "Recensement Soyécourt 1851 (Lematte, Brunel & Lamy)",
+    alt: "Recensement nominatif de Soyécourt 1851 : foyer Pierre Martin Lematte, Firmine Brunel, leurs trois filles et Marie Madeleine Adélaïde Lamy (76 ans, rentière)",
+    cote: "AD80 6M741 · vue 17",
+    legende:
+      "<b>Recensement de Soyécourt (1851, rue de Vermandovillers dite rue Verte)</b> : foyer de <i>Pierre Martin Lematte (49 ans, propriétaire cultivateur)</i>, <i>Firmine Brunel (39 ans)</i>, leurs trois filles dont <i>Héloïse (10 ans)</i>, deux domestiques, et la belle-mère <b><i>Adélaïde Lamy (76 ans, rentière, née v. 1775)</i></b> — plus haut ancêtre prouvé sur acte original à Soyécourt.",
+    lien: "https://archives.somme.fr/ark:/58483/nrqjvpbd3sf9",
+    note: "Marie Madeleine Adélaïde Lamy décède à Soyécourt le 30 janvier 1864 à près de 89 ans (5MI_D55, vue 57)."
+  }
+]
+
+export const VASSEUR_ONLINE_SOURCES: ReadonlyArray<VasseurOnlineSource> = [
+  {
+    label: "Archives seigneuriales de Lisbourg (1670 & 1768)",
+    cote: "AD62 32 J 159 (PDF)",
+    desc: "Jacques François Defebvin, lieutenant de Lisbourg (1768), mari de Marie Françoise Teneur ; Jacques Defebvin, lieutenant de Lisbourg (1670).",
+    href: "http://www.ancetresdartois.com/listes/lisbourg_files/coeuilloir_de_lisbourg.pdf"
+  },
+  {
+    label: "Bulletin administratif de l'instruction publique (1873)",
+    cote: "Persée · t. 16 n° 312",
+    desc: "Nomination officielle d'Augustin Vasseur, inspecteur primaire à Saint-Pol, comme directeur de l'École normale primaire de Valence.",
+    href: "https://education.persee.fr/doc/baip_1254-0714_1873_num_16_312_40956"
+  },
+  {
+    label: "Grande Chancellerie de la Légion d'honneur",
+    cote: "Liste unique · detail=1555313",
+    desc: "Capitaine Michel Louis Augustin Sèdes (1911 Pia – 1981 Laroque-des-Albères), Chevalier de la Légion d'honneur (décret 30/10/1963, J.O. 06/11/1963).",
+    href: "https://archives.legiondhonneur.fr/rechercher/liste-unique-des-decores-publique?detail=1555313"
+  },
+  {
+    label: "Pia d'antanys (photographie 1927/1928)",
+    cote: "Mairie de Pia",
+    desc: "Cliché municipal montrant Michel Sèdes jeune homme à Pia devant le café de Rosette Bessières (actuelle rue des Coquelicots).",
+    href: "https://pia.fr/pia-dantanys/"
+  },
+  {
+    label: "Insurgés républicains de décembre 1851 (Pia)",
+    cote: "Commissions mixtes 1851",
+    desc: "Mention de Louis Sèdes dit « Lou Midou », journalier à Pia, condamné à la déportation à Cayenne (contexte historique de Pia).",
+    href: "https://jeantosti.com/histoire/1851/sx.html"
+  }
 ]
 
 export const VASSEUR_DOSSIERS: ReadonlyArray<VasseurDossierCard> = [

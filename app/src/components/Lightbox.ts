@@ -2,10 +2,14 @@ import { UiSchema } from "@effect/ui"
 import { Html, HtmlSubscription } from "@effect/ui/html"
 import { Schema } from "effect"
 import { DOCS } from "../data/docs.ts"
+import { VASSEUR_DOCS } from "../data/vasseur.ts"
 import { RichText } from "./RichText.ts"
+
+export const LightboxCollection = Schema.Literals(["dussarps", "vasseur"])
 
 export const LightboxMode = Schema.Struct({
   kind: Schema.Literal("doc"),
+  collection: LightboxCollection,
   docIdx: Schema.Number,
   docList: Schema.Array(Schema.Number)
 })
@@ -158,7 +162,8 @@ export const Lightbox = LightboxDef.make({
     let counterText = ""
     let canNavigate = false
 
-    const doc = DOCS[mode.docIdx] ?? DOCS[0]
+    const docsSource = mode.collection === "vasseur" ? VASSEUR_DOCS : DOCS
+    const doc = docsSource[mode.docIdx] ?? docsSource[0]
     if (doc) {
       imgSrc = doc.src
       imgAlt = doc.alt

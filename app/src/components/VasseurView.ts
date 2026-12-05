@@ -7,9 +7,11 @@ import type { MapLayerId } from "../data/types.ts"
 import {
   SEDES_ACCENT,
   VASSEUR_ACCENT,
+  VASSEUR_DOCS,
   VASSEUR_DOSSIERS,
   VASSEUR_GEN_LABELS,
   VASSEUR_LINEAGE_FILTERS,
+  VASSEUR_ONLINE_SOURCES,
   VASSEUR_PERSONS,
   VASSEUR_PLACES,
   VASSEUR_PLACE_BY_ID,
@@ -75,8 +77,16 @@ export const VasseurViewMessage = UiSchema.TaggedEnum({
   ClickedBigMapPreset: { presetId: Schema.String },
   SelectedBigMapPlace: { placeId: Schema.String },
   ClickedPlaceCard: { placeId: Schema.String },
+  ClickedDocCard: { docIdx: Schema.Number },
   ClickedToggleFullscreen: {},
   PressedEscape: {}
+})
+
+export const VasseurViewEvents = UiSchema.TaggedEnum({
+  RequestedOpenVasseurDoc: {
+    docIdx: Schema.Number,
+    docList: Schema.Array(Schema.Number)
+  }
 })
 
 const VasseurViewDef = Html.component({
@@ -96,7 +106,8 @@ const VasseurViewDef = Html.component({
     viewSeq: Schema.Number,
     isFullscreen: Schema.Boolean
   }),
-  message: VasseurViewMessage
+  message: VasseurViewMessage,
+  events: VasseurViewEvents
 })
 
 const categoryColor = (cat: VasseurPlace["category"]): string => {
@@ -548,6 +559,13 @@ export const VasseurView = VasseurViewDef.make({
             viewSeq: (n) => n + 1
           })
         : $.model,
+    ClickedDocCard: ($, { docIdx }) =>
+      $.emit(
+        VasseurViewEvents.RequestedOpenVasseurDoc({
+          docIdx,
+          docList: VASSEUR_DOCS.map((d) => d.idx)
+        })
+      ),
     ClickedToggleFullscreen: ($) => {
       const next = !$.model.isFullscreen
       return $.evolve({ isFullscreen: next }).run(
@@ -1131,7 +1149,104 @@ export const VasseurView = VasseurViewDef.make({
           )
         ),
 
-      // SECTION 3 — DOSSIERS DE SYNTHÈSE & SOURCES
+      // SECTION 3 — DOCUMENTS ORIGINAUX À LIRE (8 ACTES AD80 + SOURCES EN LIGNE)
+      h.section
+        .class("wrap", "docs-section", "vasseur-docs-section")
+        .attrs({
+          id: "vasseur-docs",
+          "aria-labelledby": "vasseur-docs-titre"
+        })
+        .children(
+          h.div.class("view-intro").children(
+            h.div.class("kicker").children(
+              "Archives départementales de la Somme (AD80) · 1851–1945"
+            ),
+            h.h2.attrs({ id: "vasseur-docs-titre" }).children(
+              "Documents originaux à lire (8 actes)"
+            ),
+            h.p.class("sub").children(
+              "Cliquer n'importe quelle vue ouvre la salle de lecture plein écran avec zoom jusqu'à 225 %, repères exacts sur la page et lien vers la cote aux AD Somme."
+            )
+          ),
+          h.div.class("docs-grid").children(
+            ...VASSEUR_DOCS.map((doc) =>
+              h.article.class("doc-card").children(
+                h.button
+                  .class("doc-card-media")
+                  .attrs({
+                    type: "button",
+                    "aria-label": `Ouvrir et zoomer : ${doc.titreCourt}`
+                  })
+                  .on(
+                    "click",
+                    VasseurViewMessage.ClickedDocCard({ docIdx: doc.idx })
+                  )
+                  .children(
+                    h.img.attrs({
+                      src: doc.thumb,
+                      alt: doc.alt,
+                      loading: "lazy",
+                      decoding: "async"
+                    }),
+                    h.span.class("doc-card-zoom-hint").children("Lire / zoomer")
+                  ),
+                h.div.class("doc-card-body").children(
+                  h.div.class("doc-card-meta").children(
+                    h.span.class("doc-card-title").children(doc.titreCourt)
+                  ),
+                  h.div.class("doc-card-cote-row").children(
+                    h.code.children(doc.cote),
+                    Badge(h, "acte", "Lu sur acte")
+                  ),
+                  h.p.class("doc-card-cap").children(RichText(h, doc.legende)),
+                  h.div.class("doc-card-actions").children(
+                    h.button
+                      .class("btn-link", "btn-sm")
+                      .attrs({ type: "button" })
+                      .on(
+                        "click",
+                        VasseurViewMessage.ClickedDocCard({ docIdx: doc.idx })
+                      )
+                      .children("Ouvrir en grand"),
+                    h.a
+                      .class("doc-ext-link")
+                      .attrs({
+                        href: doc.lien,
+                        target: "_blank",
+                        rel: "noopener noreferrer"
+                      })
+                      .children("Source AD80 ↗")
+                  )
+                )
+              )
+            )
+          ),
+          h.div.class("vasseur-online-block").children(
+            h.h3.class("vasseur-online-title").children(
+              "Sources officielles consultables en ligne (Artois & Roussillon)"
+            ),
+            h.div.class("vasseur-online-grid").children(
+              ...VASSEUR_ONLINE_SOURCES.map((src) =>
+                h.a
+                  .class("vasseur-online-card")
+                  .attrs({
+                    href: src.href,
+                    target: "_blank",
+                    rel: "noopener noreferrer"
+                  })
+                  .children(
+                    h.div.class("vasseur-online-head").children(
+                      h.span.class("vasseur-online-label").children(src.label),
+                      h.code.children(src.cote)
+                    ),
+                    h.p.class("vasseur-online-desc").children(src.desc)
+                  )
+              )
+            )
+          )
+        ),
+
+      // SECTION 4 — DOSSIERS DE SYNTHÈSE & SOURCES
       h.section
         .class("wrap", "vasseur-dossiers-section")
         .attrs({ "aria-labelledby": "vasseur-dossiers-titre" })

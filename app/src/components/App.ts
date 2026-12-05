@@ -4,7 +4,11 @@ import { Effect, Schema } from "effect"
 import type { MapLayerId } from "../data/types.ts"
 import { DocumentsGallery } from "./DocumentsGallery.ts"
 import { InquiriesView } from "./InquiriesView.ts"
-import { Lightbox, LightboxMode } from "./Lightbox.ts"
+import {
+  Lightbox,
+  LightboxCollection,
+  LightboxMode
+} from "./Lightbox.ts"
 import { MapLayerIdSchema, TerritoryView } from "./TerritoryView.ts"
 import { TreeExplorer } from "./TreeExplorer.ts"
 import { VasseurView } from "./VasseurView.ts"
@@ -89,6 +93,7 @@ export const AppMessage = UiSchema.TaggedEnum({
     layerId: MapLayerIdSchema
   },
   OpenedDocLightbox: {
+    collection: LightboxCollection,
     docIdx: Schema.Number,
     docList: Schema.Array(Schema.Number)
   },
@@ -130,6 +135,7 @@ const VASSEUR_ANCHORS: ReadonlyArray<{
 }> = [
   { id: "vasseur-arbre-titre", label: "Arbre (1550–2021)", shortLabel: "Arbre" },
   { id: "vasseur-carte", label: "Carte des maisons (17)", shortLabel: "Maisons" },
+  { id: "vasseur-docs", label: "Originaux à lire (8)", shortLabel: "Originaux (8)" },
   { id: "vasseur-dossiers-titre", label: "Dossiers & sources", shortLabel: "Dossiers" }
 ]
 
@@ -173,15 +179,20 @@ export const App = AppDef.make({
           Command.asNoop
         )
       ),
-    OpenedDocLightbox: ($, { docIdx, docList }) =>
+    OpenedDocLightbox: ($, { collection, docIdx, docList }) =>
       $.evolve({
-        lightbox: { kind: "doc" as const, docIdx, docList }
+        lightbox: { kind: "doc" as const, collection, docIdx, docList }
       }).run(LockBodyScroll.make({ locked: true }).pipe(Command.asNoop)),
     ChangedLightboxDoc: ($, { docIdx }) => {
       const lb = $.model.lightbox
       if (lb === null) return $.model
       return $.evolve({
-        lightbox: { kind: "doc" as const, docIdx, docList: lb.docList }
+        lightbox: {
+          kind: "doc" as const,
+          collection: lb.collection,
+          docIdx,
+          docList: lb.docList
+        }
       })
     },
     ClosedLightbox: ($) =>
@@ -315,7 +326,11 @@ export const App = AppDef.make({
               SelectedPerson: ({ personId }) =>
                 AppMessage.SelectedTreePerson({ personId }),
               RequestedOpenDoc: ({ docIdx, docList }) =>
-                AppMessage.OpenedDocLightbox({ docIdx, docList }),
+                AppMessage.OpenedDocLightbox({
+                  collection: "dussarps",
+                  docIdx,
+                  docList
+                }),
               RequestedOpenDocumentsTab: () =>
                 AppMessage.ClickedTab({ tab: "documents" }),
               RequestedOpenTerritoryPlace: ({ placeId, layerId }) =>
@@ -326,7 +341,11 @@ export const App = AppDef.make({
           DocumentsGallery(h, {
             onEmit: {
               RequestedOpenDoc: ({ docIdx, docList }) =>
-                AppMessage.OpenedDocLightbox({ docIdx, docList })
+                AppMessage.OpenedDocLightbox({
+                  collection: "dussarps",
+                  docIdx,
+                  docList
+                })
             }
           }),
         model.tab === "territoire" &&
@@ -340,17 +359,35 @@ export const App = AppDef.make({
               RequestedJumpPerson: ({ personId }) =>
                 AppMessage.JumpedTerritoryPerson({ personId }),
               RequestedOpenDoc: ({ docIdx, docList }) =>
-                AppMessage.OpenedDocLightbox({ docIdx, docList })
+                AppMessage.OpenedDocLightbox({
+                  collection: "dussarps",
+                  docIdx,
+                  docList
+                })
             }
           }),
         model.tab === "enquetes" &&
           InquiriesView(h, {
             onEmit: {
               RequestedOpenDoc: ({ docIdx, docList }) =>
-                AppMessage.OpenedDocLightbox({ docIdx, docList })
+                AppMessage.OpenedDocLightbox({
+                  collection: "dussarps",
+                  docIdx,
+                  docList
+                })
             }
           }),
-        model.tab === "vasseur" && VasseurView(h, {})
+        model.tab === "vasseur" &&
+          VasseurView(h, {
+            onEmit: {
+              RequestedOpenVasseurDoc: ({ docIdx, docList }) =>
+                AppMessage.OpenedDocLightbox({
+                  collection: "vasseur",
+                  docIdx,
+                  docList
+                })
+            }
+          })
       ),
       model.tab !== "enquetes" &&
         h.footer.class("wrap", "compact-footer").children(
