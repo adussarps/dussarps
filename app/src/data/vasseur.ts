@@ -453,13 +453,13 @@ export const VASSEUR_PERSONS: Readonly<Record<string, VasseurPerson>> = {
         s: "acte"
       },
       {
-        k: "Pères Blancs & Sainte-Anne de Jérusalem",
-        v: "Ordonné prêtre à Carthage (1953), missionnaire en Haute-Volta (Nasso, Tionkuy, Bobo-Dioulasso), élu <b>7ᵉ Supérieur général des Missionnaires d'Afrique</b> à Rome (1974–1980). Après la fermeture du séminaire melkite de <b>Sainte-Anne de Jérusalem</b> consécutive à la guerre des Six-Jours (1967), il décide avec son conseil de rouvrir cette vaste maison du domaine français pour des sessions bibliques et retraites ignaciennes ouvertes à toute la Société (1re session en oct. 1976 — la grande retraite devant toutefois se replier à la Villa Cavalletti faute de chauffage central installé !).",
+        k: "Pères Blancs, vocations africaines & Sainte-Anne de Jérusalem",
+        v: "Ordonné prêtre à Carthage (1953), licencié en philosophie à Strasbourg, missionnaire en Haute-Volta (Nasso, Toma où il apprend la langue samo, Tionkuy, Bobo-Dioulasso). Élu à 46 ans <b>7ᵉ Supérieur général</b> à Rome (1974–1980) à la tête de <b>3 400 missionnaires</b> : il lance l'accueil des <b>vocations africaines</b> dans la Société et rouvre <b>Sainte-Anne de Jérusalem</b> (fermée comme séminaire melkite après la guerre des Six-Jours en 1967) pour des sessions bibliques et retraites ignaciennes encore actives aujourd'hui (1re session oct. 1976 ; il y revient lui-même comme participant en mars 1997).",
         s: "officiel"
       },
       {
-        k: "Dernières années",
-        v: "Curé à Fréjus (1988–1996), conseiller provincial, résident à Bry-sur-Marne puis à la maison Lavigerie de Billère (2015–2021) ; décédé le 25 mars 2021 à 93 ans (acte n° 55).",
+        k: "Fréjus, Paris, Lourdes & Billère",
+        v: "Curé de la Gabelle à Fréjus (1988–1996, en milieu musulman — il refuse la proposition de l'évêque de Toulon de devenir son Vicaire général et Supérieur du Grand séminaire : <i>« ce n'est pas la place d'un Père Blanc »</i>), puis Paris (Bagneux, Montrouge, rue Friant), Bry-sur-Marne et Maison Lavigerie de Billère (2015–2021) où il reste actif jusqu'à 93 ans (confessionnaux de Lourdes, dossiers méticuleusement classés, obsèques organisées en lien avec sa nièce à Pau).",
         s: "officiel"
       }
     ],
@@ -678,7 +678,7 @@ export const VASSEUR_PERSONS: Readonly<Record<string, VasseurPerson>> = {
       },
       {
         k: "Foyer & six enfants",
-        v: "Domicilié au 9 rue des Capucins à Abbeville (1906, 1926, 1936). Père de Marie-Thérèse (carmélite), Élisabeth, <b>Pierre</b> (engagé volontaire à 18 ans en 1915, gazé au Bois de Cumières à Verdun en août 1917, Croix de guerre — et domicilié à Dax en 1922, <code>AD80 1R1103</code>), Jean (prêtre, aumônier militaire), Dr Antoine et Agnès (carmélite).",
+        v: "Domicilié au 9 rue des Capucins à Abbeville (1906, 1926, 1936). Père de Marie-Thérèse (carmélite), Élisabeth, <b>Pierre</b> (engagé volontaire à 18 ans en 1915, gazé à Verdun en août 1917, Croix de guerre, domicilié à Dax en 1922, <code>AD80 1R1103</code>), <b>Abbé Jean</b> (artilleur cité au feu en Belgique en oct. 1918, Croix de guerre, prêtre, professeur à Amiens puis aumônier militaire en nov. 1939, <code>AD80 1R1132</code>), Dr Antoine et Agnès (carmélite).",
         s: "acte"
       }
     ],
@@ -1694,6 +1694,19 @@ export const VASSEUR_DOCS: ReadonlyArray<DocEntry> = [
   },
   {
     idx: 3,
+    src: "assets/vasseur-1918-matricule-jean.jpg",
+    thumb: "assets/vasseur-1918-matricule-jean.jpg",
+    groupe: "riviere",
+    titreCourt: "Fiche matricule Abbé Jean Vasseur (Belgique 1918 · Aumônier 1939)",
+    alt: "Registre matricule militaire de Jean Paul Antoine Vasseur, né en 1898 à Abbeville : Croix de guerre en Belgique octobre 1918, prêtre et aumônier militaire en 1939",
+    cote: "AD80 1R1132 · mat. 87 (vue 2)",
+    legende:
+      "<b>Abbé Jean Vasseur (né le 14 juin 1898 à Abbeville, frère aîné du Dr Antoine)</b>, étudiant ès lettres puis séminariste à Issy-les-Moulineaux, vicaire à Péronne et professeur ecclésiastique à Amiens. <b>Encadré bas (Citations)</b> : <i>« Canonnier servant qui s'est distingué par son mérite et sa belle attitude au feu pendant la campagne de Belgique en automne 1918, notamment aux combats des 6, 13 et 14 octobre 1918 — Croix de guerre avec étoile de bronze. »</i> Rappelé le 26 août 1939 et nommé <b>aumônier militaire</b> (15 nov. 1939, vue 1).",
+    lien: "https://archives.somme.fr/ark:/58483/hbwld1z4kq70",
+    note: "Les deux frères aînés du Dr Antoine (Pierre et Jean) ont tous deux reçu la Croix de guerre 1914–1918 dans l'artillerie."
+  },
+  {
+    idx: 4,
     src: "assets/vasseur-1906-capucins.jpg",
     thumb: "assets/vasseur-1906-capucins.jpg",
     groupe: "riviere",
@@ -1706,7 +1719,7 @@ export const VASSEUR_DOCS: ReadonlyArray<DocEntry> = [
     note: "La page suivante (vue 26, p. 50–51, également lisible ci-dessous) recense la suite exacte du ménage (Héloïse Cavel née Lematte et les deux domestiques) ainsi qu'Elmire Vasseur au Carmel en face."
   },
   {
-    idx: 4,
+    idx: 5,
     src: "assets/vasseur-1906-capucins-p50.jpg",
     thumb: "assets/vasseur-1906-capucins-p50.jpg",
     groupe: "riviere",
@@ -1719,7 +1732,7 @@ export const VASSEUR_DOCS: ReadonlyArray<DocEntry> = [
     note: "Complète la preuve directe des 13 occupants du 9 rue des Capucins et de la présence d'Elmire Vasseur au Carmel (n° 18, aujourd'hui 34–36 rue des Capucins)."
   },
   {
-    idx: 5,
+    idx: 6,
     src: "assets/vasseur-1896-capucins-14.jpg",
     thumb: "assets/vasseur-1896-capucins-14.jpg",
     groupe: "riviere",
@@ -1732,7 +1745,7 @@ export const VASSEUR_DOCS: ReadonlyArray<DocEntry> = [
     note: "Prouve qu'Elmire Lombart était déjà veuve d'Augustin Vasseur et installée à Abbeville en 1896."
   },
   {
-    idx: 6,
+    idx: 7,
     src: "assets/vasseur-1945-electorale.jpg",
     thumb: "assets/vasseur-1945-electorale.jpg",
     groupe: "riviere",
@@ -1745,7 +1758,7 @@ export const VASSEUR_DOCS: ReadonlyArray<DocEntry> = [
     note: "Première liste électorale incluant les femmes (ordonnance d'avril 1944)."
   },
   {
-    idx: 7,
+    idx: 8,
     src: "assets/vasseur-1892-mariage-soyecourt.jpg",
     thumb: "assets/vasseur-1892-mariage-soyecourt.jpg",
     groupe: "tilh",
@@ -1758,7 +1771,7 @@ export const VASSEUR_DOCS: ReadonlyArray<DocEntry> = [
     note: "Le village de Soyécourt ayant été rasé en 1916 lors de la bataille de la Somme, cette table décennale est le témoin direct conservé de l'acte civil disparu."
   },
   {
-    idx: 8,
+    idx: 9,
     src: "assets/vasseur-1866-bapteme-gabrielle.jpg",
     thumb: "assets/vasseur-1866-bapteme-gabrielle.jpg",
     groupe: "tilh",
@@ -1771,7 +1784,7 @@ export const VASSEUR_DOCS: ReadonlyArray<DocEntry> = [
     note: "Permet de rectifier le mois de naissance (septembre 1866, et non novembre)."
   },
   {
-    idx: 9,
+    idx: 10,
     src: "assets/vasseur-1865-mariage-cavel-lematte.jpg",
     thumb: "assets/vasseur-1865-mariage-cavel-lematte.jpg",
     groupe: "tilh",
@@ -1784,7 +1797,7 @@ export const VASSEUR_DOCS: ReadonlyArray<DocEntry> = [
     note: "Cet acte unique relie d'un coup trois générations de notables ruraux du Santerre (G4 et G5)."
   },
   {
-    idx: 10,
+    idx: 11,
     src: "assets/vasseur-1851-soyecourt-lematte-lamy.jpg",
     thumb: "assets/vasseur-1851-soyecourt-lematte-lamy.jpg",
     groupe: "tilh",
@@ -1840,6 +1853,12 @@ export const VASSEUR_ONLINE_SOURCES: ReadonlyArray<VasseurOnlineSource> = [
     cote: "BnF cb36938304h & cb326665629",
     desc: "Deux doctorats en gynécologie à 33 ans d'écart : « Kystes du canal de Nuck » (Lille, 1894) et « Amputations spontanées de la trompe et du pédicule ovarien » (Paris, 1927).",
     href: "https://catalogue.bnf.fr/ark:/12148/cb36938304h"
+  },
+  {
+    label: "Biographie officielle du P. Jean-Marie Vasseur (PDF, 4 pages)",
+    cote: "peresblancs.org · P. F. Richard",
+    desc: "Récit complet par le 11ᵉ Supérieur général : 3 400 membres en 1974, accueil des vocations africaines, Sainte-Anne de Jérusalem, Fréjus (refus d'être Vicaire général) et Billère.",
+    href: "https://www.peresblancs.org/Biographie_du_Pere_Jean_Marie_Vasseur.pdf"
   },
   {
     label: "Pères Blancs — Réouverture de Sainte-Anne de Jérusalem (1974–1976)",

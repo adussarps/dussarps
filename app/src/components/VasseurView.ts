@@ -1162,7 +1162,7 @@ export const VasseurView = VasseurViewDef.make({
               "Archives départementales de la Somme (AD80) · 1851–1945"
             ),
             h.h2.attrs({ id: "vasseur-docs-titre" }).children(
-              "Documents originaux à lire (11 actes)"
+              "Documents originaux à lire (12 actes)"
             ),
             h.p.class("sub").children(
               "Cliquer n'importe quelle vue ouvre la salle de lecture plein écran avec zoom jusqu'à 225 %, repères exacts sur la page et lien vers la cote aux AD Somme."
