@@ -69,7 +69,7 @@ export const VASSEUR_LINEAGE_FILTERS: ReadonlyArray<{
   readonly key: VasseurLineageKey
   readonly label: string
 }> = [
-  { key: "all", label: "Tout l'arbre (21)" },
+  { key: "all", label: "Tout l'arbre (22)" },
   { key: "vasseur", label: "Vasseur · Lombart (Artois)" },
   { key: "cavel", label: "Cavel · Lematte (Santerre)" },
   { key: "charles", label: "Charles · Richard (Aire)" },
@@ -420,7 +420,7 @@ export const VASSEUR_PERSONS: Readonly<Record<string, VasseurPerson>> = {
       },
       {
         k: "Alliance Roussillon",
-        v: "Époux d'une fille du Capitaine Michel Louis Augustin Sèdes (1911–1981, Pia / Laroque-des-Albères) ; patronyme composé <i>Vasseur-Sèdes</i> dans l'avis de <i>L'Indépendant</i> (09/01/2018).",
+        v: "Époux de <b>Michèle Sèdes</b>, fille du Capitaine Michel Louis Augustin Sèdes (1911–1981, Pia / Laroque-des-Albères) ; nommée <i>Michèle VASSEUR-SÈDES</i> dans l'avis de <i>L'Indépendant</i> (09/01/2018).",
         s: "officiel"
       },
       {
@@ -498,6 +498,33 @@ export const VASSEUR_PERSONS: Readonly<Record<string, VasseurPerson>> = {
     missing: "Actes de naissance d'Abbeville > 1928 non encore communicables en ligne (< 100 ans).",
     places: [
       { placeId: "abbeville-hotel-dieu-32", label: "32 rue de l'Hôtel-Dieu", detail: "tous recensés en mars 1936" }
+    ],
+    hasTrajectory: false
+  },
+  "michele-sedes": {
+    id: "michele-sedes",
+    gen: "Génération 1 · Épouse de Jacques Vasseur (branche Sèdes)",
+    status: "officiel",
+    lineage: "sedes",
+    name: "Michèle Sèdes (épouse Vasseur)",
+    dates: "Alliance Vasseur × Sèdes · Roussillon (66)",
+    rows: [
+      {
+        k: "Union",
+        v: "Épouse de <b>Jacques René Paul Marie Joseph Vasseur</b> (1933–2018) ; nommée <i>Michèle VASSEUR-SÈDES</i> dans l'avis de décès paru dans <i>L'Indépendant</i> le 9 janvier 2018.",
+        s: "officiel"
+      },
+      {
+        k: "Filiation Sèdes",
+        v: "Fille du <b>Capitaine Michel Louis Augustin Sèdes</b> (1911 Pia – 1981 Laroque-des-Albères), Chevalier de la Légion d'honneur (décret du 30 octobre 1963) — ouvrant droit aux Maisons d'éducation de la Légion d'honneur pour ses descendantes.",
+        s: "officiel"
+      }
+    ],
+    note: "Par respect de la vie privée, aucune date de naissance ni coordonnée personnelle n'est publiée sur cette fiche. Le patronyme de sa mère sera relevé sur l'acte de décès 1981 de Michel Sèdes à Laroque-des-Albères.",
+    missing: "Demander en mairie l'acte de décès n° 29 de Michel Sèdes (Laroque-des-Albères, 20/12/1981) pour identifier sa mère (épouse de Michel Sèdes) et ses grands-parents maternels.",
+    places: [
+      { placeId: "laroque-des-alberes", label: "Laroque-des-Albères", detail: "foyer paternel Cap. Michel Sèdes" },
+      { placeId: "sorede-ceret", label: "Sorède · Céret", detail: "Roussillon (Albères)" }
     ],
     hasTrajectory: false
   },
@@ -1488,51 +1515,68 @@ export const VASSEUR_TREE_NODES: ReadonlyArray<TreeNodeGeom> = [
     id: "jean-marie-1928",
     ariaLabel: "Père Jean-Marie Vasseur (1928–2021), 7e Supérieur général des Pères Blancs, G1",
     boxClass: "box",
-    x: 152,
+    x: 60,
     y: 942,
-    width: 246,
+    width: 230,
     height: 76,
     dotClass: "dot-acte",
-    dotCx: 388,
+    dotCx: 280,
     dotCy: 952,
     texts: [
-      { cls: "name", x: 275, y: 968, text: "P. Jean-Marie Vasseur" },
-      { cls: "meta", x: 275, y: 987, text: "1928 Abbeville – 2021 Billère" },
-      { cls: "meta", x: 275, y: 1004, text: "7ᵉ Supérieur gén. Pères Blancs (Rome)" }
-    ]
-  },
-  {
-    id: "jacques-1933",
-    ariaLabel: "Jacques René Paul Marie Joseph Vasseur (1933–2018), époux Sèdes, G1",
-    boxClass: "box",
-    x: 438,
-    y: 942,
-    width: 256,
-    height: 76,
-    dotClass: "dot-acte",
-    dotCx: 684,
-    dotCy: 952,
-    texts: [
-      { cls: "name", x: 566, y: 968, text: "Jacques Vasseur" },
-      { cls: "meta", x: 566, y: 987, text: "26/10/1933 Abbeville – 06/01/2018 Céret" },
-      { cls: "meta", x: 566, y: 1004, text: "Prouvé 1936 · alliance Sèdes (66)" }
+      { cls: "name", x: 175, y: 968, text: "P. Jean-Marie Vasseur" },
+      { cls: "meta", x: 175, y: 987, text: "1928 Abbeville – 2021 Billère" },
+      { cls: "meta", x: 175, y: 1004, text: "7ᵉ Supérieur gén. Pères Blancs" }
     ]
   },
   {
     id: "fratrie-1936",
     ariaLabel: "Fratrie prouvée en 1936 : Bernard, Thérèse, Hubert et François Vasseur, G1",
     boxClass: "box",
-    x: 734,
+    x: 312,
     y: 942,
-    width: 220,
+    width: 214,
     height: 76,
     dotClass: "dot-acte",
-    dotCx: 944,
+    dotCx: 516,
     dotCy: 952,
     texts: [
-      { cls: "name-sub", x: 844, y: 968, text: "Fratrie prouvée (1936)" },
-      { cls: "meta", x: 844, y: 987, text: "Bernard 1929 · Thérèse 1930" },
-      { cls: "meta", x: 844, y: 1004, text: "Hubert 1931 · François 1935" }
+      { cls: "name-sub", x: 419, y: 968, text: "Fratrie prouvée (1936)" },
+      { cls: "meta", x: 419, y: 987, text: "Bernard 1929 · Thérèse 1930" },
+      { cls: "meta", x: 419, y: 1004, text: "Hubert 1931 · François 1935" }
+    ]
+  },
+  {
+    id: "jacques-1933",
+    ariaLabel: "Jacques René Paul Marie Joseph Vasseur (1933–2018), époux Michèle Sèdes, G1",
+    boxClass: "box",
+    x: 548,
+    y: 942,
+    width: 244,
+    height: 76,
+    dotClass: "dot-acte",
+    dotCx: 782,
+    dotCy: 952,
+    texts: [
+      { cls: "name", x: 670, y: 968, text: "Jacques Vasseur" },
+      { cls: "meta", x: 670, y: 987, text: "26/10/1933 Abbeville – 06/01/2018 Céret" },
+      { cls: "meta", x: 670, y: 1004, text: "Prouvé 1936 · époux Michèle Sèdes" }
+    ]
+  },
+  {
+    id: "michele-sedes",
+    ariaLabel: "Michèle Sèdes, épouse de Jacques Vasseur, fille du Capitaine Michel Sèdes, G1",
+    boxClass: "box-sedes",
+    x: 842,
+    y: 942,
+    width: 240,
+    height: 76,
+    dotClass: "dot-sedes",
+    dotCx: 1072,
+    dotCy: 952,
+    texts: [
+      { cls: "name", x: 962, y: 968, text: "Michèle Sèdes" },
+      { cls: "meta", x: 962, y: 987, text: "Épouse de Jacques Vasseur" },
+      { cls: "meta", x: 962, y: 1004, text: "Fille du Cap. Michel Sèdes (66)" }
     ]
   }
 ]
@@ -1566,16 +1610,17 @@ export const VASSEUR_TREE_PATHS: ReadonlyArray<{
   // G3 Auguste × Gabrielle → G2 Antoine
   { cls: "link", d: "M414 742 H530" },
   { cls: "link", d: "M472 742 V802 H448 V822" },
-  // G2 Antoine × Marie-Suzanne → G1 (Jean-Marie, Jacques, fratrie)
+  // G2 Antoine × Marie-Suzanne → G1 (Jean-Marie, fratrie, Jacques)
   { cls: "link", d: "M570 859 H610" },
   { cls: "link", d: "M590 859 V916" },
-  { cls: "link", d: "M275 916 H844" },
-  { cls: "link", d: "M275 916 V942" },
-  { cls: "link", d: "M566 916 V942" },
-  { cls: "link", d: "M844 916 V942" },
-  // Branche Sèdes (Pia → Cap. Michel → alliance Jacques Vasseur, passe proprement sous la fratrie)
+  { cls: "link", d: "M175 916 H670" },
+  { cls: "link", d: "M175 916 V942" },
+  { cls: "link", d: "M419 916 V942" },
+  { cls: "link", d: "M670 916 V942" },
+  // Branche Sèdes (Pia → Cap. Michel → Michèle Sèdes × Jacques Vasseur)
   { cls: "link-d", d: "M1082 662 V822" },
-  { cls: "link-sedes", d: "M1069 896 V1032 H566 V1018" }
+  { cls: "link-sedes", d: "M1069 896 V916 H962 V942" },
+  { cls: "link-sedes", d: "M792 980 H842" }
 ]
 
 export const VASSEUR_UNION_TAGS: ReadonlyArray<{
@@ -1585,7 +1630,8 @@ export const VASSEUR_UNION_TAGS: ReadonlyArray<{
 }> = [
   { x: 292, y: 619 },
   { x: 472, y: 734 },
-  { x: 590, y: 851 }
+  { x: 590, y: 851 },
+  { x: 817, y: 972 }
 ]
 
 export const VASSEUR_DOSSIERS: ReadonlyArray<VasseurDossierCard> = [

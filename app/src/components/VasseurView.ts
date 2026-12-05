@@ -654,7 +654,7 @@ export const VasseurView = VasseurViewDef.make({
         h.div.class("name-note", "vasseur-note").children(
           h.p.children(
             h.b.children("Code de preuve & vie privée — "),
-            "Comme pour la branche Dussarps, aucune personne vivante n'est nommée. Les actes de la Somme (Abbeville et Soyécourt) sont lus sur originaux ",
+            "Aucune donnée privée (date de naissance, adresse personnelle ou descendance vivante) n'est publiée ; seul le nom de Michèle Sèdes, déjà publié dans l'avis de décès de Jacques Vasseur (2018), figure pour matérialiser l'union Vasseur × Sèdes. Les actes de la Somme (Abbeville et Soyécourt) sont lus sur originaux ",
             h.b.children("[Lu sur acte]"),
             " ; les portails AD62 (Pas-de-Calais) et AD66 (Pyrénées-Orientales) étant en maintenance HTTP 503 lors de l'enquête, la remontée artésienne 1550–1861 est balisée ",
             h.b.children("[Indexé]"),
