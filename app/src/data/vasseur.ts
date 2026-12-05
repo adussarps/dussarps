@@ -513,7 +513,7 @@ export const VASSEUR_PERSONS: Readonly<Record<string, VasseurPerson>> = {
       {
         k: "Union",
         v: "Épouse de <b>Jacques René Paul Marie Joseph Vasseur</b> (1933–2018) ; nommée <i>Michèle VASSEUR-SÈDES</i> dans l'avis de décès paru dans <i>L'Indépendant</i> le 9 janvier 2018.",
-        s: "officiel"
+        s: "presse"
       },
       {
         k: "Profession & transmission artistique",
@@ -662,9 +662,14 @@ export const VASSEUR_PERSONS: Readonly<Record<string, VasseurPerson>> = {
     dates: "21 avril 1864, Saint-Pol-sur-Ternoise (62) — 30 novembre 1939, Abbeville",
     rows: [
       {
-        k: "Formation & médecine",
-        v: "Études à l'hôpital d'Arras, officier de santé à Saint-Pol, puis thèse de doctorat en médecine à Lille (1894–1895, BnF <code>13470817</code>). Surnommé « Papato », réputé le premier à posséder une voiture à Abbeville.",
+        k: "Doctorat en médecine (BnF)",
+        v: "Thèse de doctorat en médecine soutenue à la Faculté de Lille (1894–1895, notice BnF <code>13470817</code>) ; recensé « Docteur en médecine » au 9 rue des Capucins à Abbeville (AD80 <code>6M1/6</code>, <code>6M1/9</code>, <code>6M1/11</code>).",
         s: "officiel"
+      },
+      {
+        k: "Notes biographiques familiales",
+        v: "Études à l'hôpital d'Arras, officier de santé à Saint-Pol, surnommé « Papato » et réputé le premier à posséder une voiture à Abbeville — souvenirs rapportés sur l'arbre du descendant direct François Guerquin (<code>gw.geneanet.org/bfguer</code>, non vérifiés sur acte).",
+        s: "indexe"
       },
       {
         k: "Mariage Soyécourt 1892",
