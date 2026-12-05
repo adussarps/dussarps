@@ -152,7 +152,7 @@ export const VASSEUR_PLACES: ReadonlyArray<VasseurPlace> = [
     period: "1906–1939",
     status: "acte",
     summary:
-      "Maison familiale du Dr Auguste Vasseur (1864–1939) et de Marie Firmine Gabrielle Cavel (1866–1943), décrite dans la mémoire familiale comme un ancien relais de diligence. En 1906, treize personnes y cohabitent : le couple, leurs six enfants (dont Antoine, futur médecin), la mère du docteur (Elmire Lombart, 1837), sa sœur Marie, sa belle-mère Héloïse Cavel née Lematte (1840) et deux domestiques.",
+      "Maison familiale du Dr Auguste Vasseur (1864–1939) et de Marie Firmine Gabrielle Cavel (1866–1943) ; les notes familiales publiées par un descendant direct (François Guerquin, gw.geneanet.org/bfguer) l'évoquent comme un ancien relais de diligence (souvenir familial non vérifié sur acte notarié). Sur les deux pages du recensement original de 1906 (AD80 6M1/6, vues 25–26, lisibles ci-dessous), treize personnes y cohabitent : le couple, leurs six enfants (dont Antoine, futur médecin), la mère du docteur (Elmire Lombart, 1837), sa sœur Marie, sa belle-mère Héloïse Cavel née Lematte (1840) et deux domestiques (Alice Cottin et Léonie Ledieu).",
     cotes: "AD80 6M1/6 (1906, p. 49–50), 6M1/9 (1926, p. 41), 6M1/11 (1936 Nord, p. 39)"
   },
   {
@@ -184,7 +184,7 @@ export const VASSEUR_PLACES: ReadonlyArray<VasseurPlace> = [
     period: "1896–1945",
     status: "acte",
     summary:
-      "Monastère du Carmel d'Abbeville, situé juste en face de la maison familiale du n° 9. Trois religieuses de la famille y sont recensées : la grand-tante Elmire Vasseur (1862–1932), carmélite dès 1896 puis prieure (« chef ») en 1926 et 1931, et ses deux nièces Marie-Thérèse Vasseur (1895–1976) et Agnès Vasseur (1902–1961), encore inscrites sur la liste électorale de 1945.",
+      "Monastère du Carmel d'Abbeville (numéroté 18 rue des Capucins dans les recensements 1896–1945 ; renuméroté aujourd'hui 34–36 rue des Capucins, inscrit aux Monuments historiques en 2021 et ouvert à la visite), juste en face de la maison familiale. Trois religieuses de la famille y sont recensées sur les originaux : la grand-tante Elmire Vasseur (1862–1932), carmélite dès 1896 puis prieure (« chef ») en 1926 et 1931, et ses deux nièces Marie-Thérèse Vasseur (1895–1976) et Agnès Vasseur (1902–1961), encore inscrites sur la liste électorale de 1945.",
     cotes: "AD80 6M1/5, 6M1/9 (p. 42), 6M1/10 (p. 40), 6M1/11 (p. 40), 972W1 (1945, n° 6187 & 6196)"
   },
   {
@@ -1680,10 +1680,36 @@ export const VASSEUR_DOCS: ReadonlyArray<DocEntry> = [
     legende:
       "<b>Bas de page droite (p. 49), n° 9 rue des Capucins</b> : <i>Vasseur Auguste (1864, St-Pol, Docteur en médecine)</i>, <i>Gabrielle (1866, Soyécourt)</i>, leurs six enfants (<i>Marie-Thérèse 1895</i>, <i>Élisabeth 1896</i>, <i>Pierre 1897</i>, <i>Jean 1898</i>, <i>Antoine 1900</i>, <i>Agnès 1902</i>), la mère <i>Elmire [Lombart] (1837, St-Pol)</i> et sa sœur <i>Marie (1866, St-Pol)</i>.",
     lien: "https://archives.somme.fr/ark:/58483/25zm6l0xwhdq",
-    note: "La suite du foyer (p. 50) recense également sa belle-mère Héloïse Cavel née Lematte (1840) et deux domestiques : treize personnes sous le même toit."
+    note: "La page suivante (vue 26, p. 50–51, également lisible ci-dessous) recense la suite exacte du ménage (Héloïse Cavel née Lematte et les deux domestiques) ainsi qu'Elmire Vasseur au Carmel en face."
   },
   {
     idx: 3,
+    src: "assets/vasseur-1906-capucins-p50.jpg",
+    thumb: "assets/vasseur-1906-capucins-p50.jpg",
+    groupe: "riviere",
+    titreCourt: "Recensement 1906 suite (p. 50) & Carmel (18 Capucins)",
+    alt: "Recensement d'Abbeville 1906, pages 50 et 51 : suite du foyer Dr Auguste Vasseur (Héloïse Cavel et 2 domestiques) et Carmel d'Abbeville avec Elmire Vasseur",
+    cote: "AD80 6M1/6 · vue 26 (p. 50–51)",
+    legende:
+      "<b>Haut de page gauche (p. 50, lignes 35–37)</b> : suite exacte du 9 rue des Capucins avec <i>Cavel Héloïse (1840, Soyécourt, belle-mère)</i> et les deux domestiques <i>Alice Cottin (1884)</i> et <i>Léonie Ledieu (1881)</i>. <b>Page droite (p. 51, n° 18 rue des Capucins, ligne 73)</b> : <i>Vasseur Elmire (1862, St-Pol, religieuse Carmélite)</i> au Carmel d'Abbeville.",
+    lien: "https://archives.somme.fr/ark:/58483/25zm6l0xwhdq",
+    note: "Complète la preuve directe des 13 occupants du 9 rue des Capucins et de la présence d'Elmire Vasseur au Carmel (n° 18, aujourd'hui 34–36 rue des Capucins)."
+  },
+  {
+    idx: 4,
+    src: "assets/vasseur-1896-capucins-14.jpg",
+    thumb: "assets/vasseur-1896-capucins-14.jpg",
+    groupe: "riviere",
+    titreCourt: "Recensement Abbeville 1896 (14 & 18 rue des Capucins)",
+    alt: "Recensement d'Abbeville 1896 : Elmire Lombart veuve Vasseur et sa fille Marie au 14 rue des Capucins, et Elmire Vasseur carmélite au 18 rue des Capucins",
+    cote: "AD80 6M1/5 · vue 21 (p. 42–43)",
+    legende:
+      "<b>Bas de page gauche (p. 42, n° 14 rue des Capucins, lignes 52–53)</b> : <i>Lombart Elmire (58 ans, chef de ménage)</i> et sa fille <i>Vasseur Marie (29 ans)</i>. <b>Haut de page droite (p. 43, n° 18 rue des Capucins, ligne 60)</b> : <i>Vasseur Elmire (33 ans, religieuse Carmélite)</i> — plus ancien document original attestant la famille rue des Capucins.",
+    lien: "https://archives.somme.fr/ark:/58483/8p2bczf650qs",
+    note: "Prouve qu'Elmire Lombart était déjà veuve d'Augustin Vasseur et installée à Abbeville en 1896."
+  },
+  {
+    idx: 5,
     src: "assets/vasseur-1945-electorale.jpg",
     thumb: "assets/vasseur-1945-electorale.jpg",
     groupe: "riviere",
@@ -1696,7 +1722,7 @@ export const VASSEUR_DOCS: ReadonlyArray<DocEntry> = [
     note: "Première liste électorale incluant les femmes (ordonnance d'avril 1944)."
   },
   {
-    idx: 4,
+    idx: 6,
     src: "assets/vasseur-1892-mariage-soyecourt.jpg",
     thumb: "assets/vasseur-1892-mariage-soyecourt.jpg",
     groupe: "tilh",
@@ -1709,7 +1735,7 @@ export const VASSEUR_DOCS: ReadonlyArray<DocEntry> = [
     note: "Le village de Soyécourt ayant été rasé en 1916 lors de la bataille de la Somme, cette table décennale est le témoin direct conservé de l'acte civil disparu."
   },
   {
-    idx: 5,
+    idx: 7,
     src: "assets/vasseur-1866-bapteme-gabrielle.jpg",
     thumb: "assets/vasseur-1866-bapteme-gabrielle.jpg",
     groupe: "tilh",
@@ -1722,7 +1748,7 @@ export const VASSEUR_DOCS: ReadonlyArray<DocEntry> = [
     note: "Permet de rectifier le mois de naissance (septembre 1866, et non novembre)."
   },
   {
-    idx: 6,
+    idx: 8,
     src: "assets/vasseur-1865-mariage-cavel-lematte.jpg",
     thumb: "assets/vasseur-1865-mariage-cavel-lematte.jpg",
     groupe: "tilh",
@@ -1735,7 +1761,7 @@ export const VASSEUR_DOCS: ReadonlyArray<DocEntry> = [
     note: "Cet acte unique relie d'un coup trois générations de notables ruraux du Santerre (G4 et G5)."
   },
   {
-    idx: 7,
+    idx: 9,
     src: "assets/vasseur-1851-soyecourt-lematte-lamy.jpg",
     thumb: "assets/vasseur-1851-soyecourt-lematte-lamy.jpg",
     groupe: "tilh",

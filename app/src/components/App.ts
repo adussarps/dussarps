@@ -135,7 +135,7 @@ const VASSEUR_ANCHORS: ReadonlyArray<{
 }> = [
   { id: "vasseur-arbre-titre", label: "Arbre (1550–2021)", shortLabel: "Arbre" },
   { id: "vasseur-carte", label: "Carte des maisons (17)", shortLabel: "Maisons" },
-  { id: "vasseur-docs", label: "Originaux à lire (8)", shortLabel: "Originaux (8)" },
+  { id: "vasseur-docs", label: "Originaux à lire (10)", shortLabel: "Originaux (10)" },
   { id: "vasseur-dossiers-titre", label: "Dossiers & sources", shortLabel: "Dossiers" }
 ]
 
