@@ -29,14 +29,18 @@ PUBLISH.md          état de la publication et procédure de mise à jour
 6. **La liseuse** — vingt-neuf documents feuilletés un par un (dont la naissance de Jeanne Victor à Maslacq en 1823, les décès de Jean Dussarps en 1895, Louis Dussarps en 1898, Jean-Baptiste Sousleys en 1903, Jeanne Siberchicot en 1910 et Jeanne Victor en 1915, le mariage Alexis Gaïts × Jeanne Dubroca en 1897, la naissance de Jeanne Gaïts en 1905 et le mariage Jean Dussarps × Jeanne Gaïts en 1925), filtres par lieu (`Tous 29`, `Béarn 6`, `Tilh 22`, `Rivière 1`), bande de vignettes cliquables et agrandissement plein écran.
 7. **Questions ouvertes** — les trois points non tranchés (pistes A et B de Baigts-de-Béarn pour Victor × Rey, branche Gaïts × Dubroca en Chalosse — Mouscardès, Estibeaux, Arsague, naissance/mariage de Pierre Dubroca à Tilh — et mariage du 1ᵉʳ mai 1950 à Saint-Girons pour trancher la filiation exacte d'Yvonne Bernadicou, jonction avant 1752 à Ossages et contrat d'Arracq) et les cotes exactes qui permettraient de les vérifier.
 8. **Bibliographie et contexte historique** — études d'histoire rurale (Anne Zink, Hélène Bahus-Lescourret, Fabien Conord, colonel Jean-François Massie), *Dénombrement général des maisons de la vicomté de Béarn en 1385* (Paul Raymond, 1873/1874, ÖNB Digital), sources imprimées sur Gallica et Inventaire Condorcet (*Bulletin de la Société de Borda*, abbé Antoine Degert 1897, opuscules de Jean-Louis de Sarps 1812–1815, notice Jean-François Desarps d'Arracq), documents sur le parcours militaire et civil de Georges Dussarps (bulletins n° 5 et n° 9 du 6ᵉ RCA, Grande Chancellerie n° 710295, *Journal officiel*, *Sud-Ouest*, *Le Pays des Gaves*) et patrimoine matériel (Musée de la Chalosse).
+9. **Alisse & Maerten** — la troisième branche (`#alisse`) : ascendance de Norbert Alisse (né en 1968) et de Laurence Maerten (née en 1968), entre Torcy (Pas-de-Calais) et La Bassée (Nord). Arbre interactif de six générations, quatre maires Alisse à Torcy (1848–2001), carte IGN des quatorze lieux, deux tables décennales AD59 (naissance de Pierre-Jean Maerten en 1934, mariages Maerten de 1928–1929), dossiers sur la ferme du Bois de la Chapelle, les Maerten de Flandre et la piste **Pierre Jacques Alisse × Marie Anne Macquet** (Torcy, mariage daté 1738/1778), et questions ouvertes sur les parents de Pierre-Jean, la filiation Gérard → Norbert et le baptême de Grégoire François (1788).
 
 `assets/acte-1729.jpg` reste dans le dossier mais n'est plus référencé par la page : la liseuse
 affiche `bearn-1729-page.jpg` et `bearn-1729-zoom.jpg`, plus lisibles. Le fichier est conservé.
 
 ## Règle de publication
 
-**Aucune personne vivante n'est nommée.** La génération suivante apparaît comme un nœud vide. Toute
-personne ajoutée au site doit avoir plus de 100 ans, ou être décédée et déjà publique.
+**Aucune personne vivante n'est nommée, sauf les souches déjà publiques.** La génération suivante
+apparaît comme un nœud vide. Toute personne ajoutée au site doit avoir plus de 100 ans, ou être
+décédée et déjà publique. Une exception est faite pour les noms déjà parus dans un acte public
+(BODACC/RNE) ou dans la presse locale, afin de matérialiser une souche : ils sont publiés sans date
+de naissance exacte, sans adresse et sans descendance vivante (voir `#vasseur` et `#alisse`).
 
 ## Sources
 
@@ -60,6 +64,13 @@ personne ajoutée au site doit avoir plus de 100 ans, ou être décédée et dé
 | Salies-de-Béarn (1793–1898) | Mariages Bernadicou 1803 (`r27870z05tlmhk/f578`, Lanneplaà), 1848 (`r27845zhnj50ck/f137`, Castetarbe), 1875 (`r27848zwtls3kk/f131`) et 1897 (`r27850ztxdqpdk/f173`) ; naissances 1878–1879 (`r27837znw5ttbk`) et 1898 (`r27838z595cswk/f190`) | AD Pyrénées-Atlantiques |
 | Maslacq (D 1890–1908) | Décès Pierre Bernadicou 1902 (`ark:/81221/r24267ztt5gw8k/f19`, acte n° 12, foyer écarté) | AD Pyrénées-Atlantiques |
 | 306 E | Dénombrement général des maisons de la vicomté de Béarn en 1385 (éd. Paul Raymond 1873/1874, ÖNB Digital) | AD Pyrénées-Atlantiques |
+| 3E TD 004131 | Tables décennales de Steenvoorde, 1913-1922 et 1923-1932 (mariages Maerten 1928–1929) | AD Nord |
+| 3E 019231 | Table décennale de Steenvoorde, 1933-1942 (naissance de Pierre-Jean Maerten, 24 janvier 1934) | AD Nord |
+| M474 6/33 | Recensement de Steenvoorde, 1936 (hameaux du Ryveld, du Waten et du Zuid-beke) | AD Nord |
+| 5 MIR / 3 E Torcy | État civil de Torcy (1788-1942), en attente de réouverture du visualiseur AD62 | AD Pas-de-Calais |
+| 5MIR_257/3 | Registre de Créquy et Torcy (1737-1882) : mariages Alisse (Pierre Jacques × Marie Anne Macquet, 1738/1778 ; trois filles mariées 1774-1778) | AD Pas-de-Calais |
+| Généalogie 62 n° 47, p. 281 | Index des mariages de Torcy 1660-1882, Ch. Alisse & G. Bastien | Association généalogique du Pas-de-Calais |
+| CEGP7V bulletin 81, p. 8 | Généalogie ascendante « Alisse – Leclercq » | Centre d'études généalogiques du Pays des 7 Vallées |
 | F/7/5196/2 | Dossier d'émigré de Jean Louis Sarps (1791-1815) | Archives nationales |
 | WMTS (EPSG:3857) | Tuiles en direct via Leaflet : État-Major (1820–1866, Z≤15), Cassini (XVIIIᵉ s., Z≤14), SCAN 50 (1950, Z≤15), Plan IGN (Z≤16), Orthophotos aériennes (Z≤18) — Licence Ouverte | IGN Géoplateforme / BnF |
 

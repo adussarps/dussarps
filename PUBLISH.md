@@ -47,7 +47,8 @@ construction est plus lente que les suivantes.
 - **Aperçu de partage** : `assets/acte-1926-zoom.jpg` fait 1400 × 1244 px. Les cartes de partage
   attendent plutôt du 16/9 (1200 × 630) ; l'image est donc recadrée par les réseaux sociaux, jamais
   déformée.
-- **Contenu** : la règle du `README.md` s'applique — aucune personne vivante nommée.
+- **Contenu** : la règle du `README.md` s'applique — aucune personne vivante nommée, sauf les
+  souches déjà publiques (BODACC/RNE ou presse locale), sans date exacte, adresse ni descendance.
 - **Images** : 5,8 Mo dans `assets/`, 173 Mo dans `archives/` — sous la limite de 1 Go par site
   et de 100 Mo par fichier.
 - **Dépôt privé** : Pages sur dépôt privé demande un plan payant. Sur un compte gratuit, l'API

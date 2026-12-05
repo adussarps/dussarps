@@ -5,6 +5,7 @@ export const BADGE_LABELS: Readonly<Record<BadgeStatus, string>> = {
   "officiel": "Source officielle",
   "indexe": "Indexé",
   "presse": "Presse / Chancellerie",
+  "famille": "Transmission familiale",
   "hypothese": "Hypothèse",
   "indexe-hypothese": "Indexé / Hypothèse",
   "inconnu": "Non identifié"

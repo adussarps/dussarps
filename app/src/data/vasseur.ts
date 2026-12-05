@@ -453,8 +453,8 @@ export const VASSEUR_PERSONS: Readonly<Record<string, VasseurPerson>> = {
         s: "acte"
       },
       {
-        k: "Pères Blancs",
-        v: "Ordonné prêtre à Carthage (1953), missionnaire en Haute-Volta (Nasso, Tionkuy, Bobo-Dioulasso), élu <b>7ᵉ Supérieur général de la Société des Missionnaires d'Afrique</b> à Rome (1974–1980).",
+        k: "Pères Blancs & Sainte-Anne de Jérusalem",
+        v: "Ordonné prêtre à Carthage (1953), missionnaire en Haute-Volta (Nasso, Tionkuy, Bobo-Dioulasso), élu <b>7ᵉ Supérieur général des Missionnaires d'Afrique</b> à Rome (1974–1980). Après la fermeture du séminaire melkite de <b>Sainte-Anne de Jérusalem</b> consécutive à la guerre des Six-Jours (1967), il décide avec son conseil de rouvrir cette vaste maison du domaine français pour des sessions bibliques et retraites ignaciennes ouvertes à toute la Société (1re session en oct. 1976 — la grande retraite devant toutefois se replier à la Villa Cavalletti faute de chauffage central installé !).",
         s: "officiel"
       },
       {
@@ -602,7 +602,7 @@ export const VASSEUR_PERSONS: Readonly<Record<string, VasseurPerson>> = {
     rows: [
       {
         k: "Formation & carrière",
-        v: "Thèse de doctorat en médecine à Paris (1927, BnF <code>cb11090128r</code>) ; médecin lieutenant de réserve (1928) ; cabinet au 32 rue de l'Hôtel-Dieu (1936) puis au <b>2, Grand-Rue Saint-Jacques</b> (1945–1978, SIREN <code>780588075</code>).",
+        v: "Thèse de doctorat en médecine à Paris (1927, <i>« Amputations spontanées de la trompe et du pédicule ovarien »</i>, BnF <code>cb326665629</code>) ; médecin lieutenant de réserve (1928) ; cabinet au 32 rue de l'Hôtel-Dieu (1936) puis au <b>2, Grand-Rue Saint-Jacques</b> (1945–1978, SIREN <code>780588075</code>).",
         s: "acte"
       },
       {
@@ -663,7 +663,7 @@ export const VASSEUR_PERSONS: Readonly<Record<string, VasseurPerson>> = {
     rows: [
       {
         k: "Doctorat en médecine (BnF)",
-        v: "Thèse de doctorat en médecine soutenue à la Faculté de Lille (1894–1895, notice BnF <code>13470817</code>) ; recensé « Docteur en médecine » au 9 rue des Capucins à Abbeville (AD80 <code>6M1/6</code>, <code>6M1/9</code>, <code>6M1/11</code>).",
+        v: "Thèse de doctorat en médecine soutenue à la Faculté de Lille en <b>1894</b> — année même de la suppression de l'officiat de santé — intitulée <i>« Kystes du canal de Nuck »</i> (BnF <code>cb36938304h</code>) ; recensé « Docteur en médecine » au 9 rue des Capucins à Abbeville (AD80 <code>6M1/6</code>, <code>6M1/9</code>, <code>6M1/11</code>).",
         s: "officiel"
       },
       {
@@ -678,7 +678,7 @@ export const VASSEUR_PERSONS: Readonly<Record<string, VasseurPerson>> = {
       },
       {
         k: "Foyer & six enfants",
-        v: "Domicilié au 9 rue des Capucins à Abbeville (1906, 1926, 1936). Père de Marie-Thérèse (carmélite), Élisabeth, Pierre (Croix de guerre), Jean (prêtre, aumônier militaire), Dr Antoine et Agnès (carmélite).",
+        v: "Domicilié au 9 rue des Capucins à Abbeville (1906, 1926, 1936). Père de Marie-Thérèse (carmélite), Élisabeth, <b>Pierre</b> (engagé volontaire à 18 ans en 1915, gazé au Bois de Cumières à Verdun en août 1917, Croix de guerre — et domicilié à Dax en 1922, <code>AD80 1R1103</code>), Jean (prêtre, aumônier militaire), Dr Antoine et Agnès (carmélite).",
         s: "acte"
       }
     ],
@@ -755,7 +755,7 @@ export const VASSEUR_PERSONS: Readonly<Record<string, VasseurPerson>> = {
     rows: [
       {
         k: "Carrière universitaire",
-        v: "<b>Inspecteur de l'enseignement primaire</b> à Saint-Pol-sur-Ternoise, nommé <b>Directeur de l'École normale primaire de Valence (Drôme)</b> en 1873 (<i>Bulletin administratif de l'instruction publique</i>, t. 16 n° 312, pp. 551–552).",
+        v: "<b>Inspecteur de l'enseignement primaire</b> à Saint-Pol-sur-Ternoise (emploi créé en mars 1861 pour cet arrondissement, <i>Bull. adm.</i> t. 12 n° 135), nommé <b>Directeur de l'École normale primaire de Valence (Drôme)</b> en 1873 (<i>Bulletin administratif de l'instruction publique</i>, t. 16 n° 312, pp. 551–552).",
         s: "officiel"
       },
       {
@@ -1681,6 +1681,19 @@ export const VASSEUR_DOCS: ReadonlyArray<DocEntry> = [
   },
   {
     idx: 2,
+    src: "assets/vasseur-1917-matricule-pierre.jpg",
+    thumb: "assets/vasseur-1917-matricule-pierre.jpg",
+    groupe: "riviere",
+    titreCourt: "Fiche matricule Pierre Vasseur (Verdun 1917 · Dax 1922)",
+    alt: "Registre matricule militaire de Pierre Louis Amédée Augustin Joseph Vasseur, né en 1897 à Abbeville : citation Croix de guerre Verdun 1917 et domicile à Dax en 1922",
+    cote: "AD80 1R1103 · mat. 1161 (vue 2)",
+    legende:
+      "<b>Pierre Vasseur (né le 5 avril 1897 à Abbeville, frère aîné du Dr Antoine)</b>, engagé volontaire à 18 ans en juin 1915, officier d'artillerie lourde (117ᵉ R.A.L.). <b>Encadré bas gauche (Blessures & citations)</b> : <i>« Intoxiqué dans la nuit du 13 au 14 août 1917 par obus à gaz au Bois de Cumières [Verdun]. Croix de guerre : a fait preuve au cours des combats victorieux de juillet et août 1917 d'une endurance et d'un courage remarquables. »</i> <b>Colonne droite (Localités habitées)</b> : réside au <b>2, rue Saint-Pierre à Dax</b> en mars 1922 — à 15 km des Dussarps de Tilh !",
+    lien: "https://archives.somme.fr/ark:/58483/23gbh4x1cvjl",
+    note: "Frère aîné du Dr Antoine Vasseur (arrière-grand-oncle) ; promu lieutenant d'artillerie en 1924."
+  },
+  {
+    idx: 3,
     src: "assets/vasseur-1906-capucins.jpg",
     thumb: "assets/vasseur-1906-capucins.jpg",
     groupe: "riviere",
@@ -1693,7 +1706,7 @@ export const VASSEUR_DOCS: ReadonlyArray<DocEntry> = [
     note: "La page suivante (vue 26, p. 50–51, également lisible ci-dessous) recense la suite exacte du ménage (Héloïse Cavel née Lematte et les deux domestiques) ainsi qu'Elmire Vasseur au Carmel en face."
   },
   {
-    idx: 3,
+    idx: 4,
     src: "assets/vasseur-1906-capucins-p50.jpg",
     thumb: "assets/vasseur-1906-capucins-p50.jpg",
     groupe: "riviere",
@@ -1706,7 +1719,7 @@ export const VASSEUR_DOCS: ReadonlyArray<DocEntry> = [
     note: "Complète la preuve directe des 13 occupants du 9 rue des Capucins et de la présence d'Elmire Vasseur au Carmel (n° 18, aujourd'hui 34–36 rue des Capucins)."
   },
   {
-    idx: 4,
+    idx: 5,
     src: "assets/vasseur-1896-capucins-14.jpg",
     thumb: "assets/vasseur-1896-capucins-14.jpg",
     groupe: "riviere",
@@ -1719,7 +1732,7 @@ export const VASSEUR_DOCS: ReadonlyArray<DocEntry> = [
     note: "Prouve qu'Elmire Lombart était déjà veuve d'Augustin Vasseur et installée à Abbeville en 1896."
   },
   {
-    idx: 5,
+    idx: 6,
     src: "assets/vasseur-1945-electorale.jpg",
     thumb: "assets/vasseur-1945-electorale.jpg",
     groupe: "riviere",
@@ -1732,7 +1745,7 @@ export const VASSEUR_DOCS: ReadonlyArray<DocEntry> = [
     note: "Première liste électorale incluant les femmes (ordonnance d'avril 1944)."
   },
   {
-    idx: 6,
+    idx: 7,
     src: "assets/vasseur-1892-mariage-soyecourt.jpg",
     thumb: "assets/vasseur-1892-mariage-soyecourt.jpg",
     groupe: "tilh",
@@ -1745,7 +1758,7 @@ export const VASSEUR_DOCS: ReadonlyArray<DocEntry> = [
     note: "Le village de Soyécourt ayant été rasé en 1916 lors de la bataille de la Somme, cette table décennale est le témoin direct conservé de l'acte civil disparu."
   },
   {
-    idx: 7,
+    idx: 8,
     src: "assets/vasseur-1866-bapteme-gabrielle.jpg",
     thumb: "assets/vasseur-1866-bapteme-gabrielle.jpg",
     groupe: "tilh",
@@ -1758,7 +1771,7 @@ export const VASSEUR_DOCS: ReadonlyArray<DocEntry> = [
     note: "Permet de rectifier le mois de naissance (septembre 1866, et non novembre)."
   },
   {
-    idx: 8,
+    idx: 9,
     src: "assets/vasseur-1865-mariage-cavel-lematte.jpg",
     thumb: "assets/vasseur-1865-mariage-cavel-lematte.jpg",
     groupe: "tilh",
@@ -1771,7 +1784,7 @@ export const VASSEUR_DOCS: ReadonlyArray<DocEntry> = [
     note: "Cet acte unique relie d'un coup trois générations de notables ruraux du Santerre (G4 et G5)."
   },
   {
-    idx: 9,
+    idx: 10,
     src: "assets/vasseur-1851-soyecourt-lematte-lamy.jpg",
     thumb: "assets/vasseur-1851-soyecourt-lematte-lamy.jpg",
     groupe: "tilh",
@@ -1823,6 +1836,24 @@ export const VASSEUR_ONLINE_SOURCES: ReadonlyArray<VasseurOnlineSource> = [
     href: "https://espace-gypaete.com/blogs/news/les-pyrenees-vues-par-beatrice-dussarps"
   },
   {
+    label: "Thèses BnF — Dr Auguste (1894) & Dr Antoine Vasseur (1927)",
+    cote: "BnF cb36938304h & cb326665629",
+    desc: "Deux doctorats en gynécologie à 33 ans d'écart : « Kystes du canal de Nuck » (Lille, 1894) et « Amputations spontanées de la trompe et du pédicule ovarien » (Paris, 1927).",
+    href: "https://catalogue.bnf.fr/ark:/12148/cb36938304h"
+  },
+  {
+    label: "Pères Blancs — Réouverture de Sainte-Anne de Jérusalem (1974–1976)",
+    cote: "peresblancs.org",
+    desc: "Après la fermeture du séminaire melkite en 1967 (guerre des Six-Jours), le P. Jean-Marie Vasseur et son conseil ouvrent Sainte-Anne aux sessions bibliques et retraites (oct. 1976).",
+    href: "https://www.peresblancs.org/noticesjanv08.htm"
+  },
+  {
+    label: "De Soyécourt à Wittenberg (abbé Trimbalet, 1916)",
+    cote: "Gallica bpt6k6465987d",
+    desc: "Témoignage imprimé sur l'invasion d'août-septembre 1914 et la déportation des civils de Soyécourt, alors que la ferme d'Alfred Cavel (maire) est la plus importante du village.",
+    href: "https://gallica.bnf.fr/ark:/12148/bpt6k6465987d"
+  },
+  {
     label: "Insurgés républicains de décembre 1851 (Pia)",
     cote: "Commissions mixtes 1851",
     desc: "Mention de Louis Sèdes dit « Lou Midou », journalier à Pia, condamné à la déportation à Cayenne (contexte historique de Pia).",
@@ -1870,7 +1901,7 @@ export const VASSEUR_DOSSIERS: ReadonlyArray<VasseurDossierCard> = [
     accent: "indigo",
     paragraphs: [
       "Le 13 janvier 1892, le Dr Auguste Vasseur épouse à Soyécourt Marie Firmine Gabrielle Cavel (baptisée le 30 septembre 1866 à Saint-Martial de Soyécourt). Bien que le village ait été rasé sur la ligne de front en 1916 (chutant de 565 habitants en 1836 à 41 baraques / 154 habitants en 1921), le registre paroissial de Saint-Martial, les tables décennales, la liste électorale de 1869 et les recensements (1836, 1851, 1872) permettent de prouver trois générations supplémentaires de grands propriétaires-cultivateurs.",
-      "Le mariage de 1865 entre Louis Joseph Amédée Cavel et Héloïse Lematte s'accompagne d'une dispense de consanguinité du 3ᵉ au 3ᵉ degré (cousins issus de germains) — reflet d'une forte endogamie foncière au sein des plus gros contribuables du Santerre, attestés dès 1628–1647 dans les archives anciennes de Chaulnes."
+      "Le mariage de 1865 entre Louis Joseph Amédée Cavel et Héloïse Lematte s'accompagne d'une dispense de consanguinité du 3ᵉ au 3ᵉ degré (cousins issus de germains). Leur fils Alfred Cavel (1867–1930), frère de Gabrielle, tient la plus importante ferme du village (rue d'Estrées à Vermandovillers, employant une dizaine d'ouvriers et presque toute la jeunesse du village) et est maire de Soyécourt jusqu'en 1930, traversant les prises d'otages de 1914 (récit de l'abbé Trimbalet, De Soyécourt à Wittenberg, 1916) puis la destruction complète et la reconstruction du village."
     ]
   },
   {

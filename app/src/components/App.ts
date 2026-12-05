@@ -11,6 +11,7 @@ import {
 } from "./Lightbox.ts"
 import { MapLayerIdSchema, TerritoryView } from "./TerritoryView.ts"
 import { TreeExplorer } from "./TreeExplorer.ts"
+import { AlisseView } from "./AlisseView.ts"
 import { VasseurView } from "./VasseurView.ts"
 
 export const TabId = Schema.Literals([
@@ -18,7 +19,8 @@ export const TabId = Schema.Literals([
   "documents",
   "territoire",
   "enquetes",
-  "vasseur"
+  "vasseur",
+  "alisse"
 ])
 
 export type TabId = typeof TabId.Type
@@ -39,6 +41,16 @@ export const parseHashToTab = (rawHash: string): TabId => {
   }
   if (h === "vasseur" || h === "sedes" || h === "vasseur-carte") {
     return "vasseur"
+  }
+  if (
+    h === "alisse" ||
+    h === "maerten" ||
+    h === "desmont" ||
+    h === "norbert" ||
+    h === "laurence" ||
+    h === "alisse-carte"
+  ) {
+    return "alisse"
   }
   return "arbre"
 }
@@ -135,8 +147,20 @@ const VASSEUR_ANCHORS: ReadonlyArray<{
 }> = [
   { id: "vasseur-arbre-titre", label: "Arbre (1550–2021)", shortLabel: "Arbre" },
   { id: "vasseur-carte", label: "Carte des maisons (17)", shortLabel: "Maisons" },
-  { id: "vasseur-docs", label: "Originaux à lire (10)", shortLabel: "Originaux (10)" },
+  { id: "vasseur-docs", label: "Originaux à lire (11)", shortLabel: "Originaux (11)" },
   { id: "vasseur-dossiers-titre", label: "Dossiers & sources", shortLabel: "Dossiers" }
+]
+
+const ALISSE_ANCHORS: ReadonlyArray<{
+  readonly id: string
+  readonly label: string
+  readonly shortLabel: string
+}> = [
+  { id: "alisse-arbre-titre", label: "Arbre (1788–2021)", shortLabel: "Arbre" },
+  { id: "alisse-carte", label: "Carte des lieux (14)", shortLabel: "Carte" },
+  { id: "alisse-docs", label: "Originaux à lire (2)", shortLabel: "Originaux (2)" },
+  { id: "alisse-dossiers-titre", label: "Dossiers & sources", shortLabel: "Dossiers" },
+  { id: "alisse-questions-titre", label: "Questions ouvertes", shortLabel: "Questions" }
 ]
 
 export const App = AppDef.make({
@@ -217,206 +241,281 @@ export const App = AppDef.make({
       }
     )
   ],
-  view: (h, model) =>
-    h.div
-      .class("app-shell", model.tab === "vasseur" && "theme-vasseur")
+  view: (h, model) => {
+    const isDussarps = model.tab !== "vasseur" && model.tab !== "alisse"
+    return h.div
+      .class(
+        "app-shell",
+        model.tab === "vasseur" && "theme-vasseur",
+        model.tab === "alisse" && "theme-alisse"
+      )
       .children(
-      h.a.class("skip").attrs({ href: "#contenu" }).children("Aller au contenu"),
-      h.nav
-        .class("topbar")
-        .attrs({ "aria-label": "Navigation principale" })
-        .children(
-          h.div.class("topbar-inner").children(
-            h.div
-              .class("branch-switcher")
-              .attrs({
-                role: "group",
-                "aria-label": "Changer de branche familiale"
-              })
-              .children(
-                h.button
-                  .class(
-                    "branch-pill",
-                    "branch-pill-dussarps",
-                    model.tab !== "vasseur" && "is-active"
-                  )
-                  .attrs({
-                    type: "button",
-                    "aria-pressed": model.tab !== "vasseur" ? "true" : "false"
-                  })
-                  .on("click", AppMessage.ClickedTab({ tab: "arbre" }))
-                  .children(
-                    h.span.class("branch-dot", "dot-dussarps"),
-                    "Dussarps"
-                  ),
-                h.button
-                  .class(
-                    "branch-pill",
-                    "branch-pill-vasseur",
-                    model.tab === "vasseur" && "is-active"
-                  )
-                  .attrs({
-                    type: "button",
-                    "aria-pressed": model.tab === "vasseur" ? "true" : "false"
-                  })
-                  .on("click", AppMessage.ClickedTab({ tab: "vasseur" }))
-                  .children(
-                    h.span.class("branch-dot", "dot-vasseur"),
-                    h.span.class("branch-lbl-full").children("Vasseur & Sèdes"),
-                    h.span.class("branch-lbl-short").children("Vasseur")
-                  )
-              ),
-            model.tab !== "vasseur"
-              ? h.div
-                  .class("nav-tabs")
-                  .attrs({
-                    role: "tablist",
-                    "aria-label": "Vues de la branche Dussarps"
-                  })
-                  .children(
-                    ...DUSSARPS_TABS.map((t) => {
-                      const active = model.tab === t.id
-                      return h.button
-                        .class("nav-tab", active && "is-active")
-                        .attrs({
-                          type: "button",
-                          role: "tab",
-                          "aria-selected": active ? "true" : "false",
-                          "data-tab": t.id
-                        })
-                        .on("click", AppMessage.ClickedTab({ tab: t.id }))
-                        .children(
-                          h.span.class("nav-tab-full").children(t.label),
-                          h.span.class("nav-tab-short").children(t.shortLabel)
-                        )
-                    }),
-                    h.a
-                      .class("nav-ext")
-                      .attrs({ href: "registres.html" })
-                      .children("Registres (837)")
-                  )
-              : h.div
-                  .class("nav-tabs")
-                  .attrs({
-                    role: "navigation",
-                    "aria-label": "Sections de la branche Vasseur & Sèdes"
-                  })
-                  .children(
-                    ...VASSEUR_ANCHORS.map((a) =>
-                      h.button
-                        .class("nav-tab")
-                        .attrs({ type: "button" })
-                        .on(
-                          "click",
-                          AppMessage.ClickedSectionAnchor({ elementId: a.id })
-                        )
-                        .children(
-                          h.span.class("nav-tab-full").children(a.label),
-                          h.span.class("nav-tab-short").children(a.shortLabel)
-                        )
+        h.a
+          .class("skip")
+          .attrs({ href: "#contenu" })
+          .children("Aller au contenu"),
+        h.nav
+          .class("topbar")
+          .attrs({ "aria-label": "Navigation principale" })
+          .children(
+            h.div.class("topbar-inner").children(
+              h.div
+                .class("branch-switcher")
+                .attrs({
+                  role: "group",
+                  "aria-label": "Changer de branche familiale"
+                })
+                .children(
+                  h.button
+                    .class(
+                      "branch-pill",
+                      "branch-pill-dussarps",
+                      isDussarps && "is-active"
                     )
-                  )
-          )
+                    .attrs({
+                      type: "button",
+                      "aria-pressed": isDussarps ? "true" : "false"
+                    })
+                    .on("click", AppMessage.ClickedTab({ tab: "arbre" }))
+                    .children(
+                      h.span.class("branch-dot", "dot-dussarps"),
+                      "Dussarps"
+                    ),
+                  h.button
+                    .class(
+                      "branch-pill",
+                      "branch-pill-vasseur",
+                      model.tab === "vasseur" && "is-active"
+                    )
+                    .attrs({
+                      type: "button",
+                      "aria-pressed": model.tab === "vasseur" ? "true" : "false"
+                    })
+                    .on("click", AppMessage.ClickedTab({ tab: "vasseur" }))
+                    .children(
+                      h.span.class("branch-dot", "dot-vasseur"),
+                      h.span.class("branch-lbl-full").children("Vasseur & Sèdes"),
+                      h.span.class("branch-lbl-short").children("Vasseur")
+                    ),
+                  h.button
+                    .class(
+                      "branch-pill",
+                      "branch-pill-alisse",
+                      model.tab === "alisse" && "is-active"
+                    )
+                    .attrs({
+                      type: "button",
+                      "aria-pressed": model.tab === "alisse" ? "true" : "false"
+                    })
+                    .on("click", AppMessage.ClickedTab({ tab: "alisse" }))
+                    .children(
+                      h.span.class("branch-dot", "dot-alisse"),
+                      h.span.class("branch-lbl-full").children("Alisse & Maerten"),
+                      h.span.class("branch-lbl-short").children("Alisse")
+                    )
+                ),
+              isDussarps
+                ? h.div
+                    .class("nav-tabs")
+                    .attrs({
+                      role: "tablist",
+                      "aria-label": "Vues de la branche Dussarps"
+                    })
+                    .children(
+                      ...DUSSARPS_TABS.map((t) => {
+                        const active = model.tab === t.id
+                        return h.button
+                          .class("nav-tab", active && "is-active")
+                          .attrs({
+                            type: "button",
+                            role: "tab",
+                            "aria-selected": active ? "true" : "false",
+                            "data-tab": t.id
+                          })
+                          .on("click", AppMessage.ClickedTab({ tab: t.id }))
+                          .children(
+                            h.span.class("nav-tab-full").children(t.label),
+                            h.span.class("nav-tab-short").children(t.shortLabel)
+                          )
+                      }),
+                      h.a
+                        .class("nav-ext")
+                        .attrs({ href: "registres.html" })
+                        .children("Registres (837)")
+                    )
+                : model.tab === "vasseur"
+                  ? h.div
+                      .class("nav-tabs")
+                      .attrs({
+                        role: "navigation",
+                        "aria-label": "Sections de la branche Vasseur & Sèdes"
+                      })
+                      .children(
+                        ...VASSEUR_ANCHORS.map((a) =>
+                          h.button
+                            .class("nav-tab")
+                            .attrs({ type: "button" })
+                            .on(
+                              "click",
+                              AppMessage.ClickedSectionAnchor({
+                                elementId: a.id
+                              })
+                            )
+                            .children(
+                              h.span.class("nav-tab-full").children(a.label),
+                              h.span.class("nav-tab-short").children(a.shortLabel)
+                            )
+                        )
+                      )
+                  : h.div
+                      .class("nav-tabs")
+                      .attrs({
+                        role: "navigation",
+                        "aria-label": "Sections de la branche Alisse & Maerten"
+                      })
+                      .children(
+                        ...ALISSE_ANCHORS.map((a) =>
+                          h.button
+                            .class("nav-tab")
+                            .attrs({ type: "button" })
+                            .on(
+                              "click",
+                              AppMessage.ClickedSectionAnchor({
+                                elementId: a.id
+                              })
+                            )
+                            .children(
+                              h.span.class("nav-tab-full").children(a.label),
+                              h.span.class("nav-tab-short").children(a.shortLabel)
+                            )
+                        )
+                      )
+            )
+          ),
+        h.main.attrs({ id: "contenu" }).children(
+          model.tab === "arbre" &&
+            TreeExplorer(h, {
+              props: { selectedPersonId: model.selectedPersonId },
+              onEmit: {
+                SelectedPerson: ({ personId }) =>
+                  AppMessage.SelectedTreePerson({ personId }),
+                RequestedOpenDoc: ({ docIdx, docList }) =>
+                  AppMessage.OpenedDocLightbox({
+                    collection: "dussarps",
+                    docIdx,
+                    docList
+                  }),
+                RequestedOpenDocumentsTab: () =>
+                  AppMessage.ClickedTab({ tab: "documents" }),
+                RequestedOpenTerritoryPlace: ({ placeId, layerId }) =>
+                  AppMessage.JumpedTreePlaceToTerritory({ placeId, layerId })
+              }
+            }),
+          model.tab === "documents" &&
+            DocumentsGallery(h, {
+              onEmit: {
+                RequestedOpenDoc: ({ docIdx, docList }) =>
+                  AppMessage.OpenedDocLightbox({
+                    collection: "dussarps",
+                    docIdx,
+                    docList
+                  })
+              }
+            }),
+          model.tab === "territoire" &&
+            TerritoryView(h, {
+              props: {
+                initialPlaceId: model.territoryInitialPlaceId,
+                initialLayerId: model.territoryInitialLayerId,
+                initialFocusPlace: model.territoryFocusPlace
+              },
+              onEmit: {
+                RequestedJumpPerson: ({ personId }) =>
+                  AppMessage.JumpedTerritoryPerson({ personId }),
+                RequestedOpenDoc: ({ docIdx, docList }) =>
+                  AppMessage.OpenedDocLightbox({
+                    collection: "dussarps",
+                    docIdx,
+                    docList
+                  })
+              }
+            }),
+          model.tab === "enquetes" &&
+            InquiriesView(h, {
+              onEmit: {
+                RequestedOpenDoc: ({ docIdx, docList }) =>
+                  AppMessage.OpenedDocLightbox({
+                    collection: "dussarps",
+                    docIdx,
+                    docList
+                  })
+              }
+            }),
+          model.tab === "vasseur" &&
+            VasseurView(h, {
+              onEmit: {
+                RequestedOpenVasseurDoc: ({ docIdx, docList }) =>
+                  AppMessage.OpenedDocLightbox({
+                    collection: "vasseur",
+                    docIdx,
+                    docList
+                  })
+              }
+            }),
+          model.tab === "alisse" &&
+            AlisseView(h, {
+              onEmit: {
+                RequestedOpenAlisseDoc: ({ docIdx, docList }) =>
+                  AppMessage.OpenedDocLightbox({
+                    collection: "alisse",
+                    docIdx,
+                    docList
+                  })
+              }
+            })
         ),
-      h.main.attrs({ id: "contenu" }).children(
-        model.tab === "arbre" &&
-          TreeExplorer(h, {
-            props: { selectedPersonId: model.selectedPersonId },
-            onEmit: {
-              SelectedPerson: ({ personId }) =>
-                AppMessage.SelectedTreePerson({ personId }),
-              RequestedOpenDoc: ({ docIdx, docList }) =>
-                AppMessage.OpenedDocLightbox({
-                  collection: "dussarps",
-                  docIdx,
-                  docList
-                }),
-              RequestedOpenDocumentsTab: () =>
-                AppMessage.ClickedTab({ tab: "documents" }),
-              RequestedOpenTerritoryPlace: ({ placeId, layerId }) =>
-                AppMessage.JumpedTreePlaceToTerritory({ placeId, layerId })
-            }
-          }),
-        model.tab === "documents" &&
-          DocumentsGallery(h, {
-            onEmit: {
-              RequestedOpenDoc: ({ docIdx, docList }) =>
-                AppMessage.OpenedDocLightbox({
-                  collection: "dussarps",
-                  docIdx,
-                  docList
-                })
-            }
-          }),
-        model.tab === "territoire" &&
-          TerritoryView(h, {
-            props: {
-              initialPlaceId: model.territoryInitialPlaceId,
-              initialLayerId: model.territoryInitialLayerId,
-              initialFocusPlace: model.territoryFocusPlace
-            },
-            onEmit: {
-              RequestedJumpPerson: ({ personId }) =>
-                AppMessage.JumpedTerritoryPerson({ personId }),
-              RequestedOpenDoc: ({ docIdx, docList }) =>
-                AppMessage.OpenedDocLightbox({
-                  collection: "dussarps",
-                  docIdx,
-                  docList
-                })
-            }
-          }),
-        model.tab === "enquetes" &&
-          InquiriesView(h, {
-            onEmit: {
-              RequestedOpenDoc: ({ docIdx, docList }) =>
-                AppMessage.OpenedDocLightbox({
-                  collection: "dussarps",
-                  docIdx,
-                  docList
-                })
-            }
-          }),
-        model.tab === "vasseur" &&
-          VasseurView(h, {
-            onEmit: {
-              RequestedOpenVasseurDoc: ({ docIdx, docList }) =>
-                AppMessage.OpenedDocLightbox({
-                  collection: "vasseur",
-                  docIdx,
-                  docList
-                })
-            }
-          })
-      ),
-      model.tab !== "enquetes" &&
-        h.footer.class("wrap", "compact-footer").children(
-          h.div.class("compact-footer-inner").children(
-            h.span.children(
-              model.tab === "vasseur"
-                ? "Branche Vasseur & Sèdes · Artois, Picardie & Roussillon (1550–2021) · Aucune personne vivante n'est nommée."
-                : "Inventaire généalogique Dussarps · Landes & Béarn (1633–2022) · Aucune personne vivante n'est nommée."
-            ),
-            h.div.class("compact-footer-links").children(
-              h.button
-                .class("footer-link-btn")
-                .attrs({ type: "button" })
-                .on("click", AppMessage.ClickedTab({ tab: "enquetes" }))
-                .children("Sources & cotes d'archives"),
-              h.a.attrs({ href: "registres.html" }).children(
-                "Registres complets (837 vues)"
+        model.tab !== "enquetes" &&
+          h.footer.class("wrap", "compact-footer").children(
+            h.div.class("compact-footer-inner").children(
+              h.span.children(
+                model.tab === "vasseur"
+                  ? "Branche Vasseur & Sèdes · Artois, Picardie & Roussillon (1550–2021) · Aucune personne vivante n'est nommée."
+                  : model.tab === "alisse"
+                    ? "Branche Alisse & Maerten · 7 Vallées & Flandre (1788–2021) · Souche publique uniquement, aucune descendance vivante."
+                    : "Inventaire généalogique Dussarps · Landes & Béarn (1633–2022) · Aucune personne vivante n'est nommée."
+              ),
+              h.div.class("compact-footer-links").children(
+                h.button
+                  .class("footer-link-btn")
+                  .attrs({ type: "button" })
+                  .on(
+                    "click",
+                    model.tab === "alisse"
+                      ? AppMessage.ClickedSectionAnchor({
+                          elementId: "alisse-docs"
+                        })
+                      : model.tab === "vasseur"
+                        ? AppMessage.ClickedSectionAnchor({
+                            elementId: "vasseur-docs"
+                          })
+                        : AppMessage.ClickedTab({ tab: "enquetes" })
+                  )
+                  .children("Sources & cotes d'archives"),
+                h.a.attrs({ href: "registres.html" }).children(
+                  "Registres complets (837 vues)"
+                )
               )
             )
-          )
-        ),
-      model.lightbox !== null &&
-        Lightbox(h, {
-          props: { mode: model.lightbox },
-          onEmit: {
-            RequestedClose: () => AppMessage.ClosedLightbox(),
-            RequestedDocChange: ({ docIdx }) =>
-              AppMessage.ChangedLightboxDoc({ docIdx })
-          }
-        })
-    )
+          ),
+        model.lightbox !== null &&
+          Lightbox(h, {
+            props: { mode: model.lightbox },
+            onEmit: {
+              RequestedClose: () => AppMessage.ClosedLightbox(),
+              RequestedDocChange: ({ docIdx }) =>
+                AppMessage.ChangedLightboxDoc({ docIdx })
+            }
+          })
+      )
+  }
 })

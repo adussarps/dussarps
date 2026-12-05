@@ -3,6 +3,7 @@ export type BadgeStatus =
   | "officiel"
   | "indexe"
   | "presse"
+  | "famille"
   | "hypothese"
   | "indexe-hypothese"
   | "inconnu"
