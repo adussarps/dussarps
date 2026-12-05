@@ -420,14 +420,9 @@ export const VASSEUR_PERSONS: Readonly<Record<string, VasseurPerson>> = {
         s: "acte"
       },
       {
-        k: "Formation",
-        v: "Classes préparatoires au <b>lycée Henri-IV (Paris)</b> (indication familiale).",
-        s: "indexe"
-      },
-      {
         k: "Alliance Roussillon & descendance",
-        v: "Époux de <b>Michèle Sèdes</b>, fille du Capitaine Michel Louis Augustin Sèdes (1911–1981, Pia / Laroque-des-Albères) ; nommée <i>Michèle VASSEUR-SÈDES</i> dans l'avis de <i>L'Indépendant</i> (09/01/2018). Parmi leur descendance, leur fille <b>Béatrice</b> a suivi l'<b>École du Louvre</b> (indication familiale).",
-        s: "officiel"
+        v: "Époux de <b>Michèle Sèdes</b>, fille du Capitaine Michel Louis Augustin Sèdes (1911–1981, Pia / Laroque-des-Albères) ; nommée <i>Michèle VASSEUR-SÈDES</i> dans l'avis de <i>L'Indépendant</i> (09/01/2018). Leur fille <b>Béatrice Dussarps</b> (née à Perpignan), diplômée en histoire de l'art et archéologie de l'<b>École du Louvre</b> (où elle a travaillé au musée) et aquarelliste/illustratrice à Pau, est l'auteure de <i>Les Pyrénées, en passant</i> (Éd. Gypaète, 2023, ISBN <code>978-2-37693-100-3</code> — <i>La Dépêche du Midi</i>, 13/11/2025 ; <i>La République des Pyrénées</i>, 2020–2024).",
+        s: "presse"
       },
       {
         k: "Décès",
@@ -519,6 +514,11 @@ export const VASSEUR_PERSONS: Readonly<Record<string, VasseurPerson>> = {
         k: "Union",
         v: "Épouse de <b>Jacques René Paul Marie Joseph Vasseur</b> (1933–2018) ; nommée <i>Michèle VASSEUR-SÈDES</i> dans l'avis de décès paru dans <i>L'Indépendant</i> le 9 janvier 2018.",
         s: "officiel"
+      },
+      {
+        k: "Profession & transmission artistique",
+        v: "<b>Professeure d'art / de peinture</b> (attestée dans les portraits de presse et notices d'éditeur consacrés à sa fille Béatrice Dussarps : <i>La Dépêche du Midi</i>, 13/11/2025 ; Éd. Gypaète, 2023–2026).",
+        s: "presse"
       },
       {
         k: "Filiation Sèdes",
@@ -1806,6 +1806,18 @@ export const VASSEUR_ONLINE_SOURCES: ReadonlyArray<VasseurOnlineSource> = [
     href: "https://pia.fr/pia-dantanys/"
   },
   {
+    label: "La Dépêche du Midi (13 nov. 2025) — Béatrice Dussarps",
+    cote: "Presse · École du Louvre",
+    desc: "Confirme les études en histoire de l'art et archéologie à l'École du Louvre, le travail au musée du Louvre, le livre « Les Pyrénées, en passant » (Éd. Gypaète, ISBN 978-2-37693-100-3) et la mère professeure d'art.",
+    href: "https://www.ladepeche.fr/2025/11/13/une-seance-de-dedicaces-aquarellees-13049140.php"
+  },
+  {
+    label: "Éditions Gypaète & La République des Pyrénées (2020–2024)",
+    cote: "ISBN 978-2-37693-100-3",
+    desc: "Notice d'auteure et portraits de presse de Béatrice Dussarps (aquarelliste, graveuse, intervenante à l'ÉSAD des Pyrénées à Pau).",
+    href: "https://espace-gypaete.com/blogs/news/les-pyrenees-vues-par-beatrice-dussarps"
+  },
+  {
     label: "Insurgés républicains de décembre 1851 (Pia)",
     cote: "Commissions mixtes 1851",
     desc: "Mention de Louis Sèdes dit « Lou Midou », journalier à Pia, condamné à la déportation à Cayenne (contexte historique de Pia).",
@@ -1823,7 +1835,7 @@ export const VASSEUR_DOSSIERS: ReadonlyArray<VasseurDossierCard> = [
     accent: "indigo",
     paragraphs: [
       "La mémoire familiale évoquait un père médecin à Arras et une « grande famille » artésienne. Les recensements d'Abbeville (1896–1936), la liste électorale de 1945 et les fiches matricules restituent une réalité plus riche encore : deux médecins successifs à Abbeville — le Dr Auguste Vasseur (1864–1939, formé à l'hôpital d'Arras et docteur à Lille en 1894) puis son fils le Dr Antoine Vasseur (1900–1978, docteur à Paris en 1927) — issus d'un directeur d'École normale originaire du Ternois.",
-      "La rue des Capucins concentre à elle seule toute l'histoire familiale : le n° 9 abrite la maison du Dr Auguste (13 personnes en 1906 avec deux domestiques, voisinant un notaire, un chef de bataillon et une famille noble), le n° 14 accueille sa mère veuve Elmire Lombart en 1896, et juste en face, au n° 18 (aujourd'hui 34–36, inscrit MH), le Carmel d'Abbeville compte sa sœur Elmire (prieure) et deux de ses filles (Marie-Thérèse et Agnès), tandis que son fils Jean devient prêtre et aumônier militaire — terreau direct de la vocation du P. Jean-Marie Vasseur, 7ᵉ Supérieur général des Pères Blancs (1974–1980). Cette continuité de capital scolaire et culturel se prolonge au XXᵉ siècle : classes préparatoires au lycée Henri-IV à Paris pour Jacques Vasseur, puis École du Louvre pour sa fille Béatrice (indications familiales)."
+      "La rue des Capucins concentre à elle seule toute l'histoire familiale : le n° 9 abrite la maison du Dr Auguste (13 personnes en 1906 avec deux domestiques, voisinant un notaire, un chef de bataillon et une famille noble), le n° 14 accueille sa mère veuve Elmire Lombart en 1896, et juste en face, au n° 18 (aujourd'hui 34–36, inscrit MH), le Carmel d'Abbeville compte sa sœur Elmire (prieure) et deux de ses filles (Marie-Thérèse et Agnès), tandis que son fils Jean devient prêtre et aumônier militaire — terreau direct de la vocation du P. Jean-Marie Vasseur, 7ᵉ Supérieur général des Pères Blancs (1974–1980). Cette continuité culturelle se retrouve sur sources publiques à la génération suivante avec Michèle Sèdes (professeure d'art) et leur fille Béatrice Dussarps (École du Louvre, musée du Louvre, aquarelliste et auteure de « Les Pyrénées, en passant », Éd. Gypaète 2023)."
     ]
   },
   {
