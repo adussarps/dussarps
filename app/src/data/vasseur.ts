@@ -420,8 +420,13 @@ export const VASSEUR_PERSONS: Readonly<Record<string, VasseurPerson>> = {
         s: "acte"
       },
       {
-        k: "Alliance Roussillon",
-        v: "Époux de <b>Michèle Sèdes</b>, fille du Capitaine Michel Louis Augustin Sèdes (1911–1981, Pia / Laroque-des-Albères) ; nommée <i>Michèle VASSEUR-SÈDES</i> dans l'avis de <i>L'Indépendant</i> (09/01/2018).",
+        k: "Formation",
+        v: "Classes préparatoires au <b>lycée Henri-IV (Paris)</b> (indication familiale).",
+        s: "indexe"
+      },
+      {
+        k: "Alliance Roussillon & descendance",
+        v: "Époux de <b>Michèle Sèdes</b>, fille du Capitaine Michel Louis Augustin Sèdes (1911–1981, Pia / Laroque-des-Albères) ; nommée <i>Michèle VASSEUR-SÈDES</i> dans l'avis de <i>L'Indépendant</i> (09/01/2018). Parmi leur descendance, leur fille <b>Béatrice</b> a suivi l'<b>École du Louvre</b> (indication familiale).",
         s: "officiel"
       },
       {
@@ -1818,7 +1823,7 @@ export const VASSEUR_DOSSIERS: ReadonlyArray<VasseurDossierCard> = [
     accent: "indigo",
     paragraphs: [
       "La mémoire familiale évoquait un père médecin à Arras et une « grande famille » artésienne. Les recensements d'Abbeville (1896–1936), la liste électorale de 1945 et les fiches matricules restituent une réalité plus riche encore : deux médecins successifs à Abbeville — le Dr Auguste Vasseur (1864–1939, formé à l'hôpital d'Arras et docteur à Lille en 1894) puis son fils le Dr Antoine Vasseur (1900–1978, docteur à Paris en 1927) — issus d'un directeur d'École normale originaire du Ternois.",
-      "La rue des Capucins concentre à elle seule toute l'histoire familiale : le n° 9 abrite l'ancien relais de diligence du Dr Auguste (13 personnes en 1906 avec deux domestiques), le n° 14 accueille sa mère veuve Elmire Lombart en 1896, et juste en face, au n° 18, le Carmel d'Abbeville compte sa sœur Elmire (prieure) et deux de ses filles (Marie-Thérèse et Agnès), tandis que son fils Jean devient prêtre et aumônier militaire — terreau direct de la vocation du P. Jean-Marie Vasseur, 7ᵉ Supérieur général des Pères Blancs (1974–1980)."
+      "La rue des Capucins concentre à elle seule toute l'histoire familiale : le n° 9 abrite la maison du Dr Auguste (13 personnes en 1906 avec deux domestiques, voisinant un notaire, un chef de bataillon et une famille noble), le n° 14 accueille sa mère veuve Elmire Lombart en 1896, et juste en face, au n° 18 (aujourd'hui 34–36, inscrit MH), le Carmel d'Abbeville compte sa sœur Elmire (prieure) et deux de ses filles (Marie-Thérèse et Agnès), tandis que son fils Jean devient prêtre et aumônier militaire — terreau direct de la vocation du P. Jean-Marie Vasseur, 7ᵉ Supérieur général des Pères Blancs (1974–1980). Cette continuité de capital scolaire et culturel se prolonge au XXᵉ siècle : classes préparatoires au lycée Henri-IV à Paris pour Jacques Vasseur, puis École du Louvre pour sa fille Béatrice (indications familiales)."
     ]
   },
   {
